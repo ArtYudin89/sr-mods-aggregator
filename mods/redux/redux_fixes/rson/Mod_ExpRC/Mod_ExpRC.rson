@@ -2678,6 +2678,7 @@
                         "else /*if(GetGameOptions('FontDialog') == '3')*/ DefSplt = '</color>-------------------------------------';",
                         "",
                         "InjectAnswer('MM_storage', CT('FormRuins.RC.MMStorage.PlayerSend'), 1);",
+                        "if(IsScriptActive('Mod_Varg_MMContainer')) InjectAnswer('Mod_Varg_MMContainer:MM_container', CT('Script.Mod_Varg_MMContainer.13'), 0);",
                         "",
                         "int0 = 0;",
                         "for(i = 1; i < ShipItems(Player()); i = i + 1)",

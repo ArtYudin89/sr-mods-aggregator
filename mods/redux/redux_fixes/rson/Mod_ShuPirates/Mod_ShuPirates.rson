@@ -946,7 +946,7 @@
                         "cur_star = ShipStar(CurShip);",
                         "if(ShipInNormalSpace(CurShip)) {",
                         "    if(!StarBattle(cur_star)) {",
-                        "        if(StarOwner(cur_star) == 2 && StarCustomFaction(cur_star) == '') {",
+                        "        if(StarOwner(cur_star) == 2 && StarHostileFaction(cur_star) == '') {",
                         "            for(i=0;StarShips(cur_star)>i;i=i+1) {",
                         "                cur_ship = StarShips(cur_star,i);",
                         "                if(!ShipInNormalSpace(cur_ship)) continue;",

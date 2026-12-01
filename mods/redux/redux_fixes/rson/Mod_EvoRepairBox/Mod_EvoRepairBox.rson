@@ -209,6 +209,7 @@
                         "tdwd=AddItemToShip(Player(),CreateQuestItem(CT('Script.Mod_EvoRepairBox.Sets.'+GAnswerData)));",
                         "ItemCost(tdwd,SetsArray['Cost'+GAnswerData]);",
                         "ShipMoney(Player(),ShipMoney(Player())-SetsArray['Cost'+GAnswerData]);",
+                        "if(IsScriptActive('UniReduxAchievements')) RunFunctionFromScript('UniReduxAchievements','RecordRepairBoxPurchase');",
                         "Sound('Sound.Buy');",
                         "if(GAnswerData == 1) {",
                         "    total1=total1-1;",

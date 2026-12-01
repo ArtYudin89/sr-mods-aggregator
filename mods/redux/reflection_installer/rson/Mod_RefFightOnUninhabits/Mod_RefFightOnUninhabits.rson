@@ -6,15 +6,23 @@
     "ScriptName": "Mod_RefFightOnUninhabits",
     "ScriptFileOut": "D:\\Mod_RefFightOnUninhabits.scr",
     "ScriptTextOut": "D:\\Mod_RefFightOnUninhabits.txt",
+    "LangDatIn": "",
+    "LangDatOut": "",
+    "MainDatIn": "",
+    "MainDatOut": "",
+    "CacheDatIn": "",
+    "CacheDatOut": "",
+    "ExportLangTxt": false,
+    "ExportLangDat": false,
     "Visual.Objects": [
         {
             "ConstellationCount": 0,
             "DialogAnswers": [
                 {
+                    "Type": "TDialogAnswer",
                     "Name": "",
                     "Pos.x": 0,
-                    "Pos.y": 515,
-                    "Type": "TDialogAnswer",
+                    "Pos.y": 505,
                     "Parent": -1,
                     "#": 16,
                     "Msg": "",
@@ -22,10 +30,10 @@
                     "_orig_danswer": "DAnswer(CT(\"Script.Mod_RefFightOnUninhabits.7\"))"
                 },
                 {
+                    "Type": "TDialogAnswer",
                     "Name": "restart",
                     "Pos.x": 120,
-                    "Pos.y": 515,
-                    "Type": "TDialogAnswer",
+                    "Pos.y": 505,
                     "Parent": -1,
                     "#": 17,
                     "Msg": "",
@@ -33,10 +41,10 @@
                     "_orig_danswer": "DAnswer('restart~'+CT(\"Script.Mod_RefFightOnUninhabits.8\"))"
                 },
                 {
+                    "Type": "TDialogAnswer",
                     "Name": "restart",
                     "Pos.x": 240,
-                    "Pos.y": 515,
-                    "Type": "TDialogAnswer",
+                    "Pos.y": 505,
                     "Parent": -1,
                     "#": 18,
                     "Msg": "",
@@ -46,10 +54,10 @@
             ],
             "DialogMessages": [
                 {
+                    "Type": "TDialogMsg",
                     "Name": "",
                     "Pos.x": 0,
-                    "Pos.y": 445,
-                    "Type": "TDialogMsg",
+                    "Pos.y": 435,
                     "Parent": -1,
                     "#": 14,
                     "Msg": "",
@@ -57,10 +65,10 @@
                     "_orig_dtext": "DText(CT(\"Script.Mod_RefFightOnUninhabits.5\"))"
                 },
                 {
+                    "Type": "TDialogMsg",
                     "Name": "",
                     "Pos.x": 150,
-                    "Pos.y": 445,
-                    "Type": "TDialogMsg",
+                    "Pos.y": 435,
                     "Parent": -1,
                     "#": 15,
                     "Msg": "",
@@ -70,17 +78,22 @@
             ],
             "Dialogs": [
                 {
-                    "Name": "DomiksFound",
                     "Type": "TDialog",
+                    "Name": "DomiksFound",
                     "Pos.x": 0,
-                    "Pos.y": 375,
+                    "Pos.y": 365,
                     "Parent": -1,
                     "#": 13
                 }
             ],
             "Groups": [
                 {
+                    "Type": "TGroup",
                     "Name": "GroupNew",
+                    "Pos.x": 0,
+                    "Pos.y": 180,
+                    "Parent": -1,
+                    "#": 8,
                     "Owner": 62,
                     "Group.Type": 126,
                     "CntShipMin": 1,
@@ -103,30 +116,30 @@
                     "StrengthMax": "0",
                     "Ruins": "",
                     "+Planet": "PlanetNew",
-                    "+State": 0,
-                    "Type": "TGroup",
-                    "Pos.x": 0,
-                    "Pos.y": 250,
-                    "Parent": -1,
-                    "#": 8
+                    "+State": 0
                 }
             ],
             "Items": [],
             "Operations": [
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": 0,
+                    "Pos.y": 575,
+                    "Parent": -1,
+                    "#": 9,
                     "Code.Type": "Global",
                     "Code": [
-                        "GRun();"
-                    ],
-                    "#": 9,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 0,
-                    "Pos.y": 585
+                        "if(!GCntRun(GScriptName)) GRun();"
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": 120,
+                    "Pos.y": 575,
+                    "Parent": -1,
+                    "#": 10,
                     "Code.Type": "Turn",
                     "Code": [
                         "if(!ShipIsTakeoff(Player())) {",
@@ -141,7 +154,11 @@
                         "                            if(ShipEqInSlot(Player(),t_Scaner) && ShipEqInSlot(Player(),t_Radar)) {",
                         "                                if(!AskFlag) {",
                         "                                    //NewsAdd('Научные изыскания Маршала detected. Сообщите ему о том, что вывело это сообщение. Вывод: '+ArrayFind(UsedPlan,Id(plan)));",
-                        "                                    if(RndObject(1,100,plan) > 70 - 15 * ArrayFind(UsedPlan,Id(plan))) {",
+                        "                                    //Шанс: 30%, на уже обысканной планете 45%. Раньше 70 - 15*ArrayFind(): -1 для новой планеты давало 15%,",
+                        "                                    //а для обысканной шанс зависел от её места в списке (с 5-й - 100%)",
+                        "                                    rand = 70;",
+                        "                                    if(ArrayFind(UsedPlan,Id(plan)) != -1) rand = 55;",
+                        "                                    if(RndObject(1,100,plan) > rand) {",
                         "                                        NewsAdd(CT(\"Script.Mod_RefFightOnUninhabits.9\"));",
                         "                                        AskFlag = 1;",
                         "                                    }",
@@ -149,7 +166,8 @@
                         "                            }",
                         "                        }",
                         "                        else if(GRobotStatus == 2) {",
-                        "                            if(!ArrayFind(UsedPlan,Id(plan))) ArrayAdd(UsedPlan,Id(plan));",
+                        "                            GRobotStatus = 0; //награда - один раз (раньше статус боя не сбрасывался: трофеи каждый ход на любой такой планете, новых боёв не было)",
+                        "                            if(ArrayFind(UsedPlan,Id(plan)) == -1) ArrayAdd(UsedPlan,Id(plan)); //ArrayFind = -1 при отсутствии (раньше !ArrayFind - не добавлялось никогда)",
                         "                            AddItemToShip(Player(),CreateNodes(RndObject(10,40,GetShipPlanet(Player())),StarSeries(PlanetToStar(GetShipPlanet(Player())))));",
                         "                            if(RndObject(1,3,GetShipPlanet(Player())) == 3) {",
                         "                                dword item = CreateEquipment(RndObject(t_FuelTanks,t_DefGenerator,GetShipPlanet(Player())),RndObject(15+round(GalaxyDiffLevels(4)/25),25+round(GalaxyDiffLevels(4)/10),GetShipPlanet(Player())),GalaxyTechLevel(),Kling);",
@@ -179,6 +197,7 @@
                         "                            NewsAdd(CT(\"Script.Mod_RefFightOnUninhabits.0\"));",
                         "                            Sound('Sound.NewMsg');",
                         "                        }",
+                        "                        else if(GRobotStatus == 1) GRobotStatus = 0; //проигрыш - можно искать снова",
                         "                    }",
                         "                }",
                         "            }",
@@ -189,89 +208,101 @@
                         "    AskFlag = 0;",
                         "    OnPlan = 0;",
                         "}"
-                    ],
-                    "#": 10,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 120,
-                    "Pos.y": 585
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": 180,
+                    "Pos.y": 575,
+                    "Parent": -1,
+                    "#": 11,
                     "Code.Type": "DialogBegin",
                     "Code": [
-                        "if(AskFlag) {",
+                        "if(AskFlag == 1) { //2 - бой на этой планете уже был в этот визит",
                         "    if(PlayerBridge() == 3 || PlayerBridge() == 1) {",
                         "        AddDialogInject('DomiksFound',CT(\"Script.Mod_RefFightOnUninhabits.4\"),CT(\"Script.Mod_RefFightOnUninhabits.3\"),99);",
                         "        pl = GetShipPlanet(Player());",
                         "    }",
                         "}"
-                    ],
-                    "#": 11,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 180,
-                    "Pos.y": 585
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": -20,
+                    "Pos.y": 365,
+                    "Parent": -1,
+                    "#": 19,
                     "Code.Type": "Turn",
                     "Code": [
                         "DChange(0);",
                         "exit;"
-                    ],
-                    "#": 19,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": -20,
-                    "Pos.y": 375
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": -20,
+                    "Pos.y": 435,
+                    "Parent": -1,
+                    "#": 20,
                     "Code.Type": "Turn",
                     "Code": [
                         "DAdd(0);",
                         "DAdd(1);"
-                    ],
-                    "#": 20,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": -20,
-                    "Pos.y": 445
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": 130,
+                    "Pos.y": 435,
+                    "Parent": -1,
+                    "#": 21,
                     "Code.Type": "Turn",
                     "Code": [
                         "DAdd(2);"
-                    ],
-                    "#": 21,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 130,
-                    "Pos.y": 445
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": -20,
+                    "Pos.y": 505,
+                    "Parent": -1,
+                    "#": 22,
                     "Code.Type": "Turn",
                     "Code": [
-                        "rand = RndObject(501,500+int(CT('RobotsMap.RefDomCount')),Player());",
+                        "//Одна находка - один бой за визит",
+                        "AskFlag = 2;",
+                        "//Карта той же серии, что система: Red - Блазер, Blue - Келлер, Green - Террон.",
+                        "//Раньше ~findsubstr() было истинно при НАЙДЕННОЙ стороне (пропускались карты своей серии), для Террона искалось \"Terron\"",
+                        "for(OnPlan=0;OnPlan<300;OnPlan=OnPlan+1) {",
+                        "    rand = RndObject(501,500+int(CT('RobotsMap.RefDomCount')),Player());",
+                        "    if(StarSeries(ShipStar(Player())) == 0 && findsubstr(CT('RobotsMap.'+rand+'.Side'),'Red') == -1) continue;",
+                        "    if(StarSeries(ShipStar(Player())) == 1 && findsubstr(CT('RobotsMap.'+rand+'.Side'),'Blue') == -1) continue;",
+                        "    if(StarSeries(ShipStar(Player())) == 2 && findsubstr(CT('RobotsMap.'+rand+'.Side'),'Green') == -1) continue;",
+                        "    break;",
+                        "}",
+                        "OnPlan = 2;",
                         "StartRobots(CT('RobotsMap.'+rand+'.Map'),CT('RobotsMap.'+rand+'.RobotsStart'),CT('RobotsMap.'+rand+'.RobotsWin'),CT('RobotsMap.'+rand+'.RobotsLoss'),Name(pl),'621');",
+                        "PlayerBridge(0);",
                         "FormChange('PlanetNO');",
                         "DChange(1);",
                         "exit;"
-                    ],
-                    "#": 22,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": -20,
-                    "Pos.y": 515
+                    ]
                 }
             ],
             "Places": [],
             "Planets": [
                 {
+                    "Type": "TPlanet",
                     "Name": "PlanetNew",
+                    "Pos.x": 0,
+                    "Pos.y": 135,
+                    "Parent": -1,
+                    "#": 7,
                     "Race": 62,
                     "Owner": 62,
                     "Economy": 14,
@@ -279,17 +310,17 @@
                     "RangeMin": 0,
                     "RangeMax": 100,
                     "Dialog": -1,
-                    "+Star": "StarNew",
-                    "Type": "TPlanet",
-                    "Pos.x": 0,
-                    "Pos.y": 160,
-                    "Parent": -1,
-                    "#": 7
+                    "+Star": "StarNew"
                 }
             ],
             "Ships": [
                 {
+                    "Type": "TStarShip",
                     "Name": "",
+                    "Pos.x": 0,
+                    "Pos.y": 45,
+                    "Parent": -1,
+                    "#": 6,
                     "Count": 1,
                     "Owner": 62,
                     "Ship.Type": 126,
@@ -308,47 +339,41 @@
                     "StrengthMin": "0",
                     "StrengthMax": "0",
                     "Ruins": "",
-                    "+Star": "StarNew",
-                    "Type": "TStarShip",
-                    "Pos.x": 0,
-                    "Pos.y": 70,
-                    "Parent": -1,
-                    "#": 6
+                    "+Star": "StarNew"
                 }
             ],
             "Stars": [
                 {
-                    "Name": "StarNew",
-                    "Priority": 0,
-                    "NoKling": false,
-                    "NoComeKling": false,
                     "Type": "TStar",
+                    "Name": "StarNew",
                     "Pos.x": 0,
-                    "Pos.y": 115,
+                    "Pos.y": 90,
                     "Parent": -1,
                     "#": 5,
-                    "Constellation": 0
+                    "Constellation": 0,
+                    "Priority": 0,
+                    "NoKling": false,
+                    "NoComeKling": false
                 }
             ],
             "States": [
                 {
+                    "Type": "TState",
                     "Name": "StateNew",
+                    "Pos.x": 0,
+                    "Pos.y": 205,
+                    "Parent": -1,
+                    "#": 12,
                     "Move": 0,
                     "MoveObj": -1,
                     "Attack.Count": 0,
-                    "Attack.Items": [],
                     "TakeItem": -1,
                     "TakeAllItem": false,
                     "OnTalk": "",
                     "OnActCode": "",
                     "EType": 0,
                     "EUnique": "",
-                    "EMsg": "",
-                    "Type": "TState",
-                    "Pos.x": 0,
-                    "Pos.y": 275,
-                    "Parent": -1,
-                    "#": 12
+                    "EMsg": ""
                 }
             ],
             "Variables": [
@@ -388,7 +413,7 @@
                 {
                     "Type": "TVar",
                     "Name": "OnPlan",
-                    "Pos.x": 330,
+                    "Pos.x": 300,
                     "Pos.y": 0,
                     "Parent": -1,
                     "#": 3,
@@ -399,7 +424,7 @@
                 {
                     "Type": "TVar",
                     "Name": "pl",
-                    "Pos.x": 420,
+                    "Pos.x": 390,
                     "Pos.y": 0,
                     "Parent": -1,
                     "#": 4,
@@ -469,5 +494,30 @@
         }
     ],
     "BlockPar.EC.Total.Strings": 0,
-    "BlockPar.EC": []
+    "BlockPar.EC": [],
+    "Rect.Text": [
+        {
+            "Type": "TGraphRectText",
+            "Rect.Left": 632,
+            "Rect.Top": -268,
+            "Rect.Right": 1339,
+            "Rect.Bottom": -80,
+            "FStyle": 0,
+            "FColor": 10710818,
+            "BStyle": 0,
+            "BColor": 14474460,
+            "BSize": 1,
+            "BCoef": "0.300000011920929",
+            "AlignX": 0,
+            "AlignY": 0,
+            "AlignRect": false,
+            "Text": "SCR Decompiling Mod_RefFightOnUninhabits\r\n\r\nChangeState(...) -> Link to StateName\r\nDChange(...) -> Link to DMsg.Num\r\nDAdd(...) -> Link to AMsg.Num",
+            "Color": 16777215,
+            "Font": "Segoe UI",
+            "FontSize": 10,
+            "fsBold": true,
+            "fsItalic": false,
+            "fsUnderline": false
+        }
+    ]
 }

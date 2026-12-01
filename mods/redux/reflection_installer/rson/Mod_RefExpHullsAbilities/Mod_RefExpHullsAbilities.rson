@@ -6,6 +6,14 @@
     "ScriptName": "Mod_RefExpHullsAbilities",
     "ScriptFileOut": "D:\\Mod_RefExpHullsAbilities.scr",
     "ScriptTextOut": "D:\\Mod_RefExpHullsAbilities.txt",
+    "LangDatIn": "",
+    "LangDatOut": "",
+    "MainDatIn": "",
+    "MainDatOut": "",
+    "CacheDatIn": "",
+    "CacheDatOut": "",
+    "ExportLangTxt": false,
+    "ExportLangDat": false,
     "Visual.Objects": [
         {
             "ConstellationCount": 0,
@@ -13,41 +21,46 @@
             "DialogMessages": [],
             "Dialogs": [
                 {
-                    "Name": "MetDialogOff",
                     "Type": "TDialog",
+                    "Name": "MetDialogOff",
                     "Pos.x": 0,
-                    "Pos.y": 375,
+                    "Pos.y": 365,
                     "Parent": -1,
                     "#": 12
                 },
                 {
-                    "Name": "MetDialogOn",
                     "Type": "TDialog",
+                    "Name": "MetDialogOn",
                     "Pos.x": 180,
-                    "Pos.y": 375,
+                    "Pos.y": 365,
                     "Parent": -1,
                     "#": 13
                 },
                 {
-                    "Name": "BastDialogOff",
                     "Type": "TDialog",
+                    "Name": "BastDialogOff",
                     "Pos.x": 360,
-                    "Pos.y": 375,
+                    "Pos.y": 365,
                     "Parent": -1,
                     "#": 14
                 },
                 {
-                    "Name": "BastDialogOn",
                     "Type": "TDialog",
+                    "Name": "BastDialogOn",
                     "Pos.x": 570,
-                    "Pos.y": 375,
+                    "Pos.y": 365,
                     "Parent": -1,
                     "#": 15
                 }
             ],
             "Groups": [
                 {
+                    "Type": "TGroup",
                     "Name": "GroupNew",
+                    "Pos.x": 0,
+                    "Pos.y": 180,
+                    "Parent": -1,
+                    "#": 6,
                     "Owner": 62,
                     "Group.Type": 126,
                     "CntShipMin": 1,
@@ -70,58 +83,127 @@
                     "StrengthMax": "0",
                     "Ruins": "",
                     "+Planet": "PlanetNew",
-                    "+State": 0,
-                    "Type": "TGroup",
-                    "Pos.x": 0,
-                    "Pos.y": 250,
-                    "Parent": -1,
-                    "#": 6
+                    "+State": 0
                 }
             ],
             "Items": [],
             "Operations": [
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": 0,
+                    "Pos.y": 435,
+                    "Parent": -1,
+                    "#": 7,
                     "Code.Type": "Global",
                     "Code": [
-                        "GRun();"
-                    ],
-                    "#": 7,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 0,
-                    "Pos.y": 535
-                },
-                {
-                    "Name": "",
-                    "Code.Type": "Init",
-                    "Code": [
-                        "ShipAddCustomShipInfo(Player(),'RefAssasinInfo','NoShow');",
-                        "ShipAddCustomShipInfo(Player(),'RefGunBatteryLabelsSwitcher','NoShow');"
-                    ],
-                    "#": 8,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 60,
-                    "Pos.y": 535
-                },
-                {
-                    "Name": "",
-                    "Code.Type": "Turn",
-                    "Code": [
-                        "if(!ShipInNormalSpace(Player())) {",
-                        "    if(HullSpecial(Player()) != FindBonusByCustomTag('Meteor') && HullSpecial(Player()) != FindBonusByCustomTag('SuperHullSB')) {",
-                        "        if(ShipFindCustomShipInfoByType(Player(),'RefMeteorFlag') > 0) {",
+                        "function g_ToggleHullAbility() {",
+                        "    if(!ShipInNormalSpace(Player())) exit;",
+                        "    if(EqSpecial(ShipEqInSlot(Player(),t_Hull)) == FindBonusByNameInCfg('ExpHulls_Bolide5') || EqSpecial(ShipEqInSlot(Player(),t_Hull)) == FindBonusByNameInCfg('352')) {",
+                        "        if(ShipFindCustomShipInfoByType(Player(),'RefMeteorFlag') == -1) {",
+                        "            Sound('Sound.Repair');",
+                        "            ShipAddCustomShipInfo(Player(),'RefMeteorFlag');",
+                        "            Chameleon(Player(), 'Ship.Akrin.Invisible');",
+                        "            ShipSpecialBonuses(Player(),bonWRadius,ShipSpecialBonuses(Player(),bonWRadius) - 1000);",
+                        "            ShipSpecialBonuses(Player(),bonSkill1,ShipSpecialBonuses(Player(),bonSkill1) - 10);",
+                        "            ShipSpecialBonuses(Player(),bonResistAsteroid,ShipSpecialBonuses(Player(),bonResistAsteroid) - 75);",
+                        "            ShipSpecialBonuses(Player(),bonHookRadius,ShipSpecialBonuses(Player(),bonHookRadius) - 275);",
+                        "            ShipSpecialBonuses(Player(),bonSpeed,ShipSpecialBonuses(Player(),bonSpeed) - 500);",
+                        "            ShipSpecialBonuses(Player(),bonRadar,ShipSpecialBonuses(Player(),bonRadar) - 10000); //относительно, как остальные бонусы",
+                        "            ShipAddCustomShipInfo(Player(),'RefMeteorDef');",
+                        "            NoTalkToShip(Player(),1);",
+                        "            ShipVisibility(Player(),-1,0.0);",
+                        "            PlayerLogicChameleon(0,2);",
+                        "            PlayerLogicChameleon(1,2);",
+                        "            PlayerLogicChameleon(2,2);",
+                        "        } else {",
+                        "            Sound('Sound.Repair');",
+                        "            ShipDeleteCustomShipInfo(Player(),'RefMeteorFlag');",
+                        "            Chameleon(Player());",
                         "            ShipSpecialBonuses(Player(),bonWRadius,ShipSpecialBonuses(Player(),bonWRadius) + 1000);",
                         "            ShipSpecialBonuses(Player(),bonSkill1,ShipSpecialBonuses(Player(),bonSkill1) + 10);",
                         "            ShipSpecialBonuses(Player(),bonResistAsteroid,ShipSpecialBonuses(Player(),bonResistAsteroid) + 75);",
                         "            ShipSpecialBonuses(Player(),bonHookRadius,ShipSpecialBonuses(Player(),bonHookRadius) + 275);",
                         "            ShipSpecialBonuses(Player(),bonSpeed,ShipSpecialBonuses(Player(),bonSpeed) + 500);",
-                        "            ShipSpecialBonuses(Player(),bonRadar,10000);",
+                        "            ShipSpecialBonuses(Player(),bonRadar,ShipSpecialBonuses(Player(),bonRadar) + 10000); //раньше ставилось ровно 10000",
+                        "            if(ShipFindCustomShipInfoByType(Player(),'RefMeteorDef') != -1) ShipDeleteCustomShipInfo(Player(),'RefMeteorDef');",
+                        "            NoTalkToShip(Player(),0);",
+                        "            ShipVisibility(Player(),-1,255.0);",
+                        "            PlayerLogicChameleon(0,0);",
+                        "            PlayerLogicChameleon(1,0);",
+                        "            PlayerLogicChameleon(2,0);",
+                        "        }",
+                        "    } else if(EqSpecial(ShipEqInSlot(Player(),t_Hull)) == FindBonusByNameInCfg('ExpHulls_Rock5') || EqSpecial(ShipEqInSlot(Player(),t_Hull)) == FindBonusByNameInCfg('351')) {",
+                        "        if(ShipFindCustomShipInfoByType(Player(),'RefBastionFlag') == -1) {",
+                        "            int MinusSpeed,flagg;",
+                        "            Sound('Sound.Repair');",
+                        "            ShipSpecialBonuses(Player(),bonHull,ShipSpecialBonuses(Player(),bonHull) + 5);",
+                        "            MinusSpeed = 0;",
+                        "            while(1) {",
+                        "                flagg = MinusSpeed * 100;",
+                        "                if(ShipSpeed(Player()) - flagg > 400) {",
+                        "                    MinusSpeed = MinusSpeed + 1;",
+                        "                    continue;",
+                        "                }",
+                        "                else break;",
+                        "            }",
+                        "            ShipAddCustomShipInfo(Player(),'RefBastionFlag','NoShow',MinusSpeed);",
+                        "            ShipSpecialBonuses(Player(),bonSpeed,ShipSpecialBonuses(Player(),bonSpeed) - flagg);",
+                        "            ShipSpecialBonuses(Player(),bonAttacks,ShipSpecialBonuses(Player(),bonAttacks) + 1);",
+                        "            if(CurrentMods('Universe\\\\UniReduxAchievements') && GCntRun('UniReduxAchievements')) RunFunctionFromScript('UniReduxAchievements','ReduxAchCheckBastion');",
+                        "        } else {",
+                        "            Sound('Sound.Repair');",
+                        "            ShipSpecialBonuses(Player(),bonHull,ShipSpecialBonuses(Player(),bonHull) - 5);",
+                        "            int Speeda = ShipCustomShipInfoData(Player(),'RefBastionFlag',1) * 100;",
+                        "            ShipSpecialBonuses(Player(),bonSpeed,ShipSpecialBonuses(Player(),bonSpeed) + Speeda);",
+                        "            ShipSpecialBonuses(Player(),bonAttacks,ShipSpecialBonuses(Player(),bonAttacks) - 1);",
+                        "            ShipDeleteCustomShipInfo(Player(),'RefBastionFlag');",
+                        "        }",
+                        "    }",
+                        "}",
+                        "if(!GCntRun(GScriptName)) GRun();"
+                    ]
+                },
+                {
+                    "Type": "Top",
+                    "Name": "",
+                    "Pos.x": 60,
+                    "Pos.y": 435,
+                    "Parent": -1,
+                    "#": 8,
+                    "Code.Type": "Init",
+                    "Code": [
+                        "ShipAddCustomShipInfo(Player(),'RefAssasinInfo','NoShow');",
+                        "ShipAddCustomShipInfo(Player(),'RefGunBatteryLabelsSwitcher','NoShow');"
+                    ]
+                },
+                {
+                    "Type": "Top",
+                    "Name": "",
+                    "Pos.x": 120,
+                    "Pos.y": 435,
+                    "Parent": -1,
+                    "#": 9,
+                    "Code.Type": "Turn",
+                    "Code": [
+                        "InterfaceState('StarMap','RefHullAbilityPanel', ShipInNormalSpace(Player()) && (EqSpecial(ShipEqInSlot(Player(),t_Hull)) == FindBonusByNameInCfg('ExpHulls_Bolide5') || EqSpecial(ShipEqInSlot(Player(),t_Hull)) == FindBonusByNameInCfg('352') || EqSpecial(ShipEqInSlot(Player(),t_Hull)) == FindBonusByNameInCfg('ExpHulls_Rock5') || EqSpecial(ShipEqInSlot(Player(),t_Hull)) == FindBonusByNameInCfg('351')));",
+                        "if(ShipFindCustomShipInfoByType(Player(),'RefAssasinInfo') == -1) ShipAddCustomShipInfo(Player(),'RefAssasinInfo','NoShow');",
+                        "if(ShipFindCustomShipInfoByType(Player(),'RefGunBatteryLabelsSwitcher') == -1) ShipAddCustomShipInfo(Player(),'RefGunBatteryLabelsSwitcher','NoShow');",
+                        "if(MetFlag && ShipFindCustomShipInfoByType(Player(),'RefMeteorFlag') == -1) MetFlag = 0;",
+                        "if(BastFlag && ShipFindCustomShipInfoByType(Player(),'RefBastionFlag') == -1) BastFlag = 0;",
+                        "if(!ShipInNormalSpace(Player())) {",
+                        "    if(HullSpecial(Player()) != FindBonusByCustomTag('Meteor') && HullSpecial(Player()) != FindBonusByCustomTag('SuperHullSB')) {",
+                        "        if(ShipFindCustomShipInfoByType(Player(),'RefMeteorFlag') != -1) {",
+                        "            ShipSpecialBonuses(Player(),bonWRadius,ShipSpecialBonuses(Player(),bonWRadius) + 1000);",
+                        "            ShipSpecialBonuses(Player(),bonSkill1,ShipSpecialBonuses(Player(),bonSkill1) + 10);",
+                        "            ShipSpecialBonuses(Player(),bonResistAsteroid,ShipSpecialBonuses(Player(),bonResistAsteroid) + 75);",
+                        "            ShipSpecialBonuses(Player(),bonHookRadius,ShipSpecialBonuses(Player(),bonHookRadius) + 275);",
+                        "            ShipSpecialBonuses(Player(),bonSpeed,ShipSpecialBonuses(Player(),bonSpeed) + 500);",
+                        "            ShipSpecialBonuses(Player(),bonRadar,ShipSpecialBonuses(Player(),bonRadar) + 10000);",
                         "            ShipDeleteCustomShipInfo(Player(),'RefMeteorFlag');",
                         "            Chameleon(Player());",
                         "            MetFlag = 0;",
-                        "            if(ShipFindCustomShipInfoByType(Player(),'RefMeteorDef') > 0) ShipDeleteCustomShipInfo(Player(),'RefMeteorDef');",
+                        "            if(ShipFindCustomShipInfoByType(Player(),'RefMeteorDef') != -1) ShipDeleteCustomShipInfo(Player(),'RefMeteorDef');",
                         "            ShipVisibility(Player(),-1,255.0);",
                         "            NoTalkToShip(Player(),0);",
                         "            PlayerLogicChameleon(0,0);",
@@ -131,8 +213,8 @@
                         "            Sound('Sound.NewMsg');",
                         "        }",
                         "    }",
-                        "    if(HullSpecial(Player()) != FindBonusByCustomTag('Bastion') || HullSpecial(Player()) != FindBonusByCustomTag('SuperHullWB')) {",
-                        "        if(ShipFindCustomShipInfoByType(Player(),'RefBastionFlag') > 0) {",
+                        "    if(HullSpecial(Player()) != FindBonusByCustomTag('Bastion') && HullSpecial(Player()) != FindBonusByCustomTag('SuperHullWB')) { //было ||: всегда истинно",
+                        "        if(ShipFindCustomShipInfoByType(Player(),'RefBastionFlag') != -1) {",
                         "            int Speeda = ShipCustomShipInfoData(Player(),'RefBastionFlag',1) * 100;",
                         "            ShipSpecialBonuses(Player(),bonSpeed,ShipSpecialBonuses(Player(),bonSpeed) + Speeda);",
                         "            ShipSpecialBonuses(Player(),bonHull,ShipSpecialBonuses(Player(),bonHull) - 5);",
@@ -145,18 +227,20 @@
                         "        }",
                         "    }",
                         "}"
-                    ],
-                    "#": 9,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 120,
-                    "Pos.y": 535
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": 180,
+                    "Pos.y": 435,
+                    "Parent": -1,
+                    "#": 10,
                     "Code.Type": "DialogBegin",
                     "Code": [
                         "if(PlayerBridge()==12) {",
+                        "  MetFlag = ShipFindCustomShipInfoByType(Player(),'RefMeteorFlag') != -1;",
+                        "  BastFlag = ShipFindCustomShipInfoByType(Player(),'RefBastionFlag') != -1;",
                         "  if(~EqSpecial(ShipEqInSlot(Player(),t_Hull))) {",
                         "      if(EqSpecial(ShipEqInSlot(Player(),t_Hull)) == FindBonusByNameInCfg('ExpHulls_Bolide5') || EqSpecial(ShipEqInSlot(Player(),t_Hull)) == FindBonusByNameInCfg('352')) {",
                         "          if(!MetFlag) {",
@@ -176,15 +260,15 @@
                         "      }",
                         "  }",
                         "}"
-                    ],
-                    "#": 10,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 180,
-                    "Pos.y": 535
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": -20,
+                    "Pos.y": 365,
+                    "Parent": -1,
+                    "#": 16,
                     "Code.Type": "Turn",
                     "Code": [
                         "MetFlag = 1;",
@@ -197,22 +281,22 @@
                         "ShipSpecialBonuses(Player(),bonResistAsteroid,ShipSpecialBonuses(Player(),bonResistAsteroid) - 75);",
                         "ShipSpecialBonuses(Player(),bonHookRadius,ShipSpecialBonuses(Player(),bonHookRadius) - 275);",
                         "ShipSpecialBonuses(Player(),bonSpeed,ShipSpecialBonuses(Player(),bonSpeed) - 500);",
-                        "ShipSpecialBonuses(Player(),bonRadar,-10000);",
+                        "ShipSpecialBonuses(Player(),bonRadar,ShipSpecialBonuses(Player(),bonRadar) - 10000); //относительно, как остальные бонусы",
                         "ShipAddCustomShipInfo(Player(),'RefMeteorDef');",
                         "NoTalkToShip(Player(),1);",
                         "ShipVisibility(Player(),-1,0.0);",
                         "PlayerLogicChameleon(0,2);",
                         "PlayerLogicChameleon(1,2);",
                         "PlayerLogicChameleon(2,2);"
-                    ],
-                    "#": 16,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": -20,
-                    "Pos.y": 375
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": 160,
+                    "Pos.y": 365,
+                    "Parent": -1,
+                    "#": 17,
                     "Code.Type": "Turn",
                     "Code": [
                         "MetFlag = 0;",
@@ -225,22 +309,22 @@
                         "ShipSpecialBonuses(Player(),bonResistAsteroid,ShipSpecialBonuses(Player(),bonResistAsteroid) + 75);",
                         "ShipSpecialBonuses(Player(),bonHookRadius,ShipSpecialBonuses(Player(),bonHookRadius) + 275);",
                         "ShipSpecialBonuses(Player(),bonSpeed,ShipSpecialBonuses(Player(),bonSpeed) + 500);",
-                        "ShipSpecialBonuses(Player(),bonRadar,10000);",
-                        "if(ShipFindCustomShipInfoByType(Player(),'RefMeteorDef') > 0) ShipDeleteCustomShipInfo(Player(),'RefMeteorDef');",
+                        "ShipSpecialBonuses(Player(),bonRadar,ShipSpecialBonuses(Player(),bonRadar) + 10000); //раньше ставилось ровно 10000",
+                        "if(ShipFindCustomShipInfoByType(Player(),'RefMeteorDef') != -1) ShipDeleteCustomShipInfo(Player(),'RefMeteorDef');",
                         "NoTalkToShip(Player(),0);",
                         "ShipVisibility(Player(),-1,255.0);",
                         "PlayerLogicChameleon(0,0);",
                         "PlayerLogicChameleon(1,0);",
                         "PlayerLogicChameleon(2,0);"
-                    ],
-                    "#": 17,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 160,
-                    "Pos.y": 375
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": 340,
+                    "Pos.y": 365,
+                    "Parent": -1,
+                    "#": 18,
                     "Code.Type": "Turn",
                     "Code": [
                         "int MinusSpeed,flagg;",
@@ -260,15 +344,15 @@
                         "ShipAddCustomShipInfo(Player(),'RefBastionFlag','NoShow',MinusSpeed);",
                         "ShipSpecialBonuses(Player(),bonSpeed,ShipSpecialBonuses(Player(),bonSpeed) - flagg);",
                         "ShipSpecialBonuses(Player(),bonAttacks,ShipSpecialBonuses(Player(),bonAttacks) + 1);"
-                    ],
-                    "#": 18,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 340,
-                    "Pos.y": 375
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": 550,
+                    "Pos.y": 365,
+                    "Parent": -1,
+                    "#": 19,
                     "Code.Type": "Turn",
                     "Code": [
                         "BastFlag = 0;",
@@ -279,18 +363,18 @@
                         "ShipSpecialBonuses(Player(),bonSpeed,ShipSpecialBonuses(Player(),bonSpeed) + Speeda);",
                         "ShipSpecialBonuses(Player(),bonAttacks,ShipSpecialBonuses(Player(),bonAttacks) - 1);",
                         "ShipDeleteCustomShipInfo(Player(),'RefBastionFlag');"
-                    ],
-                    "#": 19,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 550,
-                    "Pos.y": 375
+                    ]
                 }
             ],
             "Places": [],
             "Planets": [
                 {
+                    "Type": "TPlanet",
                     "Name": "PlanetNew",
+                    "Pos.x": 0,
+                    "Pos.y": 135,
+                    "Parent": -1,
+                    "#": 5,
                     "Race": 62,
                     "Owner": 62,
                     "Economy": 14,
@@ -298,17 +382,17 @@
                     "RangeMin": 0,
                     "RangeMax": 100,
                     "Dialog": -1,
-                    "+Star": "StarNew",
-                    "Type": "TPlanet",
-                    "Pos.x": 0,
-                    "Pos.y": 160,
-                    "Parent": -1,
-                    "#": 5
+                    "+Star": "StarNew"
                 }
             ],
             "Ships": [
                 {
+                    "Type": "TStarShip",
                     "Name": "",
+                    "Pos.x": 0,
+                    "Pos.y": 45,
+                    "Parent": -1,
+                    "#": 4,
                     "Count": 1,
                     "Owner": 62,
                     "Ship.Type": 126,
@@ -327,47 +411,41 @@
                     "StrengthMin": "0",
                     "StrengthMax": "0",
                     "Ruins": "",
-                    "+Star": "StarNew",
-                    "Type": "TStarShip",
-                    "Pos.x": 0,
-                    "Pos.y": 70,
-                    "Parent": -1,
-                    "#": 4
+                    "+Star": "StarNew"
                 }
             ],
             "Stars": [
                 {
-                    "Name": "StarNew",
-                    "Priority": 0,
-                    "NoKling": false,
-                    "NoComeKling": false,
                     "Type": "TStar",
+                    "Name": "StarNew",
                     "Pos.x": 0,
-                    "Pos.y": 115,
+                    "Pos.y": 90,
                     "Parent": -1,
                     "#": 3,
-                    "Constellation": 0
+                    "Constellation": 0,
+                    "Priority": 0,
+                    "NoKling": false,
+                    "NoComeKling": false
                 }
             ],
             "States": [
                 {
+                    "Type": "TState",
                     "Name": "StateNew",
+                    "Pos.x": 0,
+                    "Pos.y": 205,
+                    "Parent": -1,
+                    "#": 11,
                     "Move": 0,
                     "MoveObj": -1,
                     "Attack.Count": 0,
-                    "Attack.Items": [],
                     "TakeItem": -1,
                     "TakeAllItem": false,
                     "OnTalk": "",
                     "OnActCode": "",
                     "EType": 0,
                     "EUnique": "",
-                    "EMsg": "",
-                    "Type": "TState",
-                    "Pos.x": 0,
-                    "Pos.y": 275,
-                    "Parent": -1,
-                    "#": 11
+                    "EMsg": ""
                 }
             ],
             "Variables": [
@@ -466,5 +544,30 @@
         }
     ],
     "BlockPar.EC.Total.Strings": 0,
-    "BlockPar.EC": []
+    "BlockPar.EC": [],
+    "Rect.Text": [
+        {
+            "Type": "TGraphRectText",
+            "Rect.Left": 632,
+            "Rect.Top": -268,
+            "Rect.Right": 1339,
+            "Rect.Bottom": -80,
+            "FStyle": 0,
+            "FColor": 10710818,
+            "BStyle": 0,
+            "BColor": 14474460,
+            "BSize": 1,
+            "BCoef": "0.300000011920929",
+            "AlignX": 0,
+            "AlignY": 0,
+            "AlignRect": false,
+            "Text": "SCR Decompiling Mod_RefExpHullsAbilities\r\n\r\nChangeState(...) -> Link to StateName\r\nDChange(...) -> Link to DMsg.Num\r\nDAdd(...) -> Link to AMsg.Num",
+            "Color": 16777215,
+            "Font": "Segoe UI",
+            "FontSize": 10,
+            "fsBold": true,
+            "fsItalic": false,
+            "fsUnderline": false
+        }
+    ]
 }

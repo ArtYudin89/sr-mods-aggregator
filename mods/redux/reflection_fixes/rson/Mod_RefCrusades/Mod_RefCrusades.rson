@@ -340,7 +340,7 @@
                         "    else {",
                         "        for(i=1;GalaxyStars()>i;i=i+1){",
                         "            star = StarNearbyStars(cur_star,i);",
-                        "            if(!StarOwner(star) && StarCustomFaction(star) == '') continue;",
+                        "            if(!StarOwner(star) && StarHostileFaction(star) == '') continue;",
                         "            if(StarToCon(star) == StarToCon(PlanetToStar(PlanetPirateClan()))) {",
                         "                if(!PirateWin()) continue;",
                         "            }",

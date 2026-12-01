@@ -1066,6 +1066,7 @@
                         "tStr2='</color>'+CT('Script.Mod_RevTerrorist.Close');",
                         "//Записываем в переменную факт выплаты долга игроком",
                         "sst=2;",
+                        "if(IsScriptActive('UniReduxAchievements')) RunFunctionFromScript('UniReduxAchievements','ReduxAchUnlock68');",
                         "//Списываем деньги со счета игрока",
                         "ShipMoney(Player(),ShipMoney(Player())-vCost);",
                         "Sound('Sound.Sell');",

@@ -78,7 +78,13 @@
                     "Code": [
                         "ExpSkillsArray=newarray(13);",
                         "for(i=0;i<13;i=i+1)ExpSkillsArray[i]=0;",
-                        "ShipAddCustomShipInfo(Player(),'ExpSkillsInfos','NoShow');"
+                        "ShipAddCustomShipInfo(Player(),'ExpSkillsInfos','NoShow');",
+                        "function g_ReduxAchCheckAllSkills() {",
+                        "    for(int ReduxAchSkillI = 1; ReduxAchSkillI <= 12; ReduxAchSkillI = ReduxAchSkillI + 1) {",
+                        "        if(ExpSkillsArray[ReduxAchSkillI] < 5) exit;",
+                        "    }",
+                        "    if(IsScriptActive('UniReduxAchievements')) RunFunctionFromScript('UniReduxAchievements','UnlockAllSkills');",
+                        "}"
                     ]
                 },
                 {

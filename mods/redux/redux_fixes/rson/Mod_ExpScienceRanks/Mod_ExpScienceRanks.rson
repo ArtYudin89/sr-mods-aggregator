@@ -1013,6 +1013,9 @@
                         "",
                         "function g_FixForUniExtraStarts() {",
                         "    EXP_science_status = 1;",
+                        "}",
+                        "function g_ReduxAchCheckScienceRank() {",
+                        "    if(PlayerScienceRank['CurrentRank'] >= 8) if(IsScriptActive('UniReduxAchievements')) RunFunctionFromScript('UniReduxAchievements','UnlockScienceProfessor');",
                         "}"
                     ]
                 },
@@ -1339,6 +1342,7 @@
                     "Code": [
                         "//Повышаем ранг",
                         "PlayerScienceRank['CurrentRank'] = PlayerScienceRank['CurrentRank'] + 1;",
+                        "if(PlayerScienceRank['CurrentRank'] >= 8) if(IsScriptActive('UniReduxAchievements')) RunFunctionFromScript('UniReduxAchievements','UnlockScienceProfessor');",
                         "science_reward_item_type = Rnd(t_FuelTanks, t_DefGenerator);",
                         "if(science_reward_item_type == t_FuelTanks) science_reward_eq_size = 25;",
                         "else if(science_reward_item_type == t_Engine) science_reward_eq_size = 20;",

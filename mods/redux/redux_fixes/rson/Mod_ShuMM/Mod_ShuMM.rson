@@ -781,6 +781,7 @@
                         "AddItemToStorage(cur_ruin, cur_item);",
                         "",
                         "ShipMoney(Player(), ShipMoney(Player()) - cost);",
+                        "if(IsScriptActive('UniReduxAchievements')) RunFunctionFromScript('UniReduxAchievements','ReduxAchUnlock63');",
                         "Sound('Sound.Buy');",
                         "",
                         "//Завершаем событие с поиском диска и получением корпуса \"Таухито\"",

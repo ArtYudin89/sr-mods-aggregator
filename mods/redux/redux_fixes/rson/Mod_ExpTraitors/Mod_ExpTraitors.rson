@@ -1397,7 +1397,7 @@
                         "          if(GetShipPirateRank(Player()) >= 7)",
                         "          {",
                         "              cur_star = GalaxyStar(NifigatzId);",
-                        "              if(StarOwner(cur_star) == 2 && StarCustomFaction(cur_star) != 'Klissan')",
+                        "              if(StarOwner(cur_star) == 2 && StarHostileFaction(cur_star) == '')",
                         "              {",
                         "                  if(MoneyGoes == -1) MoneyGoes = CurTurn() + 100;",
                         "                  if(CurTurn() >= MoneyGoes)",

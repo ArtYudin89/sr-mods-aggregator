@@ -6,15 +6,23 @@
     "ScriptName": "Mod_RefExtraUpgrades",
     "ScriptFileOut": "D:\\Mod_RefExtraUpgrades.scr",
     "ScriptTextOut": "D:\\Mod_RefExtraUpgrades.txt",
+    "LangDatIn": "",
+    "LangDatOut": "",
+    "MainDatIn": "",
+    "MainDatOut": "",
+    "CacheDatIn": "",
+    "CacheDatOut": "",
+    "ExportLangTxt": false,
+    "ExportLangDat": false,
     "Visual.Objects": [
         {
             "ConstellationCount": 0,
             "DialogAnswers": [
                 {
+                    "Type": "TDialogAnswer",
                     "Name": "restart",
                     "Pos.x": 0,
-                    "Pos.y": 515,
-                    "Type": "TDialogAnswer",
+                    "Pos.y": 505,
                     "Parent": -1,
                     "#": 16,
                     "Msg": "",
@@ -22,10 +30,10 @@
                     "_orig_danswer": "DAnswer('restart~'+CT(\"Script.Mod_RefExtraUpgrades.15\"))"
                 },
                 {
+                    "Type": "TDialogAnswer",
                     "Name": "",
                     "Pos.x": 120,
-                    "Pos.y": 515,
-                    "Type": "TDialogAnswer",
+                    "Pos.y": 505,
                     "Parent": -1,
                     "#": 17,
                     "Msg": "",
@@ -33,10 +41,10 @@
                     "_orig_danswer": "DAnswer(CT(\"Script.Mod_RefExtraUpgrades.16\"))"
                 },
                 {
+                    "Type": "TDialogAnswer",
                     "Name": "",
                     "Pos.x": 240,
-                    "Pos.y": 515,
-                    "Type": "TDialogAnswer",
+                    "Pos.y": 505,
                     "Parent": -1,
                     "#": 18,
                     "Msg": "",
@@ -44,10 +52,10 @@
                     "_orig_danswer": "DAnswer(CT(\"Script.Mod_RefExtraUpgrades.17\"))"
                 },
                 {
+                    "Type": "TDialogAnswer",
                     "Name": "",
                     "Pos.x": 360,
-                    "Pos.y": 515,
-                    "Type": "TDialogAnswer",
+                    "Pos.y": 505,
                     "Parent": -1,
                     "#": 19,
                     "Msg": "",
@@ -55,10 +63,10 @@
                     "_orig_danswer": "DAnswer(Format(CT(\"Script.Mod_RefExtraUpgrades.18\"),\"<0>\",tstr2))"
                 },
                 {
+                    "Type": "TDialogAnswer",
                     "Name": "",
                     "Pos.x": 480,
-                    "Pos.y": 515,
-                    "Type": "TDialogAnswer",
+                    "Pos.y": 505,
                     "Parent": -1,
                     "#": 20,
                     "Msg": "",
@@ -68,10 +76,10 @@
             ],
             "DialogMessages": [
                 {
+                    "Type": "TDialogMsg",
                     "Name": "",
                     "Pos.x": 0,
-                    "Pos.y": 445,
-                    "Type": "TDialogMsg",
+                    "Pos.y": 435,
                     "Parent": -1,
                     "#": 12,
                     "Msg": "",
@@ -79,10 +87,10 @@
                     "_orig_dtext": "DText(CT(\"Script.Mod_RefExtraUpgrades.1\"))"
                 },
                 {
+                    "Type": "TDialogMsg",
                     "Name": "",
                     "Pos.x": 150,
-                    "Pos.y": 445,
-                    "Type": "TDialogMsg",
+                    "Pos.y": 435,
                     "Parent": -1,
                     "#": 13,
                     "Msg": "",
@@ -90,10 +98,10 @@
                     "_orig_dtext": "DText(CT(\"Script.Mod_RefExtraUpgrades.6\"))"
                 },
                 {
+                    "Type": "TDialogMsg",
                     "Name": "",
                     "Pos.x": 300,
-                    "Pos.y": 445,
-                    "Type": "TDialogMsg",
+                    "Pos.y": 435,
                     "Parent": -1,
                     "#": 14,
                     "Msg": "",
@@ -101,10 +109,10 @@
                     "_orig_dtext": "DText(CT(\"Script.Mod_RefExtraUpgrades.7\"))"
                 },
                 {
+                    "Type": "TDialogMsg",
                     "Name": "",
                     "Pos.x": 450,
-                    "Pos.y": 445,
-                    "Type": "TDialogMsg",
+                    "Pos.y": 435,
                     "Parent": -1,
                     "#": 15,
                     "Msg": "",
@@ -114,25 +122,30 @@
             ],
             "Dialogs": [
                 {
-                    "Name": "DialogUpgrade",
                     "Type": "TDialog",
+                    "Name": "DialogUpgrade",
                     "Pos.x": 0,
-                    "Pos.y": 375,
+                    "Pos.y": 365,
                     "Parent": -1,
                     "#": 10
                 },
                 {
-                    "Name": "DialogDone",
                     "Type": "TDialog",
+                    "Name": "DialogDone",
                     "Pos.x": 210,
-                    "Pos.y": 375,
+                    "Pos.y": 365,
                     "Parent": -1,
                     "#": 11
                 }
             ],
             "Groups": [
                 {
+                    "Type": "TGroup",
                     "Name": "GroupNew",
+                    "Pos.x": 0,
+                    "Pos.y": 180,
+                    "Parent": -1,
+                    "#": 6,
                     "Owner": 62,
                     "Group.Type": 126,
                     "CntShipMin": 1,
@@ -155,30 +168,30 @@
                     "StrengthMax": "0",
                     "Ruins": "",
                     "+Planet": "PlanetNew",
-                    "+State": 0,
-                    "Type": "TGroup",
-                    "Pos.x": 0,
-                    "Pos.y": 250,
-                    "Parent": -1,
-                    "#": 6
+                    "+State": 0
                 }
             ],
             "Items": [],
             "Operations": [
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": 0,
+                    "Pos.y": 575,
+                    "Parent": -1,
+                    "#": 7,
                     "Code.Type": "Global",
                     "Code": [
-                        "GRun();"
-                    ],
-                    "#": 7,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 0,
-                    "Pos.y": 585
+                        "if(!GCntRun(GScriptName)) GRun();"
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": 180,
+                    "Pos.y": 575,
+                    "Parent": -1,
+                    "#": 8,
                     "Code.Type": "DialogBegin",
                     "Code": [
                         "if(GetShipRuins(Player())) {",
@@ -186,28 +199,28 @@
                         "        AddDialogInject('DialogUpgrade','',CT(\"Script.Mod_RefExtraUpgrades.0\"),15);",
                         "    }",
                         "}"
-                    ],
-                    "#": 8,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 180,
-                    "Pos.y": 585
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": -20,
+                    "Pos.y": 365,
+                    "Parent": -1,
+                    "#": 21,
                     "Code.Type": "Turn",
                     "Code": [
                         "DChange(0);",
                         "exit;"
-                    ],
-                    "#": 21,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": -20,
-                    "Pos.y": 375
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": 190,
+                    "Pos.y": 365,
+                    "Parent": -1,
+                    "#": 22,
                     "Code.Type": "Turn",
                     "Code": [
                         "if(ItemType(GAnswerData) != t_CargoHook && ItemType(GAnswerData) != t_Engine && ItemType(GAnswerData) <= t_DefGenerator) {",
@@ -243,6 +256,12 @@
                         "      temp_int = GetEquipmentStats(clonItem, 0) - GetEquipmentStats(clonItem2, 0);",
                         "      temp_int = GetEquipmentStats(curItem, 0) + round(1.75 * temp_int);",
                         "      SetEquipmentStats(curItem, temp_int, 0);",
+                        "      //У оружия улучшение урона поднимает и минимальный урон",
+                        "      if(item_type > t_DefGenerator) {",
+                        "          temp_int = GetEquipmentStats(clonItem, 1) - GetEquipmentStats(clonItem2, 1);",
+                        "          temp_int = GetEquipmentStats(curItem, 1) + round(1.75 * temp_int);",
+                        "          SetEquipmentStats(curItem, temp_int, 1);",
+                        "      }",
                         "  }",
                         "  else if(type == 2) {",
                         "      ItemImprovement(clonItem, 2, 2);",
@@ -281,28 +300,28 @@
                         "  DChange(3);",
                         "  exit;",
                         "}"
-                    ],
-                    "#": 22,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 190,
-                    "Pos.y": 375
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": -20,
+                    "Pos.y": 435,
+                    "Parent": -1,
+                    "#": 23,
                     "Code.Type": "Turn",
                     "Code": [
                         "DAdd(0);",
                         "DAdd(1);"
-                    ],
-                    "#": 23,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": -20,
-                    "Pos.y": 445
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": 130,
+                    "Pos.y": 435,
+                    "Parent": -1,
+                    "#": 24,
                     "Code.Type": "Turn",
                     "Code": [
                         "unknown bh_item_names = newarray(1);",
@@ -386,28 +405,28 @@
                         "",
                         "type = 1;",
                         "DAdd(0);"
-                    ],
-                    "#": 24,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 130,
-                    "Pos.y": 445
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": 280,
+                    "Pos.y": 435,
+                    "Parent": -1,
+                    "#": 25,
                     "Code.Type": "Turn",
                     "Code": [
                         "DAdd(0);",
                         "DAdd(2);"
-                    ],
-                    "#": 25,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 280,
-                    "Pos.y": 445
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": 430,
+                    "Pos.y": 435,
+                    "Parent": -1,
+                    "#": 26,
                     "Code.Type": "Turn",
                     "Code": [
                         "if(ItemType(GAnswerData) == t_CargoHook) {",
@@ -424,41 +443,41 @@
                         "}",
                         "DAdd(3);",
                         "DAdd(4);"
-                    ],
-                    "#": 26,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 430,
-                    "Pos.y": 445
+                    ]
                 },
                 {
-                    "Name": "",
-                    "Code.Type": "Turn",
-                    "Code": [
-                        "DChange(1);",
-                        "exit;"
-                    ],
-                    "#": 27,
                     "Type": "Top",
-                    "Parent": -1,
+                    "Name": "",
                     "Pos.x": 100,
-                    "Pos.y": 515
-                },
-                {
-                    "Name": "",
+                    "Pos.y": 505,
+                    "Parent": -1,
+                    "#": 27,
                     "Code.Type": "Turn",
                     "Code": [
                         "DChange(1);",
                         "exit;"
-                    ],
-                    "#": 28,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 220,
-                    "Pos.y": 515
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": 220,
+                    "Pos.y": 505,
+                    "Parent": -1,
+                    "#": 28,
+                    "Code.Type": "Turn",
+                    "Code": [
+                        "DChange(1);",
+                        "exit;"
+                    ]
+                },
+                {
+                    "Type": "Top",
+                    "Name": "",
+                    "Pos.x": 340,
+                    "Pos.y": 505,
+                    "Parent": -1,
+                    "#": 29,
                     "Code.Type": "Turn",
                     "Code": [
                         "//;",
@@ -494,6 +513,12 @@
                         "    temp_int = GetEquipmentStats(clonItem, 0) - GetEquipmentStats(clonItem2, 0);",
                         "    temp_int = GetEquipmentStats(curItem, 0) + round(1.75 * temp_int);",
                         "    SetEquipmentStats(curItem, temp_int, 0);",
+                        "    //У оружия улучшение урона поднимает и минимальный урон",
+                        "    if(item_type > t_DefGenerator) {",
+                        "        temp_int = GetEquipmentStats(clonItem, 1) - GetEquipmentStats(clonItem2, 1);",
+                        "        temp_int = GetEquipmentStats(curItem, 1) + round(1.75 * temp_int);",
+                        "        SetEquipmentStats(curItem, temp_int, 1);",
+                        "    }",
                         "}",
                         "else if(type == 2) {",
                         "    ItemImprovement(clonItem, 2, 2);",
@@ -527,15 +552,15 @@
                         "FreeItem(clonItem2);",
                         "DChange(2);",
                         "exit;"
-                    ],
-                    "#": 29,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 340,
-                    "Pos.y": 515
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": 460,
+                    "Pos.y": 505,
+                    "Parent": -1,
+                    "#": 30,
                     "Code.Type": "Turn",
                     "Code": [
                         "type = 2;",
@@ -573,6 +598,12 @@
                         "    temp_int = GetEquipmentStats(clonItem, 0) - GetEquipmentStats(clonItem2, 0);",
                         "    temp_int = GetEquipmentStats(curItem, 0) + round(1.75 * temp_int);",
                         "    SetEquipmentStats(curItem, temp_int, 0);",
+                        "    //У оружия улучшение урона поднимает и минимальный урон",
+                        "    if(item_type > t_DefGenerator) {",
+                        "        temp_int = GetEquipmentStats(clonItem, 1) - GetEquipmentStats(clonItem2, 1);",
+                        "        temp_int = GetEquipmentStats(curItem, 1) + round(1.75 * temp_int);",
+                        "        SetEquipmentStats(curItem, temp_int, 1);",
+                        "    }",
                         "}",
                         "else if(type == 2) {",
                         "    ItemImprovement(clonItem, 2, 2);",
@@ -606,18 +637,18 @@
                         "FreeItem(clonItem2);",
                         "DChange(2);",
                         "exit;"
-                    ],
-                    "#": 30,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 460,
-                    "Pos.y": 515
+                    ]
                 }
             ],
             "Places": [],
             "Planets": [
                 {
+                    "Type": "TPlanet",
                     "Name": "PlanetNew",
+                    "Pos.x": 0,
+                    "Pos.y": 135,
+                    "Parent": -1,
+                    "#": 5,
                     "Race": 62,
                     "Owner": 62,
                     "Economy": 14,
@@ -625,17 +656,17 @@
                     "RangeMin": 0,
                     "RangeMax": 100,
                     "Dialog": -1,
-                    "+Star": "StarNew",
-                    "Type": "TPlanet",
-                    "Pos.x": 0,
-                    "Pos.y": 160,
-                    "Parent": -1,
-                    "#": 5
+                    "+Star": "StarNew"
                 }
             ],
             "Ships": [
                 {
+                    "Type": "TStarShip",
                     "Name": "",
+                    "Pos.x": 0,
+                    "Pos.y": 45,
+                    "Parent": -1,
+                    "#": 4,
                     "Count": 1,
                     "Owner": 62,
                     "Ship.Type": 126,
@@ -654,47 +685,41 @@
                     "StrengthMin": "0",
                     "StrengthMax": "0",
                     "Ruins": "",
-                    "+Star": "StarNew",
-                    "Type": "TStarShip",
-                    "Pos.x": 0,
-                    "Pos.y": 70,
-                    "Parent": -1,
-                    "#": 4
+                    "+Star": "StarNew"
                 }
             ],
             "Stars": [
                 {
-                    "Name": "StarNew",
-                    "Priority": 0,
-                    "NoKling": false,
-                    "NoComeKling": false,
                     "Type": "TStar",
+                    "Name": "StarNew",
                     "Pos.x": 0,
-                    "Pos.y": 115,
+                    "Pos.y": 90,
                     "Parent": -1,
                     "#": 3,
-                    "Constellation": 0
+                    "Constellation": 0,
+                    "Priority": 0,
+                    "NoKling": false,
+                    "NoComeKling": false
                 }
             ],
             "States": [
                 {
+                    "Type": "TState",
                     "Name": "StateNew",
+                    "Pos.x": 0,
+                    "Pos.y": 205,
+                    "Parent": -1,
+                    "#": 9,
                     "Move": 0,
                     "MoveObj": -1,
                     "Attack.Count": 0,
-                    "Attack.Items": [],
                     "TakeItem": -1,
                     "TakeAllItem": false,
                     "OnTalk": "",
                     "OnActCode": "",
                     "EType": 0,
                     "EUnique": "",
-                    "EMsg": "",
-                    "Type": "TState",
-                    "Pos.x": 0,
-                    "Pos.y": 275,
-                    "Parent": -1,
-                    "#": 9
+                    "EMsg": ""
                 }
             ],
             "Variables": [
@@ -712,7 +737,7 @@
                 {
                     "Type": "TVar",
                     "Name": "tstr",
-                    "Pos.x": 90,
+                    "Pos.x": 60,
                     "Pos.y": 0,
                     "Parent": -1,
                     "#": 1,
@@ -723,7 +748,7 @@
                 {
                     "Type": "TVar",
                     "Name": "tstr2",
-                    "Pos.x": 180,
+                    "Pos.x": 120,
                     "Pos.y": 0,
                     "Parent": -1,
                     "#": 2,
@@ -835,5 +860,30 @@
         }
     ],
     "BlockPar.EC.Total.Strings": 0,
-    "BlockPar.EC": []
+    "BlockPar.EC": [],
+    "Rect.Text": [
+        {
+            "Type": "TGraphRectText",
+            "Rect.Left": 632,
+            "Rect.Top": -268,
+            "Rect.Right": 1339,
+            "Rect.Bottom": -80,
+            "FStyle": 0,
+            "FColor": 10710818,
+            "BStyle": 0,
+            "BColor": 14474460,
+            "BSize": 1,
+            "BCoef": "0.300000011920929",
+            "AlignX": 0,
+            "AlignY": 0,
+            "AlignRect": false,
+            "Text": "SCR Decompiling Mod_RefExtraUpgrades\r\n\r\nChangeState(...) -> Link to StateName\r\nDChange(...) -> Link to DMsg.Num\r\nDAdd(...) -> Link to AMsg.Num",
+            "Color": 16777215,
+            "Font": "Segoe UI",
+            "FontSize": 10,
+            "fsBold": true,
+            "fsItalic": false,
+            "fsUnderline": false
+        }
+    ]
 }
