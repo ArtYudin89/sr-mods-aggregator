@@ -1,0 +1,136 @@
+{
+  "schema": "srmod/1",
+  "id": "Reflection/RefBridgeUpgrade",
+  "source": "redux/reflection_installer",
+  "name": "RefBridgeUpgrade",
+  "title": "RefBridgeUpgrade",
+  "author": "Marshalska Rokossovsky",
+  "section": "Reflection",
+  "priority": "2",
+  "description": "Улучшения капитанского мостика",
+  "full_description": "Мод позволяет переключать камуфляж прямо с мостика, без не самой удобной панели\nВ качестве бонуса, панель управления камуфляжем на мостике позволяет менять камуфляжи до конца хода, не тратя их запас.\nМод добавляет возможность покупать карты различных секторов прямо на капитанском мостике\nМод позволяет включить на мостике оповещение об атаке выбранных им систем\nВсего можно включить оповещения о максимум <clr>трёх<clrEnd> системах\nПозволяет регулировать режим работы дроида на мостике\nПозволяет через бортовые настройки ввести двигатель в состояние \"гипер-форсажа\"\nДанное состояние отличается повышением дальности прыжка, а также сильным износом двигателя и затратой топлива.\nТеперь выброшенный в космос микромодуль не сразу окажется на расстоянии 50 млн км, а, как и у остальных кораблей, медленно отправится на своё место в космическом пространстве\nЭтот режим выключен со старта партии, но его можно включить в бортовых настройках на капитанском мостике\nДобавляет возможность оставлять уведомление о нахождении в одной системе с выбранным кораблём, о посещении выбранной системы или о наступлении выбранной даты\nПозволяет активировать часть заряда Трансфакторного Маяка через соответствующую функцию на мостике",
+  "version": "9bd4796e12c1578c",
+  "depends": [
+    "ExpPilotBridge",
+    "PolHomeland",
+    "UtilityFunctionsPack"
+  ],
+  "conflicts": [
+    "RefFogOfWar",
+    "RefBridgeMaps",
+    "RefDroidRegimes",
+    "RefHyperForsage",
+    "RefNotifications",
+    "RefPartialTMUse",
+    "RefMoreBeautifulDrop",
+    "RefBridgeCamo",
+    "RefCustomSystemAlarm"
+  ],
+  "chunk_index_url": "https://huggingface.co/datasets/Artyudin/sr-mods-assets/resolve/main/asset_index.json",
+  "cosmetic": [
+    "Reflection/RefBridgeUpgrade/CFG/CacheData.dat"
+  ],
+  "mtime": 1795797808,
+  "files": {
+    "code": {
+      "{app}/Mods/Reflection/RefBridgeUpgrade/ModuleInfo.txt": {
+        "sha256": "595f4e58c88875070cfa3183e52015cddeee628c38de5d515090269871585681",
+        "size": 6892,
+        "mtime": 1795797808
+      },
+      "{app}/Mods/Reflection/RefBridgeUpgrade/CFG/CacheData.dat": {
+        "sha256": "727d9d747ccb822270fcee9551bbb85856c45fe582467044693ea8b641dcabbe",
+        "size": 320,
+        "mtime": 1795746100
+      },
+      "{app}/Mods/Reflection/RefBridgeUpgrade/CFG/Main.dat": {
+        "sha256": "f5ab09ac71e350f2b2c7af68880fd8032f45c04dd61aa1796970a84614bc1d92",
+        "size": 241,
+        "mtime": 1795746102
+      },
+      "{app}/Mods/Reflection/RefBridgeUpgrade/CFG/Eng/Lang.dat": {
+        "sha256": "178c430da5ea9505040ed8167e53327f2819cebcde00cc85009e28228a247207",
+        "size": 4428,
+        "mtime": 1795746100
+      },
+      "{app}/Mods/Reflection/RefBridgeUpgrade/CFG/Rus/Lang.dat": {
+        "sha256": "951e1170efeaa264f362783ef56dac80edb56e63390be8fda06533d6422c3c5d",
+        "size": 4839,
+        "mtime": 1795746102
+      },
+      "{app}/Mods/Reflection/RefBridgeUpgrade/DATA/Script/Mod_RefBridgeCamo.scr": {
+        "sha256": "e4545a143951fc7c5053d39e16c33a98dca0972be68531f48d5184f0f7303011",
+        "size": 8120,
+        "mtime": 1795746094
+      },
+      "{app}/Mods/Reflection/RefBridgeUpgrade/DATA/Script/Mod_RefBridgeMaps.scr": {
+        "sha256": "eba0436d28ca9ad947c21c98116ca26e1b8e3146e7fd612ca07dda962dd24b66",
+        "size": 8095,
+        "mtime": 1795746096
+      },
+      "{app}/Mods/Reflection/RefBridgeUpgrade/DATA/Script/Mod_RefCustomSystemAlarm.scr": {
+        "sha256": "1f21bc611228b14bcd47a7726a32ac11062c655eea5babe3801752322036d065",
+        "size": 18473,
+        "mtime": 1795746096
+      },
+      "{app}/Mods/Reflection/RefBridgeUpgrade/DATA/Script/Mod_RefDroidRegimes.scr": {
+        "sha256": "3683bd18a70ab43c6991b4ccc2d0702dfe4692505d1a76b9a47182ec6be57bea",
+        "size": 48568,
+        "mtime": 1795746096
+      },
+      "{app}/Mods/Reflection/RefBridgeUpgrade/DATA/Script/Mod_RefHyperForsage.scr": {
+        "sha256": "2edf61fbad3a58ce1e9c6ba7ce1105d89562cc23ba175f60fea55d6cef1acf89",
+        "size": 10016,
+        "mtime": 1795746098
+      },
+      "{app}/Mods/Reflection/RefBridgeUpgrade/DATA/Script/Mod_RefMoreBeautifulDrop.scr": {
+        "sha256": "bd204724fd047bc83dc857c903e5b62258876aa7316219b67af6acb76f533119",
+        "size": 2044,
+        "mtime": 1795746098
+      },
+      "{app}/Mods/Reflection/RefBridgeUpgrade/DATA/Script/Mod_RefNotifications.scr": {
+        "sha256": "0191553e8c610607695e906bc1b8472c6be36a4a417c55488510bbfe0bb97792",
+        "size": 26276,
+        "mtime": 1795746100
+      },
+      "{app}/Mods/Reflection/RefBridgeUpgrade/DATA/Script/Mod_RefPartialTMUse.scr": {
+        "sha256": "97ea4b4bef8fcd2bbb0b65f5fad81398e8f480ccd23cb04dcf14be517bb2ceb0",
+        "size": 14579,
+        "mtime": 1795746100
+      }
+    },
+    "assets": {
+      "{app}/Mods/Reflection/RefBridgeUpgrade/DATA/Info/2CantUseA.gi": {
+        "sha256": "c59ba1db688e2f282b63fa8343be56cf7a887d035c5915e7a0612ba7b07410e2",
+        "size": 1235,
+        "mtime": 1711970380
+      },
+      "{app}/Mods/Reflection/RefBridgeUpgrade/DATA/Info/2CantUseA.png": {
+        "sha256": "b5d4661157972548bab3e5734d19dac6b55402b7a5c6fb967abde87192a20cf1",
+        "size": 1086,
+        "mtime": 1711931368
+      },
+      "{app}/Mods/Reflection/RefBridgeUpgrade/DATA/Info/2CantUseD.gi": {
+        "sha256": "da9fec0658b1c1c8380c0a31396247fec3485e81a3b9b934be4dd7c764768e5d",
+        "size": 1221,
+        "mtime": 1711970390
+      },
+      "{app}/Mods/Reflection/RefBridgeUpgrade/DATA/Info/2CantUseD.png": {
+        "sha256": "545fec98dbfcea8fa5838b3965a7750e91e6c0733ccf7a899c07b74f5ec1e687",
+        "size": 1014,
+        "mtime": 1711931390
+      },
+      "{app}/Mods/Reflection/RefBridgeUpgrade/DATA/Info/2CantUseN.gi": {
+        "sha256": "ab50c297fb960837670e3f5ba72fd94706db3a4c7f3617551edd2b8917cf7250",
+        "size": 1235,
+        "mtime": 1711970394
+      },
+      "{app}/Mods/Reflection/RefBridgeUpgrade/DATA/Info/2CantUseN.png": {
+        "sha256": "e415b0a2e77cb9e0299a8c48d3353693f47cd8ab424630c2730c62bd736e9924",
+        "size": 1003,
+        "mtime": 1711931418
+      }
+    }
+  },
+  "overlaid_fixes": true
+}
