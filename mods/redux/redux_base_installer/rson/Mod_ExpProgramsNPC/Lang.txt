@@ -4,6 +4,10 @@ FormInfo ^{
 Script ^{
     Mod_ExpProgramsNPC ^{
         ProgramsDistributionChances ^{
+            Captain=85:10, DistressSignal:0, Shocker5300:70, GatrixMatrix:0, WCoder:25, SystemShutdown:0, AbsoluteWeapon:5
+            Coalition_mod_tryfixbalance=35:5, DistressSignal:0, Shocker5300:80, GatrixMatrix:0, WCoder:15, SystemShutdown:0, AbsoluteWeapon:5
+            Crusader=55:20, DistressSignal:0, Shocker5300:30, GatrixMatrix:0, WCoder:45, SystemShutdown:20, AbsoluteWeapon:5
+            CrusaderLeader=95:20, DistressSignal:0, Shocker5300:10, GatrixMatrix:0, WCoder:15, SystemShutdown:40, AbsoluteWeapon:35
             Diplomat=8:4, DistressSignal:0, Shocker5300:50, GatrixMatrix:23, WCoder:18, SystemShutdown:6, AbsoluteWeapon:3
             Dreadnought=30:4, DistressSignal:0, Shocker5300:20, GatrixMatrix:35, WCoder:25, SystemShutdown:10, AbsoluteWeapon:10
             EliteWarrior=15:4, DistressSignal:0, Shocker5300:40, GatrixMatrix:25, WCoder:25, SystemShutdown:8, AbsoluteWeapon:2
@@ -21,10 +25,6 @@ Script ^{
             Smuggler=7:3, DistressSignal:0, Shocker5300:60, GatrixMatrix:20, WCoder:17, SystemShutdown:3, AbsoluteWeapon:0
             Version=10.04.2025
             Warrior=8:3, DistressSignal:0, Shocker5300:40, GatrixMatrix:25, WCoder:25, SystemShutdown:8, AbsoluteWeapon:2
-            Captain=85:10, DistressSignal:0, Shocker5300:70, GatrixMatrix:0, WCoder:25, SystemShutdown:0, AbsoluteWeapon:5
-            Crusader=55:20, DistressSignal:0, Shocker5300:30, GatrixMatrix:0, WCoder:45, SystemShutdown:20, AbsoluteWeapon:5
-            CrusaderLeader=95:20, DistressSignal:0, Shocker5300:10, GatrixMatrix:0, WCoder:15, SystemShutdown:40, AbsoluteWeapon:35
-            Coalition_mod_tryfixbalance=35:5, DistressSignal:0, Shocker5300:80, GatrixMatrix:0, WCoder:15, SystemShutdown:0, AbsoluteWeapon:5
         }
     }
 }
@@ -259,7 +259,7 @@ ShipInfo ^{
                         01=if(Dist(cur_ship, target) > 400) exit;
                     }
                     28=DomikProgramm(target, 8);
-                    29=DomikProgrammDate(target, Rnd(7,15));
+                    29=DomikProgrammDate(target, CurTurn());
                     30=if(ShipCustomShipInfoData(0, CurInfo(), 1) > 1)
                     31 ^{
                         01=ShipCustomShipInfoData(0, CurInfo(), 1, ShipCustomShipInfoData(0, CurInfo(), 1) - 1);
@@ -370,7 +370,7 @@ ShipInfo ^{
                         01=if(Dist(cur_ship, target) > 400) exit;
                     }
                     28=DomikProgramm(target, 9);
-                    29=DomikProgrammDate(target, Rnd(7,15));
+                    29=DomikProgrammDate(target, CurTurn());
                     30=if(ShipCustomShipInfoData(0, CurInfo(), 1) > 1)
                     31 ^{
                         01=ShipCustomShipInfoData(0, CurInfo(), 1, ShipCustomShipInfoData(0, CurInfo(), 1) - 1);
@@ -469,6 +469,7 @@ ShipInfo ^{
                         01=if(Dist(cur_ship, target) > 400) exit;
                     }
                     28=DomikProgramm(target, 11);
+                    28a=DomikProgrammDate(target, CurTurn());
                     29=if(ShipCustomShipInfoData(0, CurInfo(), 1) > 1)
                     30 ^{
                         01=ShipCustomShipInfoData(0, CurInfo(), 1, ShipCustomShipInfoData(0, CurInfo(), 1) - 1);
@@ -567,7 +568,7 @@ ShipInfo ^{
                         01=if(Dist(cur_ship, target) > 400) exit;
                     }
                     28=DomikProgramm(target, 7);
-                    29=DomikProgrammDate(target, Rnd(7,15));
+                    29=DomikProgrammDate(target, CurTurn());
                     30=if(ShipCustomShipInfoData(0, CurInfo(), 1) > 1)
                     31 ^{
                         01=ShipCustomShipInfoData(0, CurInfo(), 1, ShipCustomShipInfoData(0, CurInfo(), 1) - 1);

@@ -6,15 +6,23 @@
     "ScriptName": "Mod_ExpCaravan",
     "ScriptFileOut": "D:\\Mod_ExpCaravan.scr",
     "ScriptTextOut": "D:\\Mod_ExpCaravan.txt",
+    "LangDatIn": "",
+    "LangDatOut": "",
+    "MainDatIn": "",
+    "MainDatOut": "",
+    "CacheDatIn": "",
+    "CacheDatOut": "",
+    "ExportLangTxt": false,
+    "ExportLangDat": false,
     "Visual.Objects": [
         {
             "ConstellationCount": 0,
             "DialogAnswers": [
                 {
+                    "Type": "TDialogAnswer",
                     "Name": "fastexit",
                     "Pos.x": 0,
-                    "Pos.y": 565,
-                    "Type": "TDialogAnswer",
+                    "Pos.y": 855,
                     "Parent": -1,
                     "#": 77,
                     "Msg": "Конец связи",
@@ -24,10 +32,10 @@
             ],
             "DialogMessages": [
                 {
+                    "Type": "TDialogMsg",
                     "Name": "",
                     "Pos.x": 0,
-                    "Pos.y": 495,
-                    "Type": "TDialogMsg",
+                    "Pos.y": 785,
                     "Parent": -1,
                     "#": 76,
                     "Msg": "<0>",
@@ -37,25 +45,30 @@
             ],
             "Dialogs": [
                 {
-                    "Name": "Kor_d",
                     "Type": "TDialog",
+                    "Name": "Kor_d",
                     "Pos.x": 0,
-                    "Pos.y": 425,
+                    "Pos.y": 715,
                     "Parent": -1,
                     "#": 74
                 },
                 {
-                    "Name": "Prot_d",
                     "Type": "TDialog",
+                    "Name": "Prot_d",
                     "Pos.x": 120,
-                    "Pos.y": 425,
+                    "Pos.y": 715,
                     "Parent": -1,
                     "#": 75
                 }
             ],
             "Groups": [
                 {
+                    "Type": "TGroup",
                     "Name": "PlayerGroup",
+                    "Pos.x": 0,
+                    "Pos.y": 320,
+                    "Parent": -1,
+                    "#": 43,
                     "Owner": 62,
                     "Group.Type": 126,
                     "CntShipMin": 1,
@@ -78,15 +91,15 @@
                     "StrengthMax": "0",
                     "Ruins": "",
                     "+Planet": "KorovanStart",
-                    "+State": 0,
-                    "Type": "TGroup",
-                    "Pos.x": 80,
-                    "Pos.y": 300,
-                    "Parent": -1,
-                    "#": 43
+                    "+State": 0
                 },
                 {
+                    "Type": "TGroup",
                     "Name": "Transport",
+                    "Pos.x": 180,
+                    "Pos.y": 320,
+                    "Parent": -1,
+                    "#": 44,
                     "Owner": 62,
                     "Group.Type": 16,
                     "CntShipMin": 0,
@@ -109,15 +122,15 @@
                     "StrengthMax": "0",
                     "Ruins": "",
                     "+Planet": "KorovanStart",
-                    "+State": 1,
-                    "Type": "TGroup",
-                    "Pos.x": 170,
-                    "Pos.y": 300,
-                    "Parent": -1,
-                    "#": 44
+                    "+State": 1
                 },
                 {
+                    "Type": "TGroup",
                     "Name": "Warriors",
+                    "Pos.x": 330,
+                    "Pos.y": 320,
+                    "Parent": -1,
+                    "#": 45,
                     "Owner": 62,
                     "Group.Type": 4,
                     "CntShipMin": 0,
@@ -140,15 +153,15 @@
                     "StrengthMax": "0",
                     "Ruins": "",
                     "+Planet": "KorovanStart",
-                    "+State": 2,
-                    "Type": "TGroup",
-                    "Pos.x": 260,
-                    "Pos.y": 300,
-                    "Parent": -1,
-                    "#": 45
+                    "+State": 2
                 },
                 {
+                    "Type": "TGroup",
                     "Name": "Pirates",
+                    "Pos.x": 0,
+                    "Pos.y": 380,
+                    "Parent": -1,
+                    "#": 46,
                     "Owner": 62,
                     "Group.Type": 126,
                     "CntShipMin": 0,
@@ -171,18 +184,17 @@
                     "StrengthMax": "0",
                     "Ruins": "",
                     "+Planet": "KorovanPlanetFinish",
-                    "+State": 12,
-                    "Type": "TGroup",
-                    "Pos.x": 350,
-                    "Pos.y": 300,
-                    "Parent": -1,
-                    "#": 46
+                    "+State": 12
                 }
             ],
             "Items": [
                 {
                     "Type": "TItem",
                     "Name": "Cargo_1",
+                    "Pos.x": 0,
+                    "Pos.y": 275,
+                    "Parent": -1,
+                    "#": 40,
                     "Class": 5,
                     "Item.Type": 0,
                     "Size": 10,
@@ -190,15 +202,15 @@
                     "Radius": 150,
                     "Owner": 6,
                     "Useless": "",
-                    "+Place": "",
-                    "Pos.x": 0,
-                    "Pos.y": 255,
-                    "Parent": -1,
-                    "#": 40
+                    "+Place": ""
                 },
                 {
                     "Type": "TItem",
                     "Name": "Cargo_2",
+                    "Pos.x": 90,
+                    "Pos.y": 275,
+                    "Parent": -1,
+                    "#": 41,
                     "Class": 5,
                     "Item.Type": 0,
                     "Size": 10,
@@ -206,15 +218,15 @@
                     "Radius": 150,
                     "Owner": 6,
                     "Useless": "",
-                    "+Place": "",
-                    "Pos.x": 90,
-                    "Pos.y": 255,
-                    "Parent": -1,
-                    "#": 41
+                    "+Place": ""
                 },
                 {
                     "Type": "TItem",
                     "Name": "Cargo_3",
+                    "Pos.x": 180,
+                    "Pos.y": 275,
+                    "Parent": -1,
+                    "#": 42,
                     "Class": 5,
                     "Item.Type": 0,
                     "Size": 10,
@@ -222,36 +234,37 @@
                     "Radius": 150,
                     "Owner": 6,
                     "Useless": "",
-                    "+Place": "",
-                    "Pos.x": 180,
-                    "Pos.y": 255,
-                    "Parent": -1,
-                    "#": 42
+                    "+Place": ""
                 }
             ],
             "Operations": [
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": 0,
+                    "Pos.y": 925,
+                    "Parent": -1,
+                    "#": 47,
                     "Code.Type": "Global",
                     "Code": [
                         "//Первое событие случиться не раньше, чем через два с половиной года после старта",
-                        " if(CurTurn() > 1030)",
-                        " {",
-                        "     //Событие будет повторяться не чаще, чем раз в три года",
-                        "     if(CurTurn() - GLastTurnRun(GScriptName) > 912) {",
-                        "         GRun();",
-                        "         //NewsAdd('Внимание! Мод ExpCaravan начал свою работу. Сообщите Marshalska Rokossovsky на сервере Discord или Telegram');",
-                        "     }",
-                        " }"
-                    ],
-                    "#": 47,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 0,
-                    "Pos.y": 635
+                        "if(CurTurn() > 1030)",
+                        "{",
+                        "    //Событие будет повторяться не чаще, чем раз в три года",
+                        "    if(CurTurn() - GLastTurnRun(GScriptName) > 912) {",
+                        "        GRun();",
+                        "        //NewsAdd('Внимание! Мод ExpCaravan начал свою работу. Сообщите Marshalska Rokossovsky на сервере Discord или Telegram');",
+                        "    }",
+                        "}"
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": 60,
+                    "Pos.y": 925,
+                    "Parent": -1,
+                    "#": 48,
                     "Code.Type": "Init",
                     "Code": [
                         "groups = newarray(1);",
@@ -272,15 +285,15 @@
                         "    }",
                         "}*/",
                         "vScst = -1;"
-                    ],
-                    "#": 48,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 60,
-                    "Pos.y": 635
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": 120,
+                    "Pos.y": 925,
+                    "Parent": -1,
+                    "#": 49,
                     "Code.Type": "Turn",
                     "Code": [
                         "//Значения переменной vScst:",
@@ -449,7 +462,7 @@
                         "                for(j = 1; j <= ShipCntWeapon(groups[i]); j = j + 1)",
                         "                {",
                         "                    tdw2 = ShipWeapon(groups[i], j);",
-                        "                    if(GetEquipmentStats(tdw2, 2) <= Dist(tdw, groups[i])) WeaponTarget(tdw2, tdw);",
+                        "                    if(GetEquipmentStats(tdw2, 2) >= Dist(tdw, groups[i])) WeaponTarget(tdw2, tdw);",
                         "                }",
                         "            }",
                         "        }",
@@ -554,6 +567,7 @@
                         "    AddItemToShip(tdw, tdw2);",
                         "",
                         "    //Экипируем транспорт",
+                        "    tdw2 = ShipItems(tdw, 0); //Корпус (tdw2 до этого - последний ящик с грузом)",
                         "    if(GetEquipmentStats(tdw2, 5) < 1) ShipSpecialBonuses(tdw, bonSlotDroid, 1);",
                         "    if(GetEquipmentStats(tdw2, 7) < 1) ShipSpecialBonuses(tdw, bonSlotDef, 1);",
                         "    ShipSpecialBonuses(tdw, bonSlotWeapon, 2);",
@@ -980,15 +994,15 @@
                         "        if(!GroupCount(Pirates)) AllShipOut();",
                         "    }",
                         "}"
-                    ],
-                    "#": 49,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 120,
-                    "Pos.y": 635
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": 160,
+                    "Pos.y": 345,
+                    "Parent": -1,
+                    "#": 78,
                     "Code.Type": "Turn",
                     "Code": [
                         "if(GroupCount(Warriors)) {",
@@ -1005,14 +1019,15 @@
                         "  ChangeState(9);",
                         "  exit;",
                         "}"
-                    ],
-                    "#": 78,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 80
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": 310,
+                    "Pos.y": 345,
+                    "Parent": -1,
+                    "#": 79,
                     "Code.Type": "Turn",
                     "Code": [
                         "if(!GroupCount(Transport) && caravan_was_started) {",
@@ -1108,14 +1123,15 @@
                         "    exit;",
                         "  }",
                         "}"
-                    ],
-                    "#": 79,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 160
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": -20,
+                    "Pos.y": 465,
+                    "Parent": -1,
+                    "#": 80,
                     "Code.Type": "Turn",
                     "Code": [
                         "//Транспорт крутиться на месте, ожидая военных",
@@ -1127,14 +1143,15 @@
                         "  ChangeState(1);",
                         "  exit;",
                         "}"
-                    ],
-                    "#": 80,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 240
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": 70,
+                    "Pos.y": 465,
+                    "Parent": -1,
+                    "#": 81,
                     "Code.Type": "Turn",
                     "Code": [
                         "if(GroupCount(Warriors)) {",
@@ -1147,14 +1164,15 @@
                         "  ChangeState(9);",
                         "  exit;",
                         "}"
-                    ],
-                    "#": 81,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 320
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": 220,
+                    "Pos.y": 465,
+                    "Parent": -1,
+                    "#": 82,
                     "Code.Type": "Turn",
                     "Code": [
                         "if(StarOwner(KorovanStarFinish)!=0) {",
@@ -1168,14 +1186,15 @@
                         "  if(ItemIn(Cargo_3, CurShip)) cargoDelivered = cargoDelivered + 1;",
                         "  ShipDestroy(CurShip);",
                         "}"
-                    ],
-                    "#": 82,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 400
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": -20,
+                    "Pos.y": 490,
+                    "Parent": -1,
+                    "#": 83,
                     "Code.Type": "Turn",
                     "Code": [
                         "if(EndState) {",
@@ -1268,14 +1287,15 @@
                         "    exit;",
                         "  }",
                         "}"
-                    ],
-                    "#": 83,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 480
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": 130,
+                    "Pos.y": 490,
+                    "Parent": -1,
+                    "#": 84,
                     "Code.Type": "Turn",
                     "Code": [
                         "if(!GroupCount(Transport)) {",
@@ -1374,14 +1394,15 @@
                         "    ChangeState('W_JumpHome');",
                         "  }",
                         "}"
-                    ],
-                    "#": 84,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 560
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": 310,
+                    "Pos.y": 490,
+                    "Parent": -1,
+                    "#": 85,
                     "Code.Type": "Turn",
                     "Code": [
                         "if(GroupCount(Transport)) {",
@@ -1476,39 +1497,42 @@
                         "    exit;",
                         "  }",
                         "}"
-                    ],
-                    "#": 85,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 640
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": -20,
+                    "Pos.y": 515,
+                    "Parent": -1,
+                    "#": 86,
                     "Code.Type": "Turn",
                     "Code": [
                         "if(EndState) {",
                         "  ShipDestroy(CurShip);",
                         "}"
-                    ],
-                    "#": 86,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 720
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": 130,
+                    "Pos.y": 515,
+                    "Parent": -1,
+                    "#": 87,
                     "Code.Type": "Turn",
                     "Code": [
                         "OrderLock(CurShip, 0);",
                         "if(EndState) ShipDestroy(CurShip);"
-                    ],
-                    "#": 87,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 800
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": 220,
+                    "Pos.y": 515,
+                    "Parent": -1,
+                    "#": 88,
                     "Code.Type": "Turn",
                     "Code": [
                         "OrderLock(CurShip, 0);",
@@ -1527,14 +1551,15 @@
                         "    if(ItemIn(Cargo_3, CurShip)) cargoDelivered = cargoDelivered + 1;",
                         "    ShipDestroy(CurShip);",
                         "}"
-                    ],
-                    "#": 88,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 880
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": -20,
+                    "Pos.y": 405,
+                    "Parent": -1,
+                    "#": 89,
                     "Code.Type": "Turn",
                     "Code": [
                         "if(ShipInNormalSpace(CurShip)) {",
@@ -1568,14 +1593,15 @@
                         "    exit;",
                         "  }",
                         "}"
-                    ],
-                    "#": 89,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 1040
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": 310,
+                    "Pos.y": 515,
+                    "Parent": -1,
+                    "#": 90,
                     "Code.Type": "Turn",
                     "Code": [
                         "j = ShipFreeSpace(CurShip);",
@@ -1603,14 +1629,15 @@
                         "    exit;",
                         "  }",
                         "}"
-                    ],
-                    "#": 90,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 1120
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": -20,
+                    "Pos.y": 540,
+                    "Parent": -1,
+                    "#": 91,
                     "Code.Type": "Turn",
                     "Code": [
                         "if(!ItemIn(Cargo_3, KorovanStarFinish)) {",
@@ -1640,14 +1667,15 @@
                         "    }",
                         "  }",
                         "}"
-                    ],
-                    "#": 91,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 1200
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": 100,
+                    "Pos.y": 540,
+                    "Parent": -1,
+                    "#": 92,
                     "Code.Type": "Turn",
                     "Code": [
                         "if(!ItemIn(Cargo_2, KorovanStarFinish)) {",
@@ -1677,14 +1705,15 @@
                         "    }",
                         "  }",
                         "}"
-                    ],
-                    "#": 92,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 1280
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": 220,
+                    "Pos.y": 540,
+                    "Parent": -1,
+                    "#": 93,
                     "Code.Type": "Turn",
                     "Code": [
                         "if(!ItemIn(Cargo_1, KorovanStarFinish)) {",
@@ -1714,14 +1743,15 @@
                         "    }",
                         "  }",
                         "}"
-                    ],
-                    "#": 93,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 1360
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": -20,
+                    "Pos.y": 565,
+                    "Parent": -1,
+                    "#": 94,
                     "Code.Type": "Turn",
                     "Code": [
                         "//Пират сбежал, а если ему повезло, то ещё и прихватил с собой контейнер",
@@ -1732,14 +1762,15 @@
                         "    if(ItemIn(Cargo_3, CurShip)) cargoStolen = cargoStolen + 1;",
                         "    ShipDestroy(CurShip);",
                         "}"
-                    ],
-                    "#": 94,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 1440
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": 100,
+                    "Pos.y": 565,
+                    "Parent": -1,
+                    "#": 95,
                     "Code.Type": "Turn",
                     "Code": [
                         "if(!ItemIn(Cargo_1, ShipStar(CurShip))) {",
@@ -1957,14 +1988,15 @@
                         "      exit;",
                         "  }",
                         "}"
-                    ],
-                    "#": 95,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 1520
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": 220,
+                    "Pos.y": 565,
+                    "Parent": -1,
+                    "#": 96,
                     "Code.Type": "Turn",
                     "Code": [
                         "//Военный летает рядом с группой, ожидает, когда можно будет пальнуть по назначенному ему грузу",
@@ -2182,14 +2214,15 @@
                         "      exit;",
                         "  }",
                         "}"
-                    ],
-                    "#": 96,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 1600
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": -20,
+                    "Pos.y": 590,
+                    "Parent": -1,
+                    "#": 97,
                     "Code.Type": "Turn",
                     "Code": [
                         "//Военный летает рядом с группой, ожидает, когда можно будет пальнуть по назначенному ему грузу",
@@ -2407,14 +2440,15 @@
                         "      exit;",
                         "  }",
                         "}"
-                    ],
-                    "#": 97,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 1680
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": 100,
+                    "Pos.y": 590,
+                    "Parent": -1,
+                    "#": 98,
                     "Code.Type": "Turn",
                     "Code": [
                         "if(ShipInHyperSpace(CurShip))",
@@ -2425,14 +2459,15 @@
                         "if(EndState) {",
                         "  ChangeState('W_Home');",
                         "}"
-                    ],
-                    "#": 98,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 1760
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": 250,
+                    "Pos.y": 590,
+                    "Parent": -1,
+                    "#": 99,
                     "Code.Type": "Turn",
                     "Code": [
                         "if(ShipInHyperSpace(CurShip))",
@@ -2443,14 +2478,15 @@
                         "if(EndState) {",
                         "  ChangeState('T_LandHome');",
                         "}"
-                    ],
-                    "#": 99,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 1840
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": -20,
+                    "Pos.y": 615,
+                    "Parent": -1,
+                    "#": 100,
                     "Code.Type": "Turn",
                     "Code": [
                         "//Военный летает рядом с группой, ожидает, когда можно будет пальнуть по назначенному ему грузу",
@@ -2595,14 +2631,15 @@
                         "      exit;",
                         "  }",
                         "}"
-                    ],
-                    "#": 100,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 1920
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": -20,
+                    "Pos.y": 715,
+                    "Parent": -1,
+                    "#": 101,
                     "Code.Type": "Turn",
                     "Code": [
                         "tdw = GetTalkShip();",
@@ -2615,15 +2652,15 @@
                         "else tstr = '</color>' + CT(\"Script.Mod_ExpCaravan.5\");",
                         "DChange(0);",
                         "exit;"
-                    ],
-                    "#": 101,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": -20,
-                    "Pos.y": 425
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": 100,
+                    "Pos.y": 715,
+                    "Parent": -1,
+                    "#": 102,
                     "Code.Type": "Turn",
                     "Code": [
                         "tdw = GetTalkShip();",
@@ -2636,24 +2673,19 @@
                         "else tstr = '</color>' + CT(\"Script.Mod_ExpCaravan.15\");",
                         "DChange(0);",
                         "exit;"
-                    ],
-                    "#": 102,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 100,
-                    "Pos.y": 425
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": -20,
+                    "Pos.y": 785,
+                    "Parent": -1,
+                    "#": 103,
                     "Code.Type": "Turn",
                     "Code": [
                         "DAdd(0);"
-                    ],
-                    "#": 103,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": -20,
-                    "Pos.y": 495
+                    ]
                 }
             ],
             "Places": [
@@ -2661,7 +2693,7 @@
                     "Type": "TPlace",
                     "Name": "ToFinishStar",
                     "Pos.x": 0,
-                    "Pos.y": 300,
+                    "Pos.y": 185,
                     "Parent": -1,
                     "#": 35,
                     "Place.Type": 3,
@@ -2676,7 +2708,7 @@
                     "Type": "TPlace",
                     "Name": "NearTransport",
                     "Pos.x": 90,
-                    "Pos.y": 300,
+                    "Pos.y": 185,
                     "Parent": -1,
                     "#": 36,
                     "Place.Type": 5,
@@ -2691,7 +2723,7 @@
                     "Type": "TPlace",
                     "Name": "Near_C3",
                     "Pos.x": 180,
-                    "Pos.y": 300,
+                    "Pos.y": 185,
                     "Parent": -1,
                     "#": 37,
                     "Place.Type": 4,
@@ -2706,7 +2738,7 @@
                     "Type": "TPlace",
                     "Name": "Near_C2",
                     "Pos.x": 270,
-                    "Pos.y": 300,
+                    "Pos.y": 185,
                     "Parent": -1,
                     "#": 38,
                     "Place.Type": 4,
@@ -2721,7 +2753,7 @@
                     "Type": "TPlace",
                     "Name": "Near_C1",
                     "Pos.x": 360,
-                    "Pos.y": 300,
+                    "Pos.y": 185,
                     "Parent": -1,
                     "#": 39,
                     "Place.Type": 4,
@@ -2735,23 +2767,12 @@
             ],
             "Planets": [
                 {
+                    "Type": "TPlanet",
                     "Name": "KorovanStart",
-                    "Race": 63,
-                    "Owner": 63,
-                    "Economy": 14,
-                    "Goverment": 62,
-                    "RangeMin": 0,
-                    "RangeMax": 100,
-                    "Dialog": -1,
-                    "+Star": "PlayerStar",
-                    "Type": "TPlanet",
                     "Pos.x": 0,
-                    "Pos.y": 210,
+                    "Pos.y": 230,
                     "Parent": -1,
-                    "#": 32
-                },
-                {
-                    "Name": "KorovanPlanetFinish",
+                    "#": 32,
                     "Race": 63,
                     "Owner": 63,
                     "Economy": 14,
@@ -2759,15 +2780,31 @@
                     "RangeMin": 0,
                     "RangeMax": 100,
                     "Dialog": -1,
-                    "+Star": "KorovanStarFinish",
-                    "Type": "TPlanet",
-                    "Pos.x": 90,
-                    "Pos.y": 210,
-                    "Parent": -1,
-                    "#": 33
+                    "+Star": "PlayerStar"
                 },
                 {
+                    "Type": "TPlanet",
+                    "Name": "KorovanPlanetFinish",
+                    "Pos.x": 90,
+                    "Pos.y": 230,
+                    "Parent": -1,
+                    "#": 33,
+                    "Race": 63,
+                    "Owner": 63,
+                    "Economy": 14,
+                    "Goverment": 62,
+                    "RangeMin": 0,
+                    "RangeMax": 100,
+                    "Dialog": -1,
+                    "+Star": "KorovanStarFinish"
+                },
+                {
+                    "Type": "TPlanet",
                     "Name": "PiratePlanet",
+                    "Pos.x": 180,
+                    "Pos.y": 230,
+                    "Parent": -1,
+                    "#": 34,
                     "Race": 63,
                     "Owner": 129,
                     "Economy": 14,
@@ -2775,17 +2812,17 @@
                     "RangeMin": 0,
                     "RangeMax": 100,
                     "Dialog": -1,
-                    "+Star": "PirateStar",
-                    "Type": "TPlanet",
-                    "Pos.x": 180,
-                    "Pos.y": 210,
-                    "Parent": -1,
-                    "#": 34
+                    "+Star": "PirateStar"
                 }
             ],
             "Ships": [
                 {
+                    "Type": "TStarShip",
                     "Name": "",
+                    "Pos.x": 0,
+                    "Pos.y": 95,
+                    "Parent": -1,
+                    "#": 31,
                     "Count": 1,
                     "Owner": 62,
                     "Ship.Type": 126,
@@ -2804,74 +2841,73 @@
                     "StrengthMin": "0",
                     "StrengthMax": "0",
                     "Ruins": "",
-                    "+Star": "PlayerStar",
-                    "Type": "TStarShip",
-                    "Pos.x": 0,
-                    "Pos.y": 120,
-                    "Parent": -1,
-                    "#": 31
+                    "+Star": "PlayerStar"
                 }
             ],
             "Stars": [
                 {
-                    "Name": "PlayerStar",
-                    "Priority": 0,
-                    "NoKling": true,
-                    "NoComeKling": true,
                     "Type": "TStar",
+                    "Name": "PlayerStar",
                     "Pos.x": 0,
-                    "Pos.y": 165,
+                    "Pos.y": 140,
                     "Parent": -1,
                     "#": 28,
-                    "Constellation": 0
+                    "Constellation": 0,
+                    "Priority": 0,
+                    "NoKling": true,
+                    "NoComeKling": true
                 },
                 {
-                    "Name": "KorovanStarFinish",
-                    "Priority": 1,
-                    "NoKling": true,
-                    "NoComeKling": true,
                     "Type": "TStar",
+                    "Name": "KorovanStarFinish",
                     "Pos.x": 90,
-                    "Pos.y": 165,
+                    "Pos.y": 140,
                     "Parent": -1,
                     "#": 29,
-                    "Constellation": 0
+                    "Constellation": 0,
+                    "Priority": 1,
+                    "NoKling": true,
+                    "NoComeKling": true
                 },
                 {
-                    "Name": "PirateStar",
-                    "Priority": 2,
-                    "NoKling": false,
-                    "NoComeKling": false,
                     "Type": "TStar",
+                    "Name": "PirateStar",
                     "Pos.x": 180,
-                    "Pos.y": 165,
+                    "Pos.y": 140,
                     "Parent": -1,
                     "#": 30,
-                    "Constellation": 0
+                    "Constellation": 0,
+                    "Priority": 2,
+                    "NoKling": false,
+                    "NoComeKling": false
                 }
             ],
             "States": [
                 {
+                    "Type": "TState",
                     "Name": "PlayerState",
+                    "Pos.x": 0,
+                    "Pos.y": 345,
+                    "Parent": -1,
+                    "#": 50,
                     "Move": 0,
                     "MoveObj": -1,
                     "Attack.Count": 0,
-                    "Attack.Items": [],
                     "TakeItem": -1,
                     "TakeAllItem": false,
                     "OnTalk": "",
                     "OnActCode": "",
                     "EType": 0,
                     "EUnique": "",
-                    "EMsg": "",
-                    "Type": "TState",
-                    "Pos.x": 0,
-                    "Pos.y": 325,
-                    "Parent": -1,
-                    "#": 50
+                    "EMsg": ""
                 },
                 {
+                    "Type": "TState",
                     "Name": "T_MoveToJump",
+                    "Pos.x": 180,
+                    "Pos.y": 345,
+                    "Parent": -1,
+                    "#": 51,
                     "Move": 1,
                     "MoveObj": 35,
                     "Attack.Count": 1,
@@ -2886,15 +2922,15 @@
                     "OnActCode": "Kor_d",
                     "EType": 0,
                     "EUnique": "",
-                    "EMsg": "",
-                    "Type": "TState",
-                    "Pos.x": 90,
-                    "Pos.y": 325,
-                    "Parent": -1,
-                    "#": 51
+                    "EMsg": ""
                 },
                 {
+                    "Type": "TState",
                     "Name": "W_FollowStart",
+                    "Pos.x": 330,
+                    "Pos.y": 345,
+                    "Parent": -1,
+                    "#": 52,
                     "Move": 2,
                     "MoveObj": 44,
                     "Attack.Count": 1,
@@ -2909,15 +2945,15 @@
                     "OnActCode": "Prot_d",
                     "EType": 0,
                     "EUnique": "",
-                    "EMsg": "",
-                    "Type": "TState",
-                    "Pos.x": 180,
-                    "Pos.y": 325,
-                    "Parent": -1,
-                    "#": 52
+                    "EMsg": ""
                 },
                 {
+                    "Type": "TState",
                     "Name": "T_Wait",
+                    "Pos.x": 0,
+                    "Pos.y": 465,
+                    "Parent": -1,
+                    "#": 53,
                     "Move": 0,
                     "MoveObj": -1,
                     "Attack.Count": 1,
@@ -2932,15 +2968,15 @@
                     "OnActCode": "Kor_d",
                     "EType": 0,
                     "EUnique": "",
-                    "EMsg": "",
-                    "Type": "TState",
-                    "Pos.x": 270,
-                    "Pos.y": 325,
-                    "Parent": -1,
-                    "#": 53
+                    "EMsg": ""
                 },
                 {
+                    "Type": "TState",
                     "Name": "T_JumpEnd",
+                    "Pos.x": 90,
+                    "Pos.y": 465,
+                    "Parent": -1,
+                    "#": 54,
                     "Move": 3,
                     "MoveObj": 29,
                     "Attack.Count": 1,
@@ -2955,15 +2991,15 @@
                     "OnActCode": "Kor_d",
                     "EType": 0,
                     "EUnique": "",
-                    "EMsg": "",
-                    "Type": "TState",
-                    "Pos.x": 360,
-                    "Pos.y": 325,
-                    "Parent": -1,
-                    "#": 54
+                    "EMsg": ""
                 },
                 {
+                    "Type": "TState",
                     "Name": "T_LandEnd",
+                    "Pos.x": 240,
+                    "Pos.y": 465,
+                    "Parent": -1,
+                    "#": 55,
                     "Move": 4,
                     "MoveObj": 33,
                     "Attack.Count": 1,
@@ -2978,15 +3014,15 @@
                     "OnActCode": "Kor_d",
                     "EType": 0,
                     "EUnique": "",
-                    "EMsg": "",
-                    "Type": "TState",
-                    "Pos.x": 450,
-                    "Pos.y": 325,
-                    "Parent": -1,
-                    "#": 55
+                    "EMsg": ""
                 },
                 {
+                    "Type": "TState",
                     "Name": "W_JumpEnd",
+                    "Pos.x": 0,
+                    "Pos.y": 490,
+                    "Parent": -1,
+                    "#": 56,
                     "Move": 3,
                     "MoveObj": 29,
                     "Attack.Count": 1,
@@ -3001,15 +3037,15 @@
                     "OnActCode": "Prot_d",
                     "EType": 0,
                     "EUnique": "",
-                    "EMsg": "",
-                    "Type": "TState",
-                    "Pos.x": 540,
-                    "Pos.y": 325,
-                    "Parent": -1,
-                    "#": 56
+                    "EMsg": ""
                 },
                 {
+                    "Type": "TState",
                     "Name": "W_FollowEnd",
+                    "Pos.x": 150,
+                    "Pos.y": 490,
+                    "Parent": -1,
+                    "#": 57,
                     "Move": 2,
                     "MoveObj": 44,
                     "Attack.Count": 1,
@@ -3024,15 +3060,15 @@
                     "OnActCode": "Prot_d",
                     "EType": 0,
                     "EUnique": "",
-                    "EMsg": "",
-                    "Type": "TState",
-                    "Pos.x": 630,
-                    "Pos.y": 325,
-                    "Parent": -1,
-                    "#": 57
+                    "EMsg": ""
                 },
                 {
+                    "Type": "TState",
                     "Name": "W_Wait",
+                    "Pos.x": 330,
+                    "Pos.y": 490,
+                    "Parent": -1,
+                    "#": 58,
                     "Move": 0,
                     "MoveObj": -1,
                     "Attack.Count": 1,
@@ -3047,15 +3083,15 @@
                     "OnActCode": "Prot_d",
                     "EType": 0,
                     "EUnique": "",
-                    "EMsg": "",
-                    "Type": "TState",
-                    "Pos.x": 720,
-                    "Pos.y": 325,
-                    "Parent": -1,
-                    "#": 58
+                    "EMsg": ""
                 },
                 {
+                    "Type": "TState",
                     "Name": "T_LandHome",
+                    "Pos.x": 0,
+                    "Pos.y": 515,
+                    "Parent": -1,
+                    "#": 59,
                     "Move": 4,
                     "MoveObj": 32,
                     "Attack.Count": 1,
@@ -3070,15 +3106,15 @@
                     "OnActCode": "Kor_d",
                     "EType": 0,
                     "EUnique": "",
-                    "EMsg": "",
-                    "Type": "TState",
-                    "Pos.x": 810,
-                    "Pos.y": 325,
-                    "Parent": -1,
-                    "#": 59
+                    "EMsg": ""
                 },
                 {
+                    "Type": "TState",
                     "Name": "W_Home",
+                    "Pos.x": 150,
+                    "Pos.y": 515,
+                    "Parent": -1,
+                    "#": 60,
                     "Move": 4,
                     "MoveObj": 32,
                     "Attack.Count": 1,
@@ -3093,15 +3129,15 @@
                     "OnActCode": "Prot_d",
                     "EType": 0,
                     "EUnique": "",
-                    "EMsg": "",
-                    "Type": "TState",
-                    "Pos.x": 900,
-                    "Pos.y": 325,
-                    "Parent": -1,
-                    "#": 60
+                    "EMsg": ""
                 },
                 {
+                    "Type": "TState",
                     "Name": "W_End",
+                    "Pos.x": 240,
+                    "Pos.y": 515,
+                    "Parent": -1,
+                    "#": 61,
                     "Move": 4,
                     "MoveObj": 33,
                     "Attack.Count": 1,
@@ -3116,34 +3152,33 @@
                     "OnActCode": "Prot_d",
                     "EType": 0,
                     "EUnique": "",
-                    "EMsg": "",
-                    "Type": "TState",
-                    "Pos.x": 990,
-                    "Pos.y": 325,
-                    "Parent": -1,
-                    "#": 61
+                    "EMsg": ""
                 },
                 {
+                    "Type": "TState",
                     "Name": "P_Wait",
+                    "Pos.x": 0,
+                    "Pos.y": 405,
+                    "Parent": -1,
+                    "#": 62,
                     "Move": 0,
                     "MoveObj": -1,
                     "Attack.Count": 0,
-                    "Attack.Items": [],
                     "TakeItem": -1,
                     "TakeAllItem": false,
                     "OnTalk": "",
                     "OnActCode": "",
                     "EType": 0,
                     "EUnique": "",
-                    "EMsg": "",
-                    "Type": "TState",
-                    "Pos.x": 1080,
-                    "Pos.y": 325,
-                    "Parent": -1,
-                    "#": 62
+                    "EMsg": ""
                 },
                 {
+                    "Type": "TState",
                     "Name": "P_Attack",
+                    "Pos.x": 330,
+                    "Pos.y": 515,
+                    "Parent": -1,
+                    "#": 63,
                     "Move": 2,
                     "MoveObj": 44,
                     "Attack.Count": 2,
@@ -3159,15 +3194,15 @@
                     "OnActCode": "",
                     "EType": 0,
                     "EUnique": "",
-                    "EMsg": "",
-                    "Type": "TState",
-                    "Pos.x": 1170,
-                    "Pos.y": 325,
-                    "Parent": -1,
-                    "#": 63
+                    "EMsg": ""
                 },
                 {
+                    "Type": "TState",
                     "Name": "P_Grab3",
+                    "Pos.x": 0,
+                    "Pos.y": 540,
+                    "Parent": -1,
+                    "#": 64,
                     "Move": 1,
                     "MoveObj": 37,
                     "Attack.Count": 1,
@@ -3182,15 +3217,15 @@
                     "OnActCode": "",
                     "EType": 0,
                     "EUnique": "",
-                    "EMsg": "",
-                    "Type": "TState",
-                    "Pos.x": 1260,
-                    "Pos.y": 325,
-                    "Parent": -1,
-                    "#": 64
+                    "EMsg": ""
                 },
                 {
+                    "Type": "TState",
                     "Name": "P_Grab2",
+                    "Pos.x": 120,
+                    "Pos.y": 540,
+                    "Parent": -1,
+                    "#": 65,
                     "Move": 1,
                     "MoveObj": 38,
                     "Attack.Count": 1,
@@ -3205,15 +3240,15 @@
                     "OnActCode": "",
                     "EType": 0,
                     "EUnique": "",
-                    "EMsg": "",
-                    "Type": "TState",
-                    "Pos.x": 1350,
-                    "Pos.y": 325,
-                    "Parent": -1,
-                    "#": 65
+                    "EMsg": ""
                 },
                 {
+                    "Type": "TState",
                     "Name": "P_Grab1",
+                    "Pos.x": 240,
+                    "Pos.y": 540,
+                    "Parent": -1,
+                    "#": 66,
                     "Move": 1,
                     "MoveObj": 39,
                     "Attack.Count": 1,
@@ -3228,15 +3263,15 @@
                     "OnActCode": "",
                     "EType": 0,
                     "EUnique": "",
-                    "EMsg": "",
-                    "Type": "TState",
-                    "Pos.x": 1440,
-                    "Pos.y": 325,
-                    "Parent": -1,
-                    "#": 66
+                    "EMsg": ""
                 },
                 {
+                    "Type": "TState",
                     "Name": "P_Escape",
+                    "Pos.x": 0,
+                    "Pos.y": 565,
+                    "Parent": -1,
+                    "#": 67,
                     "Move": 3,
                     "MoveObj": 30,
                     "Attack.Count": 1,
@@ -3251,15 +3286,15 @@
                     "OnActCode": "",
                     "EType": 0,
                     "EUnique": "",
-                    "EMsg": "",
-                    "Type": "TState",
-                    "Pos.x": 1530,
-                    "Pos.y": 325,
-                    "Parent": -1,
-                    "#": 67
+                    "EMsg": ""
                 },
                 {
+                    "Type": "TState",
                     "Name": "W_Grab1",
+                    "Pos.x": 120,
+                    "Pos.y": 565,
+                    "Parent": -1,
+                    "#": 68,
                     "Move": 1,
                     "MoveObj": 39,
                     "Attack.Count": 1,
@@ -3274,15 +3309,15 @@
                     "OnActCode": "Prot_d",
                     "EType": 0,
                     "EUnique": "",
-                    "EMsg": "",
-                    "Type": "TState",
-                    "Pos.x": 1620,
-                    "Pos.y": 325,
-                    "Parent": -1,
-                    "#": 68
+                    "EMsg": ""
                 },
                 {
+                    "Type": "TState",
                     "Name": "W_Grab2",
+                    "Pos.x": 240,
+                    "Pos.y": 565,
+                    "Parent": -1,
+                    "#": 69,
                     "Move": 1,
                     "MoveObj": 38,
                     "Attack.Count": 1,
@@ -3297,15 +3332,15 @@
                     "OnActCode": "Prot_d",
                     "EType": 0,
                     "EUnique": "",
-                    "EMsg": "",
-                    "Type": "TState",
-                    "Pos.x": 1710,
-                    "Pos.y": 325,
-                    "Parent": -1,
-                    "#": 69
+                    "EMsg": ""
                 },
                 {
+                    "Type": "TState",
                     "Name": "W_Grab3",
+                    "Pos.x": 0,
+                    "Pos.y": 590,
+                    "Parent": -1,
+                    "#": 70,
                     "Move": 1,
                     "MoveObj": 37,
                     "Attack.Count": 1,
@@ -3320,15 +3355,15 @@
                     "OnActCode": "Prot_d",
                     "EType": 0,
                     "EUnique": "",
-                    "EMsg": "",
-                    "Type": "TState",
-                    "Pos.x": 1800,
-                    "Pos.y": 325,
-                    "Parent": -1,
-                    "#": 70
+                    "EMsg": ""
                 },
                 {
+                    "Type": "TState",
                     "Name": "W_JumpHome",
+                    "Pos.x": 120,
+                    "Pos.y": 590,
+                    "Parent": -1,
+                    "#": 71,
                     "Move": 3,
                     "MoveObj": 28,
                     "Attack.Count": 1,
@@ -3343,15 +3378,15 @@
                     "OnActCode": "Prot_d",
                     "EType": 0,
                     "EUnique": "",
-                    "EMsg": "",
-                    "Type": "TState",
-                    "Pos.x": 1890,
-                    "Pos.y": 325,
-                    "Parent": -1,
-                    "#": 71
+                    "EMsg": ""
                 },
                 {
+                    "Type": "TState",
                     "Name": "T_JumpHome",
+                    "Pos.x": 270,
+                    "Pos.y": 590,
+                    "Parent": -1,
+                    "#": 72,
                     "Move": 3,
                     "MoveObj": 28,
                     "Attack.Count": 1,
@@ -3366,15 +3401,15 @@
                     "OnActCode": "Kor_d",
                     "EType": 0,
                     "EUnique": "",
-                    "EMsg": "",
-                    "Type": "TState",
-                    "Pos.x": 1980,
-                    "Pos.y": 325,
-                    "Parent": -1,
-                    "#": 72
+                    "EMsg": ""
                 },
                 {
+                    "Type": "TState",
                     "Name": "W_MoveAround",
+                    "Pos.x": 0,
+                    "Pos.y": 615,
+                    "Parent": -1,
+                    "#": 73,
                     "Move": 2,
                     "MoveObj": 45,
                     "Attack.Count": 1,
@@ -3389,12 +3424,7 @@
                     "OnActCode": "",
                     "EType": 0,
                     "EUnique": "",
-                    "EMsg": "",
-                    "Type": "TState",
-                    "Pos.x": 2070,
-                    "Pos.y": 325,
-                    "Parent": -1,
-                    "#": 73
+                    "EMsg": ""
                 }
             ],
             "Variables": [
@@ -3423,7 +3453,7 @@
                 {
                     "Type": "TVar",
                     "Name": "tdw2",
-                    "Pos.x": 420,
+                    "Pos.x": 390,
                     "Pos.y": 0,
                     "Parent": -1,
                     "#": 2,
@@ -3434,7 +3464,7 @@
                 {
                     "Type": "TVar",
                     "Name": "i",
-                    "Pos.x": 510,
+                    "Pos.x": 450,
                     "Pos.y": 0,
                     "Parent": -1,
                     "#": 3,
@@ -3445,7 +3475,7 @@
                 {
                     "Type": "TVar",
                     "Name": "j",
-                    "Pos.x": 600,
+                    "Pos.x": 510,
                     "Pos.y": 0,
                     "Parent": -1,
                     "#": 4,
@@ -3456,7 +3486,7 @@
                 {
                     "Type": "TVar",
                     "Name": "vScst",
-                    "Pos.x": 690,
+                    "Pos.x": 570,
                     "Pos.y": 0,
                     "Parent": -1,
                     "#": 5,
@@ -3467,7 +3497,7 @@
                 {
                     "Type": "TVar",
                     "Name": "groups",
-                    "Pos.x": 780,
+                    "Pos.x": 660,
                     "Pos.y": 0,
                     "Parent": -1,
                     "#": 6,
@@ -3478,7 +3508,7 @@
                 {
                     "Type": "TVar",
                     "Name": "attack",
-                    "Pos.x": 870,
+                    "Pos.x": 750,
                     "Pos.y": 0,
                     "Parent": -1,
                     "#": 7,
@@ -3489,7 +3519,7 @@
                 {
                     "Type": "TVar",
                     "Name": "enRad",
-                    "Pos.x": 960,
+                    "Pos.x": 840,
                     "Pos.y": 0,
                     "Parent": -1,
                     "#": 8,
@@ -3500,7 +3530,7 @@
                 {
                     "Type": "TVar",
                     "Name": "caravan_was_started",
-                    "Pos.x": 1050,
+                    "Pos.x": 930,
                     "Pos.y": 0,
                     "Parent": -1,
                     "#": 9,
@@ -3511,7 +3541,7 @@
                 {
                     "Type": "TVar",
                     "Name": "tint",
-                    "Pos.x": 1320,
+                    "Pos.x": 1200,
                     "Pos.y": 0,
                     "Parent": -1,
                     "#": 10,
@@ -3522,7 +3552,7 @@
                 {
                     "Type": "TVar",
                     "Name": "tdw3",
-                    "Pos.x": 1410,
+                    "Pos.x": 1260,
                     "Pos.y": 0,
                     "Parent": -1,
                     "#": 11,
@@ -3533,7 +3563,7 @@
                 {
                     "Type": "TVar",
                     "Name": "groups_ID",
-                    "Pos.x": 1500,
+                    "Pos.x": 1320,
                     "Pos.y": 0,
                     "Parent": -1,
                     "#": 12,
@@ -3544,7 +3574,7 @@
                 {
                     "Type": "TVar",
                     "Name": "PK",
-                    "Pos.x": 1650,
+                    "Pos.x": 1470,
                     "Pos.y": 0,
                     "Parent": -1,
                     "#": 13,
@@ -3555,7 +3585,7 @@
                 {
                     "Type": "TVar",
                     "Name": "Inventions_points",
-                    "Pos.x": 1740,
+                    "Pos.x": 1530,
                     "Pos.y": 0,
                     "Parent": -1,
                     "#": 14,
@@ -3599,7 +3629,7 @@
                 {
                     "Type": "TVar",
                     "Name": "tfloat",
-                    "Pos.x": 390,
+                    "Pos.x": 360,
                     "Pos.y": 25,
                     "Parent": -1,
                     "#": 18,
@@ -3610,7 +3640,7 @@
                 {
                     "Type": "TVar",
                     "Name": "planetOwner",
-                    "Pos.x": 480,
+                    "Pos.x": 450,
                     "Pos.y": 25,
                     "Parent": -1,
                     "#": 19,
@@ -3621,7 +3651,7 @@
                 {
                     "Type": "TVar",
                     "Name": "cargoSize1",
-                    "Pos.x": 660,
+                    "Pos.x": 630,
                     "Pos.y": 25,
                     "Parent": -1,
                     "#": 20,
@@ -3632,7 +3662,7 @@
                 {
                     "Type": "TVar",
                     "Name": "cargoSize2",
-                    "Pos.x": 810,
+                    "Pos.x": 780,
                     "Pos.y": 25,
                     "Parent": -1,
                     "#": 21,
@@ -3643,7 +3673,7 @@
                 {
                     "Type": "TVar",
                     "Name": "cargoSize3",
-                    "Pos.x": 960,
+                    "Pos.x": 930,
                     "Pos.y": 25,
                     "Parent": -1,
                     "#": 22,
@@ -3654,7 +3684,7 @@
                 {
                     "Type": "TVar",
                     "Name": "ShotAtCargo",
-                    "Pos.x": 1110,
+                    "Pos.x": 1080,
                     "Pos.y": 25,
                     "Parent": -1,
                     "#": 23,
@@ -3665,7 +3695,7 @@
                 {
                     "Type": "TVar",
                     "Name": "cargoDelivered",
-                    "Pos.x": 1290,
+                    "Pos.x": 1260,
                     "Pos.y": 25,
                     "Parent": -1,
                     "#": 24,
@@ -3676,7 +3706,7 @@
                 {
                     "Type": "TVar",
                     "Name": "planetRace",
-                    "Pos.x": 1500,
+                    "Pos.x": 1470,
                     "Pos.y": 25,
                     "Parent": -1,
                     "#": 25,
@@ -3687,8 +3717,8 @@
                 {
                     "Type": "TVar",
                     "Name": "first_assignment_done",
-                    "Pos.x": 1650,
-                    "Pos.y": 25,
+                    "Pos.x": 0,
+                    "Pos.y": 50,
                     "Parent": -1,
                     "#": 26,
                     "Var.Type": "Int",
@@ -3698,7 +3728,7 @@
                 {
                     "Type": "TVar",
                     "Name": "cargoStolen",
-                    "Pos.x": 0,
+                    "Pos.x": 300,
                     "Pos.y": 50,
                     "Parent": -1,
                     "#": 27,
@@ -4054,5 +4084,30 @@
         }
     ],
     "BlockPar.EC.Total.Strings": 0,
-    "BlockPar.EC": []
+    "BlockPar.EC": [],
+    "Rect.Text": [
+        {
+            "Type": "TGraphRectText",
+            "Rect.Left": 632,
+            "Rect.Top": -268,
+            "Rect.Right": 1339,
+            "Rect.Bottom": -80,
+            "FStyle": 0,
+            "FColor": 10710818,
+            "BStyle": 0,
+            "BColor": 14474460,
+            "BSize": 1,
+            "BCoef": "0.300000011920929",
+            "AlignX": 0,
+            "AlignY": 0,
+            "AlignRect": false,
+            "Text": "SCR Decompiling Mod_ExpCaravan\r\n\r\nChangeState(...) -> Link to StateName\r\nDChange(...) -> Link to DMsg.Num\r\nDAdd(...) -> Link to AMsg.Num",
+            "Color": 16777215,
+            "Font": "Segoe UI",
+            "FontSize": 10,
+            "fsBold": true,
+            "fsItalic": false,
+            "fsUnderline": false
+        }
+    ]
 }

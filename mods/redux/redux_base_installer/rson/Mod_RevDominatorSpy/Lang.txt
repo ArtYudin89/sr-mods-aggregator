@@ -42,8 +42,8 @@ UselessItems ^{
         Cost=Big
         Name=ПИРС-сканер
         OnActCode ^{
-            01=if(UselessItemData(CurItem(),1)) UselessItemData(CurItem(),1,UselessItemData(CurItem(),1)-1);
-            02=if(ItemOwner(ShipEqInSlot(Player(),t_Radar)) == 6) UselessItemData(CurItem(),1,UselessItemData(CurItem(),1)-2);
+            01=if(ItemOwner(ShipEqInSlot(Player(),t_Radar)) == 6) UselessItemData(CurItem(),1,max(0,UselessItemData(CurItem(),1)-3));
+            02=else if(UselessItemData(CurItem(),1) > 0) UselessItemData(CurItem(),1,UselessItemData(CurItem(),1)-1);
         }
         OnActCodeTypes=t_OnStep
         OnActStepTypes=11
@@ -108,13 +108,13 @@ UselessItems ^{
                     02=stroka=stroka+'Сканер: ' + Name(it) + ' (мощность ' + GetEquipmentStats(it,0) + '%), уровень: ' + ItemLevel(it) + ', вес: ' + ItemSize(it) + ' тонн, стоимость: ' + ItemCost(it) + ' cr, прочность: ' + ItemDurability(it) + '%'+CT('FormInfo.br');
                 }
                 28=else stroka=stroka+'Сканер: N/A'+CT('FormInfo.br');
-                29=for(j=0;ShipSlots(s,1)>j;j=j+1)
+                29=for(j=1;ShipSlots(s,1)>=j;j=j+1)
                 30 ^{
                     01=if(ShipEqInSlot(s,t_Weapon1,j) < 1) stroka=stroka+'Орудие '+ j + ': N/A'+CT('FormInfo.br');
                     02=else
                     03 ^{
                         01=it=ShipEqInSlot(s,t_Weapon1,j);
-                        02=stroka=stroka+'Орудие 1: ' + Name(it) + ' (урон ' + GetEquipmentStats(it,1) + '-' + GetEquipmentStats(it,0) + ' ед, дальность стрельбы ' + GetEquipmentStats(it,2) + ' ед), уровень: ' + ItemLevel(it) + ', вес: ' + ItemSize(it) + ' тонн, стоимость: ' + ItemCost(it) + ' cr, прочность: ' + ItemDurability(it) + '%'+CT('FormInfo.br');
+                        02=stroka=stroka+'Орудие ' + j + ': ' + Name(it) + ' (урон ' + GetEquipmentStats(it,1) + '-' + GetEquipmentStats(it,0) + ' ед, дальность стрельбы ' + GetEquipmentStats(it,2) + ' ед), уровень: ' + ItemLevel(it) + ', вес: ' + ItemSize(it) + ' тонн, стоимость: ' + ItemCost(it) + ' cr, прочность: ' + ItemDurability(it) + '%'+CT('FormInfo.br');
                     }
                 }
                 31=CustomEther('Scanned',0,'',stroka);

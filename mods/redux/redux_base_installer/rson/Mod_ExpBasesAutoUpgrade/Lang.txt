@@ -18,7 +18,7 @@ ShipInfo ^{
                     07=if(RepairAndReloadTime <= CurTurn())
                     07 ^{
                         01=ShipCustomShipInfoData(cur_ship, cur_info, 2, CurTurn() + RndObject(25, 35, cur_ship));
-                        02=for(int j = 1; j <= ShipCntWeapon(cur_ship); j = j + 1)
+                        02=for(int j = 1; j <= 5; j = j + 1)
                         02 ^{
                             01=dword cur_gun = ShipEqInSlot(cur_ship, t_Weapon1, j);
                             02=if(MissilesToRearm(cur_gun)) MissilesToRearm(cur_gun, MissilesToRearm(cur_gun));
@@ -154,16 +154,16 @@ ShipInfo ^{
                             03=if(NoDropItem(cur_item)) continue;
                             04=FreeItem(GetItemFromShip(cur_ship, j));
                         }
-                        19=for(j = ShipArts(cur_ship) - 1; j > 0; j = j - 1)
+                        19=for(j = ShipArts(cur_ship) - 1; j >= 0; j = j - 1)
                         19 ^{
                             01=cur_item = ShipArts(cur_ship, j);
                             02=if(ItemIsInUse(cur_item)) continue;
                             03=if(NoDropItem(cur_item)) continue;
-                            04=FreeItem(GetItemFromShip(cur_ship, j));
+                            04=FreeItem(GetArtFromShip(cur_ship, cur_item));
                         }
                         20=if(HullSpecial(cur_ship) == -1 && ShipType(cur_ship) != 'PB' && ShipType(cur_ship) != 'CB')
                         20 ^{
-                            01=cur_item = ShipEqInSlot(cur_ship,t_Hull);
+                            01=cur_item = ShipEqInSlot(cur_ship,t_Hull); chance1 = 0; chance2 = 0; chance3 = 0;
                             02=if(ItemLevel(cur_item) > 3)
                             03 ^{
                                 01=int chance1=40;
@@ -185,18 +185,20 @@ ShipInfo ^{
                                 03=chance1 = 15;
                                 04=if(ShipType(cur_ship) == 'WB') chance3 = 80;
                             }
-                            08=i = RndObject(1,100,cur_ship);
-                            09=if(i < = chance1)
+                            08=int i = RndObject(1,100,cur_ship);
+                            09=if(i <= chance1)
                             10 ^{
                                 01=HullSpecial(cur_item,FindBonusByNameInCfg('ExpHullsBases_Polyxen'));
                             }
-                            11=else if(i < = chance2)
+                            11=else if(i <= chance2)
                             12 ^{
-                                01=HullSpecial(cur_item,FindBonusByNameInCfg('ExpHullsBases_Hurricane'));
+                                01=if(CurrentMods('Tweaks\ExtraArtSlots')) HullSpecial(cur_item,FindBonusByNameInCfg('ExpHullsBases_Hurricane_x4'));
+                                02=else HullSpecial(cur_item,FindBonusByNameInCfg('ExpHullsBases_Hurricane'));
                             }
-                            13=else if(i < = chance3)
+                            13=else if(i <= chance3)
                             14 ^{
-                                01=HullSpecial(cur_item,FindBonusByNameInCfg('ExpHullsBases_GSOM'));
+                                01=if(CurrentMods('Tweaks\ExtraArtSlots')) HullSpecial(cur_item,FindBonusByNameInCfg('ExpHullsBases_GSOM_x4'));
+                                02=else HullSpecial(cur_item,FindBonusByNameInCfg('ExpHullsBases_GSOM'));
                             }
                         }
                     }

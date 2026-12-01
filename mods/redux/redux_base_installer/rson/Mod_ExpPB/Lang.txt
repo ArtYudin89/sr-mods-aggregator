@@ -1,0 +1,67 @@
+Script ^{
+    Mod_ExpPB ^{
+        0=Хочу спросить пару вопросов, как пират у пирата...
+        1=Как вообще обстановочка на фронтах?
+        10=Хочу приобрести программы
+        11=Мне нужны ноды
+        2=И что же такое интересное вы хотите мне продать?
+        3=Мне нужно починить оборудование
+        4=Меня интересует смена подданства
+        5=Я хочу перейти на сторону пиратского клана
+        6=Я хочу получить обратно рейнджерское звание
+        7=Как заработать пиратский рейтинг?
+        8=<0>
+        9=Я слышал, у вас есть камуфляжное устройство
+    }
+}
+FormRuins ^{
+    PB ^{
+        AskQuestion ^{
+            PlayerAsk=AskQuestionPlayerAskBlock
+        }
+        Chameleon ^{
+            PlayerAsk=ChameleonPlayerAskBlock
+        }
+        ChangeNationality ^{
+            ChangeNationality=ChangeNationalityChangeNationalityBlock
+        }
+        ChangeSide ^{
+            ChangeSideToNormal=ChangeSideChangeSideToNormalBlock
+            ChangeSideToPirate=ChangeSideChangeSideToPirateBlock
+        }
+        Grouping ^{
+            Back=Вернуться назад
+            Biomodules=Говорят, у вас тут можно разжиться биомодулями
+            BodyMods=Модификации тела
+            BodyModsMsg=Значит, задумал что-то в себе переделать? Дело хорошее, <Player>. Мы тут мастера на все руки. Что будем менять?
+            Shop=Что у вас можно купить?
+            ShopMsg=Ну гляди, <Player>, чем богаты. Что из этого тебя интересует?
+        }
+        Nod ^{
+            PlayerAsk=NodPlayerAskBlock
+        }
+        Program ^{
+            PlayerAsk=ProgramPlayerAskBlock
+        }
+        Repair ^{
+            PlayerSend=RepairPlayerSendBlock
+        }
+        SabCrack ^{
+            PlayerInfo=SabCrackPlayerInfoBlock
+        }
+        WarWithKlingAndCoalition ^{
+            PlayerSend=WarWithKlingAndCoalitionPlayerSendBlock
+        }
+    }
+}
+ShipInfo ^{
+    AddInfo ^{
+        CustomInfos ^{
+            ExpPB_NodeReserve ^{
+                Description=Запас нодов пиратской базы (имитация NodeReserve движка, скрытая)
+                Icon=911
+                Name=
+            }
+        }
+    }
+}

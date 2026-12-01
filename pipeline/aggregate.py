@@ -132,9 +132,215 @@ def gdrive_id(url):
 
 
 def unit_source(unit):
-    """Ссылка на раздачу юнита: GDrive (`gdrive`) или прямая (`url`, напр. последний релиз
-    GitHub). Пусто — разовая выкладка (архив кладут в cache/ руками)."""
-    return unit.get('gdrive') or unit.get('url') or ''
+    """Ссылка на раздачу юнита: GDrive (`gdrive`), прямая (`url`, напр. последний релиз
+    GitHub) или релиз GitHub по тегу (`github_release`). Пусто — разовая выкладка (архив
+    кладут в cache/ руками)."""
+    return unit.get('gdrive') or unit.get('url') or unit.get('github_release') or ''
+
+
+# ---------------------------------------------------------------------------
+# Релиз GitHub как раздача (`github_release`)
+# ---------------------------------------------------------------------------
+# С 27.11.2026 Redux, Reflection и Community Mods раздаются из GitHub Releases
+# (cheniska/Space-Rangers-Mods) с постоянными тегами redux / reflection / community.
+# Имена файлов меняются с версией, поэтому юнит берёт их по маскам `assets` (fnmatch
+# без учёта регистра; `assets_exclude` сильнее). API отдаёт имя, размер и sha256 каждого
+# файла — отпечаток без скачивания, как у папки GDrive, и проверка скачанного.
+#   kind 'file'   — под маски должен подойти ровно один файл (архив или установщик);
+#   kind 'folder' — все подошедшие файлы в cache/<имя>.folder (установщик Inno с томами .bin).
+
+_GH_RELEASE_RE = re.compile(r'github\.com/([\w.-]+/[\w.-]+)/releases/tag/([^/?#\s]+)')
+_GH_RELEASES = {}            # (repo, tag) -> JSON релиза, на один прогон
+GH_API_TRIES = 3
+
+
+def gh_release_ref(url):
+    """'https://github.com/<owner>/<repo>/releases/tag/<tag>' -> ('<owner>/<repo>', '<tag>')."""
+    m = _GH_RELEASE_RE.search(url or '')
+    return (m.group(1), m.group(2)) if m else None
+
+
+def _gh_release_json(repo, tag):
+    """JSON релиза из API GitHub (кэш на прогон). Токен (GH_API_TOKEN) — только сюда, на
+    api.github.com: без него 60 запросов в час на адрес, а адрес раннера общий."""
+    key = (repo, tag)
+    if key in _GH_RELEASES:
+        return _GH_RELEASES[key]
+    import requests
+    headers = {'Accept': 'application/vnd.github+json',
+               'User-Agent': 'sr-mods-aggregator'}
+    tok = os.environ.get('GH_API_TOKEN')
+    if tok:
+        headers['Authorization'] = 'Bearer ' + tok
+    url = f'https://api.github.com/repos/{repo}/releases/tags/{tag}'
+    last = None
+    for attempt in range(GH_API_TRIES):
+        try:
+            r = requests.get(url, headers=headers, timeout=LIST_TIMEOUT)
+            if r.status_code == 404:
+                raise RuntimeError(f'релиз {repo}@{tag} не найден (404)')
+            r.raise_for_status()
+            _GH_RELEASES[key] = r.json()
+            return _GH_RELEASES[key]
+        except RuntimeError:
+            raise
+        except Exception as e:           # сеть, DPI, 5xx — повторить
+            last = e
+    raise RuntimeError(f'API релиза {repo}@{tag} недоступен: {last}')
+
+
+def _gh_match(name, pats):
+    return any(fnmatch.fnmatch(name.lower(), p.lower()) for p in pats)
+
+
+_WIN_RESERVED = {'CON', 'PRN', 'AUX', 'NUL', *(f'COM{i}' for i in range(1, 10)),
+                 *(f'LPT{i}' for i in range(1, 10))}
+
+
+def _gh_bad_name(name):
+    """Имя файла релиза, которое нельзя класть в cache/ как есть (путь, устройство Windows)."""
+    return (not name or name in ('.', '..') or '/' in name or '\\' in name or ':' in name
+            or name.split('.')[0].upper() in _WIN_RESERVED or name.rstrip(' .') != name)
+
+
+def gh_release_assets(unit, release=None):
+    """Файлы релиза юнита под маски `assets` (нет масок — все) минус `assets_exclude`,
+    по имени. Файлы, заливка которых не закончена, не берём. Имя с путём или имя
+    устройства Windows, два имени, различающиеся только регистром, — ошибка."""
+    ref = gh_release_ref(unit.get('github_release'))
+    if not ref:
+        raise ValueError(f'не распознан релиз: {unit.get("github_release")!r} '
+                         f'(нужно https://github.com/<owner>/<repo>/releases/tag/<tag>)')
+    rel = release if release is not None else _gh_release_json(*ref)
+    inc = unit.get('assets') or ['*']
+    exc = unit.get('assets_exclude') or []
+    if not all(isinstance(p, str) for p in list(inc) + list(exc)):
+        raise ValueError(f'{unit.get("name")}: маски assets / assets_exclude — строки')
+    out, seen = [], set()
+    for a in rel.get('assets', []):
+        name = a.get('name') or ''
+        if a.get('state', 'uploaded') != 'uploaded':
+            continue                     # заливка ещё идёт
+        if not _gh_match(name, inc) or _gh_match(name, exc):
+            continue
+        if _gh_bad_name(name) or name.lower() in seen:
+            raise ValueError(f'имя файла релиза не годится для cache/: {name!r}')
+        seen.add(name.lower())
+        out.append(a)
+    return sorted(out, key=lambda a: a['name'])
+
+
+def _gh_asset_sig(assets):
+    parts = [f"{a['name']}|{a.get('size')}|{a.get('digest') or a.get('updated_at') or ''}"
+             for a in assets]
+    return hashlib.sha256('\n'.join(parts).encode('utf-8')).hexdigest()
+
+
+def _gh_asset_ok(path, asset, fresh=False):
+    """Файл на диске — тот же, что в релизе: размер и sha256 из API. Без sha256 (digest)
+    файл в cache/ не считаем тем же (fresh=False): того же размера бывают и старые байты;
+    только что скачанный (fresh=True) проверяем по размеру."""
+    p = Path(path)
+    if not p.is_file() or p.stat().st_size != asset.get('size'):
+        return False
+    dg = asset.get('digest') or ''
+    if not dg.startswith('sha256:'):
+        return fresh
+    return sha256_file(p) == dg.split(':', 1)[1]
+
+
+def _gh_fetch_asset(asset, dest):
+    """Скачать файл релиза в dest с повторами и сверить размер и sha256 с API."""
+    last = None
+    for attempt in range(GH_API_TRIES):
+        try:
+            download_url(asset['browser_download_url'], dest)
+            if _gh_asset_ok(dest, asset, fresh=True):
+                return dest
+            last = RuntimeError(f'{asset["name"]}: размер или sha256 не совпали с релизом')
+        except Exception as e:           # обрыв (DPI режет github по SNI) — повторить
+            last = e
+    Path(dest).unlink(missing_ok=True)
+    raise RuntimeError(f'не скачан {asset["name"]}: {last}')
+
+
+def download_gh_release(unit, no_download):
+    """Скачать файлы релиза юнита в cache/. Возвращает (path, digest), как download()."""
+    name = unit['name']
+    folder = unit.get('kind') == 'folder'
+    if no_download:
+        if folder:
+            d = CACHE / f'{name}.folder'
+            if not d.exists():
+                raise FileNotFoundError(f'--no-download, нет cache/{name}.folder')
+            return d, dir_hash(d)
+        cached = [p for p in CACHE.glob(f'{name}.*')
+                  if p.suffix not in ('.part', '.folder')]
+        if not cached:
+            raise FileNotFoundError(f'--no-download, нет cache/{name}.*')
+        return cached[0], sha256_file(cached[0])
+    assets = gh_release_assets(unit)
+    masks = unit.get('assets') or ['*']
+    if not assets:
+        raise RuntimeError(f'в релизе {unit["github_release"]} нет файлов под маски {masks}')
+    if not folder and len(assets) != 1:
+        raise RuntimeError(f'юнит-файл: под маски {masks} подошло {len(assets)} файлов '
+                           f'({", ".join(a["name"] for a in assets)}), нужен ровно один')
+    CACHE.mkdir(parents=True, exist_ok=True)
+    if not folder:
+        a = assets[0]
+        tmp = CACHE / f'{name}.part'
+        tmp.unlink(missing_ok=True)
+        print(f'    релиз: {a["name"]} ({human(a.get("size") or 0)})')
+        _gh_fetch_asset(a, tmp)
+        return _settle_download(name, tmp)
+    out = CACHE / f'{name}.folder'
+    out.mkdir(parents=True, exist_ok=True)
+    want = {a['name'] for a in assets}
+    for p in list(out.iterdir()):        # файлы прошлой версии в распаковку не берём
+        if p.name not in want:
+            shutil.rmtree(p) if p.is_dir() else p.unlink()
+    for a in assets:
+        target = out / a['name']
+        if _gh_asset_ok(target, a):
+            print(f'    релиз: {a["name"]} — уже в cache/')
+            continue
+        print(f'    релиз: {a["name"]} ({human(a.get("size") or 0)})')
+        _gh_fetch_asset(a, target)
+    return out, dir_hash(out)
+
+
+def gh_release_unclaimed(cfg):
+    """Сверка релизов с юнитами: ({'repo@tag': [имена файлов, которые не берёт ни один
+    включённый юнит]}, {'repo@tag': 'почему не проверить'}). Так видно выход новой версии
+    или фиксов под неё: маски юнитов закреплены за версией, и новый файл сам в каталог не
+    поедет. Известные лишние файлы — `github_release_ignore` в конфиге:
+    {'<owner>/<repo>@<tag>': [маски]}. Файлы, заливка которых не закончена, не считаем."""
+    ignore = cfg.get('github_release_ignore', {})
+    by_rel = {}
+    for u in cfg.get('units', []):
+        if u.get('enabled', True) and u.get('github_release'):
+            ref = gh_release_ref(u['github_release'])
+            if ref:
+                by_rel.setdefault(ref, []).append(u)
+    unclaimed, errors = {}, {}
+    for (repo, tag), units in sorted(by_rel.items()):
+        key = f'{repo}@{tag}'
+        try:
+            rel = _gh_release_json(repo, tag)
+            claimed = set()
+            for u in units:
+                claimed |= {a['name'] for a in gh_release_assets(u, rel)}
+            rest = [a.get('name', '') for a in rel.get('assets', [])
+                    if a.get('state', 'uploaded') == 'uploaded'
+                    and a.get('name') not in claimed
+                    and not _gh_match(a.get('name', ''), ignore.get(key, []))]
+        except Exception as e:           # сбой API или маски не должен ронять прогон
+            errors[key] = str(e)
+            continue
+        if rest:
+            unclaimed[key] = sorted(rest)
+    return unclaimed, errors
 
 
 def dir_hash(d):
@@ -198,7 +404,15 @@ def remote_signature(unit, rclone_exe, remote):
       * файл  -> sha256Checksum (Drive API);
       * папка -> sha256 от строк '<path>|<size>|<sha256>' всех файлов (rclone lsjson).
     Возвращает строку или None (метаданные недоступны -> откат к download-then-compare).
-    У юнита с прямой ссылкой (`url`) отпечатка нет: он маленький, его сравнивают по хэшу."""
+    У юнита с прямой ссылкой (`url`) отпечатка нет: он маленький, его сравнивают по хэшу.
+    Релиз GitHub (`github_release`) -> sha256 от '<имя>|<размер>|<digest>' файлов под маски."""
+    if unit.get('github_release'):
+        try:
+            assets = gh_release_assets(unit)
+        except Exception as e:
+            print(f'    [warn] отпечаток релиза {unit["name"]}: {e}')
+            return None
+        return _gh_asset_sig(assets) if assets else None
     if not rclone_exe or not unit.get('gdrive'):
         return None
     gid = gdrive_id(unit['gdrive'])
@@ -346,9 +560,12 @@ def download_rclone(unit, remote, no_download):
 def download(unit, no_download, rclone_remote='gdrive'):
     """Скачать юнит в cache/. Возвращает (path, digest). path = файл или каталог.
     Папки и 'shared'-юниты — через rclone (надёжно для сотен файлов и для приватных);
-    одиночные публичные файлы — через gdown; прямая ссылка (`url`) — обычным HTTP."""
+    одиночные публичные файлы — через gdown; прямая ссылка (`url`) — обычным HTTP;
+    релиз GitHub (`github_release`) — файлы под маски `assets`."""
     name = unit['name']
     is_folder = unit.get('kind') == 'folder'
+    if unit.get('github_release'):
+        return download_gh_release(unit, no_download)
     if is_folder or unit.get('access') == 'shared':
         return download_rclone(unit, rclone_remote, no_download)
 
@@ -961,6 +1178,12 @@ def build_asset_track(cfg, units, do_upload, repo_slug, fetch=False, lean=False,
             if not fetch:
                 print(f'  {name}: нет в cache/ (нужен --fetch) — пропуск')
                 continue
+            if unit.get('manual') and os.environ.get('GITHUB_ACTIONS') == 'true':
+                # тяжёлый юнит (база Redux, 7+ ГиБ) диск раннера не вмещает — его ассеты
+                # заливает локальный прогон
+                record_failure(name, 'ассеты', f'нет {len(need)} блобов на HF — '
+                               f'manual-юнит, нужен локальный прогон --assets')
+                continue
             try:
                 print(f'  {name}: скачивание ...')
                 arc, _ = download(unit, False, remote)
@@ -978,9 +1201,19 @@ def build_asset_track(cfg, units, do_upload, repo_slug, fetch=False, lean=False,
         base = stamp()
         from collections import defaultdict
         by_mod = defaultdict(list)               # mod_key -> [sha,...]
+        stale = []
         for sh, (rel, size) in need.items():
             if (ext / rel).exists():
+                # Раздачу качаем заново (облако чистит cache): автор мог сменить файл после
+                # обработки юнита. Под sha из описи кладём только те же байты.
+                if sha256_file(ext / rel) != sh:
+                    stale.append(rel)
+                    continue
                 by_mod[mod_key(rel)].append(sh)
+        if stale:
+            record_failure(name, 'ассеты: раздача сменилась',
+                           f'{len(stale)} файлов не совпали с описью (пропущены, нужен '
+                           f'повторный прогон юнита): {", ".join(stale[:5])}')
         uploaded = 0
         uchunks = REPO / '_unit_chunks'
         if uchunks.exists():
@@ -1675,7 +1908,8 @@ def _fold_fix_overlays(cfg, variants):
     (нет родительского варианта), остаются самостоятельными дескрипторами."""
     units = cfg.get('units', [])
     camp_unit_of = {u['name']: f"{u['camp']}/{u['name']}" for u in units}
-    fix_units = [u for u in units if u.get('role') == 'fixes']
+    # выключенный фикс (фиксы прошлой версии базы) не накладываем: его опись в mods/ осталась
+    fix_units = [u for u in units if u.get('role') == 'fixes' and u.get('enabled', True)]
     fix_units.sort(key=lambda u: (u.get('load_order') or 999, u['name']))
 
     folded = added = 0
@@ -1809,6 +2043,8 @@ def build_descriptors(cfg):
     for unit_dir in sorted(MODS.glob('*/*')):
         camp_unit = f'{unit_dir.parent.name}/{unit_dir.name}'
         unit_cfg = unit_by_key.get(camp_unit)
+        if unit_cfg is not None and not unit_cfg.get('enabled', True):
+            continue        # выключенный юнит игрокам не раздаём (опись в mods/ хранится)
         code_dir = unit_dir / 'code'
         # Источник истины — сам code/ на диске. code.manifest.json мог отстать, если
         # юнит переагрегировали (новое содержимое code/), но --code-track ещё не
@@ -1990,6 +2226,8 @@ def build_descriptors(cfg):
     #   assets — графика/музыка; mod — обычный мод.
     packs = {}
     for u in cfg.get('units', []):
+        if not u.get('enabled', True):
+            continue
         name, camp = u['name'], u['camp']
         unit_dir = MODS / camp / name
         cm = load_json(unit_dir / 'code.manifest.json', {}).get('files', {})
@@ -2426,6 +2664,17 @@ def main():
                           repo_slug=cfg.get('github', {}).get('repo', ''),
                           fetch=a.fetch, lean=a.lean, remote=remote)
         return
+
+    # Релизы GitHub: файл, который не берёт ни один юнит, — новая версия или фиксы под неё.
+    # Маски юнитов закреплены за версией, сам он в каталог не поедет: сообщить (в сводку ❌).
+    if not a.only and not a.no_download:
+        unclaimed, rel_errors = gh_release_unclaimed(cfg)
+        for key, names in unclaimed.items():
+            record_failure(key, 'релиз GitHub',
+                           'файлы не берёт ни один юнит (новая версия? поправьте маски '
+                           f'assets или github_release_ignore): {", ".join(names)}')
+        for key, err in rel_errors.items():
+            record_failure(key, 'релиз GitHub', f'сверка с юнитами не выполнена: {err}')
 
     manual_pending = []
     content_results = {}

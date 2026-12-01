@@ -6,6 +6,14 @@
     "ScriptName": "Mod_ShuSmugglers",
     "ScriptFileOut": "D:\\Mod_ShuSmugglers.scr",
     "ScriptTextOut": "D:\\Mod_ShuSmugglers.txt",
+    "LangDatIn": "",
+    "LangDatOut": "",
+    "MainDatIn": "",
+    "MainDatOut": "",
+    "CacheDatIn": "",
+    "CacheDatOut": "",
+    "ExportLangTxt": false,
+    "ExportLangDat": false,
     "Visual.Objects": [
         {
             "ConstellationCount": 0,
@@ -14,7 +22,12 @@
             "Dialogs": [],
             "Groups": [
                 {
+                    "Type": "TGroup",
                     "Name": "Smugglers",
+                    "Pos.x": 0,
+                    "Pos.y": 180,
+                    "Parent": -1,
+                    "#": 14,
                     "Owner": 62,
                     "Group.Type": 126,
                     "CntShipMin": 0,
@@ -37,30 +50,30 @@
                     "StrengthMax": "0",
                     "Ruins": "",
                     "+Planet": "SpawnPlanet",
-                    "+State": 0,
-                    "Type": "TGroup",
-                    "Pos.x": 0,
-                    "Pos.y": 250,
-                    "Parent": -1,
-                    "#": 14
+                    "+State": 0
                 }
             ],
             "Items": [],
             "Operations": [
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": 0,
+                    "Pos.y": 310,
+                    "Parent": -1,
+                    "#": 15,
                     "Code.Type": "Global",
                     "Code": [
-                        "GRun();"
-                    ],
-                    "#": 15,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 0,
-                    "Pos.y": 510
+                        "if(!GCntRun(GScriptName)) GRun();"
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": 60,
+                    "Pos.y": 310,
+                    "Parent": -1,
+                    "#": 16,
                     "Code.Type": "Init",
                     "Code": [
                         "function g_SpawnSmuggler(dword spawnPlanet) {",
@@ -99,7 +112,7 @@
                         "            }",
                         "        }",
                         "        //Аналогично для ГЗП",
-                        "        if(GetEquipmentStats(cur_item, 7))",
+                        "        if(GetEquipmentStats(ShipEqInSlot(tmp, t_Hull), 7))",
                         "        {",
                         "            if(!ShipEqInSlot(tmp, t_DefGenerator))",
                         "            {",
@@ -159,7 +172,13 @@
                         "",
                         "            if(ShipFreeSpace(tmp) > 15) {",
                         "                if(!Rnd(0,2)) {",
-                        "                    cur_item = CreateQuestItem('Remains_'+Rnd(0,23),Kling);",
+                        "                    int rem_series = Rnd(0,2);",
+                        "                    //Remains_0-8 общие для всех серий, 9-13 блазерские, 14-18 келлерские, 19-23 терронские",
+                        "                    int rem_num = Rnd(0,13);",
+                        "                    if(rem_num > 8 && rem_series == 1) rem_num = rem_num + 5;",
+                        "                    else if(rem_num > 8 && rem_series == 2) rem_num = rem_num + 10;",
+                        "                    cur_item = CreateQuestItem('Remains_' + rem_num, Kling);",
+                        "                    ItemSubrace(cur_item, rem_series);",
                         "                    if(ItemSize(cur_item) > 15) ItemSize(cur_item,15);",
                         "                    AddItemToShip(tmp,cur_item);",
                         "                    ShipCalcParam(tmp);",
@@ -224,19 +243,19 @@
                         "        }",
                         "",
                         "        ShipCalcParam(tmp);",
-                        "        if(ShipFreeSpace(tmp) < 0) throw 'ACHTUNG! ERROR DURING CREATING SMUGGLER! REPORT MARSHALSKA! PLANNED CRASH FOR FASTER FIX!';",
+                        "        if(ShipFreeSpace(tmp) < 0) ShipImproveItems(tmp, 0); //Устраняем перевес (расширяет корпус)",
                         "",
                         "        ShipJoin(Smugglers, tmp);",
                         "}"
-                    ],
-                    "#": 16,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 60,
-                    "Pos.y": 510
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": 120,
+                    "Pos.y": 310,
+                    "Parent": -1,
+                    "#": 17,
                     "Code.Type": "Turn",
                     "Code": [
                         "if(timer <= CurTurn())",
@@ -260,7 +279,7 @@
                         "        {",
                         "            tmp2 = GalaxyStar(i);",
                         "            //Пропускаем пиратский сектор",
-                        "            if(tmp2 == PlanetToStar(PlanetPirateClan()) || tmp2 == GalaxyStar(71)) continue;",
+                        "            if(StarToCon(tmp2) == StarToCon(PlanetToStar(PlanetPirateClan()))) continue;",
                         "            //Ищем пиратские планеты и заносим в массив",
                         "            if(StarOwner(tmp2) == 2)",
                         "            {",
@@ -280,9 +299,9 @@
                         "        //Если подходящих планет слишком мало, то никого не спавним",
                         "        if(ArrayDim(piratePlanets) <= 1) exit;",
                         "",
-                        "        g_SpawnSmuggler(spawnPlanet);",
-                        "",
                         "        spawnPlanet = piratePlanets[RndObject(1, ArrayDim(piratePlanets) - 1, PlanetPirateClan())];",
+                        "",
+                        "        g_SpawnSmuggler(spawnPlanet);",
                         "    }",
                         "",
                         "    //Обновляем таймер появления",
@@ -337,29 +356,30 @@
                         "        }",
                         "    }",
                         "}"
-                    ],
-                    "#": 17,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 120,
-                    "Pos.y": 510
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": -20,
+                    "Pos.y": 205,
+                    "Parent": -1,
+                    "#": 19,
                     "Code.Type": "Turn",
                     "Code": [
                         "ShipStanding(CurShip,6);"
-                    ],
-                    "#": 19,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 80
+                    ]
                 }
             ],
             "Places": [],
             "Planets": [
                 {
+                    "Type": "TPlanet",
                     "Name": "SpawnPlanet",
+                    "Pos.x": 0,
+                    "Pos.y": 135,
+                    "Parent": -1,
+                    "#": 13,
                     "Race": 62,
                     "Owner": 62,
                     "Economy": 14,
@@ -367,17 +387,17 @@
                     "RangeMin": 0,
                     "RangeMax": 100,
                     "Dialog": -1,
-                    "+Star": "SpawnStar",
-                    "Type": "TPlanet",
-                    "Pos.x": 0,
-                    "Pos.y": 160,
-                    "Parent": -1,
-                    "#": 13
+                    "+Star": "SpawnStar"
                 }
             ],
             "Ships": [
                 {
+                    "Type": "TStarShip",
                     "Name": "",
+                    "Pos.x": 0,
+                    "Pos.y": 45,
+                    "Parent": -1,
+                    "#": 12,
                     "Count": 1,
                     "Owner": 62,
                     "Ship.Type": 126,
@@ -396,47 +416,41 @@
                     "StrengthMin": "0",
                     "StrengthMax": "0",
                     "Ruins": "",
-                    "+Star": "SpawnStar",
-                    "Type": "TStarShip",
-                    "Pos.x": 0,
-                    "Pos.y": 70,
-                    "Parent": -1,
-                    "#": 12
+                    "+Star": "SpawnStar"
                 }
             ],
             "Stars": [
                 {
-                    "Name": "SpawnStar",
-                    "Priority": 0,
-                    "NoKling": false,
-                    "NoComeKling": false,
                     "Type": "TStar",
+                    "Name": "SpawnStar",
                     "Pos.x": 0,
-                    "Pos.y": 115,
+                    "Pos.y": 90,
                     "Parent": -1,
                     "#": 11,
-                    "Constellation": 0
+                    "Constellation": 0,
+                    "Priority": 0,
+                    "NoKling": false,
+                    "NoComeKling": false
                 }
             ],
             "States": [
                 {
+                    "Type": "TState",
                     "Name": "SmugglersFreeState",
+                    "Pos.x": 0,
+                    "Pos.y": 205,
+                    "Parent": -1,
+                    "#": 18,
                     "Move": 5,
                     "MoveObj": -1,
                     "Attack.Count": 0,
-                    "Attack.Items": [],
                     "TakeItem": -1,
                     "TakeAllItem": false,
                     "OnTalk": "",
                     "OnActCode": "",
                     "EType": 0,
                     "EUnique": "",
-                    "EMsg": "",
-                    "Type": "TState",
-                    "Pos.x": 0,
-                    "Pos.y": 275,
-                    "Parent": -1,
-                    "#": 18
+                    "EMsg": ""
                 }
             ],
             "Variables": [
@@ -465,7 +479,7 @@
                 {
                     "Type": "TVar",
                     "Name": "tmp3",
-                    "Pos.x": 300,
+                    "Pos.x": 270,
                     "Pos.y": 0,
                     "Parent": -1,
                     "#": 2,
@@ -476,7 +490,7 @@
                 {
                     "Type": "TVar",
                     "Name": "tmp",
-                    "Pos.x": 390,
+                    "Pos.x": 330,
                     "Pos.y": 0,
                     "Parent": -1,
                     "#": 3,
@@ -487,7 +501,7 @@
                 {
                     "Type": "TVar",
                     "Name": "tmp2",
-                    "Pos.x": 480,
+                    "Pos.x": 390,
                     "Pos.y": 0,
                     "Parent": -1,
                     "#": 4,
@@ -498,7 +512,7 @@
                 {
                     "Type": "TVar",
                     "Name": "j",
-                    "Pos.x": 570,
+                    "Pos.x": 450,
                     "Pos.y": 0,
                     "Parent": -1,
                     "#": 5,
@@ -509,7 +523,7 @@
                 {
                     "Type": "TVar",
                     "Name": "maxSmugglers",
-                    "Pos.x": 660,
+                    "Pos.x": 510,
                     "Pos.y": 0,
                     "Parent": -1,
                     "#": 6,
@@ -520,7 +534,7 @@
                 {
                     "Type": "TVar",
                     "Name": "timer",
-                    "Pos.x": 840,
+                    "Pos.x": 690,
                     "Pos.y": 0,
                     "Parent": -1,
                     "#": 7,
@@ -531,7 +545,7 @@
                 {
                     "Type": "TVar",
                     "Name": "spawnPlanet",
-                    "Pos.x": 930,
+                    "Pos.x": 780,
                     "Pos.y": 0,
                     "Parent": -1,
                     "#": 8,
@@ -542,7 +556,7 @@
                 {
                     "Type": "TVar",
                     "Name": "tstr1",
-                    "Pos.x": 1110,
+                    "Pos.x": 960,
                     "Pos.y": 0,
                     "Parent": -1,
                     "#": 9,
@@ -553,7 +567,7 @@
                 {
                     "Type": "TVar",
                     "Name": "cur_item",
-                    "Pos.x": 1200,
+                    "Pos.x": 1050,
                     "Pos.y": 0,
                     "Parent": -1,
                     "#": 10,
@@ -602,5 +616,30 @@
         }
     ],
     "BlockPar.EC.Total.Strings": 0,
-    "BlockPar.EC": []
+    "BlockPar.EC": [],
+    "Rect.Text": [
+        {
+            "Type": "TGraphRectText",
+            "Rect.Left": 632,
+            "Rect.Top": -268,
+            "Rect.Right": 1339,
+            "Rect.Bottom": -80,
+            "FStyle": 0,
+            "FColor": 10710818,
+            "BStyle": 0,
+            "BColor": 14474460,
+            "BSize": 1,
+            "BCoef": "0.300000011920929",
+            "AlignX": 0,
+            "AlignY": 0,
+            "AlignRect": false,
+            "Text": "SCR Decompiling Mod_ShuSmugglers\r\n\r\nChangeState(...) -> Link to StateName\r\nDChange(...) -> Link to DMsg.Num\r\nDAdd(...) -> Link to AMsg.Num",
+            "Color": 16777215,
+            "Font": "Segoe UI",
+            "FontSize": 10,
+            "fsBold": true,
+            "fsItalic": false,
+            "fsUnderline": false
+        }
+    ]
 }

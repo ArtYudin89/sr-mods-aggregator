@@ -108,6 +108,9 @@ GitHub Actions (`.github/workflows/`, подробно — `docs/CI_AUTOUPDATE.m
       "load_order": 10,
       "gdrive": "https://drive.google.com/file/d/<ID>",
       "url": "https://…/x.zip",        // вместо gdrive: прямая ссылка на архив (только kind=file)
+      "github_release": "https://github.com/<owner>/<repo>/releases/tag/<tag>", // вместо gdrive
+      "assets": ["Universe_Redux_1.7.0.exe", "Universe_Redux_1.7.0-*.bin"], // файлы релиза
+      "assets_exclude": ["*Fixes*"],   // опц.: эти файлы релиза НЕ брать (сильнее assets)
       "kind": "file",                  // file | folder
       "enabled": true,
       "manual": true,                  // опц.: тяжёлый — в облаке только детект+уведомление
@@ -139,6 +142,22 @@ GitHub сам ведёт её на новый релиз, если имя арх
 архивов. Так подключены моды [YartMods](https://github.com/ArtYudin89/YartMods): один архив юнитами в
 сборках Redux и Universe (`yartmods_redux`, `yartmods_universe`), с `addon` — чтобы мод не ставился вместе
 со сборкой целиком — и `drop_depends`.
+
+**Релиз GitHub** — юнит с `"github_release"` (страница релиза по постоянному тегу) и масками
+`"assets"` (имена файлов релиза, fnmatch без учёта регистра; `assets_exclude` сильнее). Так с
+27.11.2026 раздаются Redux, Reflection и Community Mods (`cheniska/Space-Rangers-Mods`, теги
+`redux`, `reflection`, `community`): тег у сборника один, файлы в релизе сменяются с версией.
+Отпечаток без скачивания — имена, размеры и sha256 файлов из API релиза, как у папки GDrive;
+скачанный файл сверяется с ними же (3 попытки). `kind: "file"` — под маски должен подойти ровно
+один файл (архив или установщик), `kind: "folder"` — все подошедшие файлы кладутся в
+`cache/<name>.folder` (установщик Inno с томами `.bin`). В облаке запросы к API идут с токеном
+задания (`GH_API_TOKEN`), локально — без него (60 запросов в час хватает).
+
+Маски закрепляют версию (`Universe_Redux_1.7.0…`), чтобы фиксы старой версии не легли на новую базу.
+Поэтому каждый прогон без `--only` сверяет релизы со всеми юнитами: файл, который не берёт ни один
+включённый юнит (вышла новая версия или фиксы под неё), попадает в сводку ❌ в Telegram — тогда
+поправить маски или включить юнит фиксов. Известные лишние файлы (фиксы прошлой версии) —
+`"github_release_ignore": {"<owner>/<repo>@<tag>": ["маска", …]}` на верхнем уровне конфига.
 
 **`drop_depends: true`** — зависимости мода (`Dependence` из `ModuleInfo.txt`) не попадают в дескриптор и
 каталог. Нужен, когда один архив лежит юнитами в нескольких сборках: лаунчер 0.28.0 ставит зависимости из

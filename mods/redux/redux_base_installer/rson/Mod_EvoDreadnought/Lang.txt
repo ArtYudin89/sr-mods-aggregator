@@ -501,6 +501,7 @@ FormIntroduction ^{
 }
 Script ^{
     Mod_EvoDreadnought ^{
+        DreadnoghtStarted=После поражения под Гралгаром наш флот получил непоправимые повреждения и долгое время был неспособен оказывать сопротивление доминаторам. К этому прибавлялось ещё и то, что многие наши ключевые верфи были потеряны, или как минимум серьёзно повреждены. Теперь же наши инженеры и механики с гордостью могут ответить, что это было преодолено. Первый дредноут, первый новый могущественный корабль Флота Межзвёздной Коалиции, наконец вновь сошёл со стапелей и готов защищать наш Рукав. Ура!
         DreadnoughtWasLaunched0=Недавно власти планеты <Planet> системы <Star> отрапортовали о введении в строй нового <color=0,50,200>рагнардума</color> <Dreadnought>. Честь и слава <color=0,50,200>малокским</color> воинам, за чьими широкими спинами отныне будет надёжно укрыт от врага весь галактический сектор <Sector>!
         DreadnoughtWasLaunched1=Срочное донесение из системы <Star>! С планеты <Planet> был только что запущен <color=0,50,200>ушичванк</color> <Dreadnought>. Пожелаем удачи нашим <color=0,50,200>пеленгским</color> коллегам в привнесении толики настоящего правосудия в жизни обитателей сектора <Sector>!
         DreadnoughtWasLaunched2=Сегодня с верфей планеты <Planet> системы <Star> был спущен <color=0,50,200>дредноут</color> <Dreadnought>. Пожелаем же удачи бравым защитникам <color=0,50,200>человечества</color>, в их руках отныне находится безопасность и процветание всего галактического сектора <Sector>!
@@ -508,12 +509,55 @@ Script ^{
         DreadnoughtWasLaunched3=Пожелаем же удачи храбрым фэянским воинам в их почётной миссии по сохранению правопорядка и обороне всего галактического сектора <Sector>!
         DreadnoughtWasLaunched4=Хаотичное нарушение вселенского равновесия, вызванного тяжёлой аурой военного времени, вынудило гаальский Конвент запустить с планеты <Planet> в системе <Star> настоящий боевой <color=0,50,200>ноозикар</color> <Dreadnought>. Следующим же постановлением Конвента стало объявление сегодняшней даты днём национального траура в связи с проявлением чрезмерной агрессии всего <color=0,50,200>гаальского</color> народа в отношении гармонии космического пространства сектора <Sector>.
         DreadnoughtWasLaunched4=Помянем вместе с убеждёнными пацифистами души всех недоброжелателей, опрометчиво пожелающих встать на пути строгого блюстителя мира - этой превосходной боевой машины!
-        DreadnoghtStarted=После поражения под Гралгаром наш флот долгое время получил непоправимые повреждения и был неспособен оказывать сопротивление доминаторам. К этому прибавлялось ещё и то, что многие наши ключевые верфи были потеряны, или как минимум серьёзно повреждены. Теперь же наши инженеры и механики с гордостью могут ответить, что это было преодолено. Первый дредноут, первый новый могущественный корабль Флота Межзвёздной Коалиции, наконец вновь сошёл со стапелей и готов защищать наш Рукав. Ура!
     }
 }
 ShipInfo ^{
     AddInfo ^{
         CustomInfos ^{
+            EvoDreadnought_CommCapitalSalvos ^{
+                Icon=0
+                Name=
+                Description=NoShow
+                OnActCode ^{
+                    01=dword ship = ScriptItemActShip();
+                    02=if(!ship) exit;
+                    03=dword info = CurInfo();
+                    04=int attacks = 0;
+                    05=dword hull = ShipItems(ship, 0);
+                    06=int special = -1;
+                    07=str hull_name = '';
+                    08=if(hull) special = HullSpecial(hull);
+                    09=if(special >= 0) hull_name = BonusNumInCfg(special);
+                    10=if(CurrentMods('OtherMods\DreadnoughtsForAll'))
+                    11 ^{
+                        01=if(hull_name == 'DreadnoughtMalocComm') attacks = 2;
+                        02=if(hull_name == 'DreadnoughtPelengComm') attacks = 2;
+                        03=if(hull_name == 'DreadnoughtPeopleComm') attacks = 2;
+                        04=if(hull_name == 'DreadnoughtFeiComm') attacks = 2;
+                        05=if(hull_name == 'DreadnoughtGaalComm') attacks = 2;
+                    }
+                    12=if(CurrentMods('OtherMods\FlagmanForAll'))
+                    13 ^{
+                        01=if(hull_name == 'FlagmanMalocComm') attacks = 2;
+                        02=if(hull_name == 'FlagmanPelengComm') attacks = 1;
+                        03=if(hull_name == 'FlagmanPeopleComm') attacks = 1;
+                        04=if(hull_name == 'FlagmanFeiComm') attacks = 1;
+                        05=if(hull_name == 'FlagmanGaalComm') attacks = 1;
+                    }
+                    14=if(!CurrentMods('Evolution\EvoDreadnought')) attacks = 0;
+                    15=if(ShipFindCustomShipInfoByType(ship, 'EvoArmada_CapitalShipInfos') >= 0) attacks = 0;
+                    16=int previous = ShipCustomShipInfoData(0, info, 1);
+                    17=int current = ShipSpecialBonuses(ship, bonAttacks);
+                    18=if(attacks != previous)
+                    19 ^{
+                        01=ShipSpecialBonuses(ship, bonAttacks, current - previous + attacks);
+                        02=ShipCustomShipInfoData(0, info, 1, attacks);
+                    }
+                    20=if(!attacks) ShipDeleteCustomShipInfo(ship, info);
+                }
+                OnActCodeTypes=t_OnStep
+                OnActStepTypes=0,11
+            }
             Artillery ^{
                 Description=На данном корабле находится мощная артустановка, позволяющая нанести колоссальный урон любой цели
                 Icon=825
@@ -577,6 +621,7 @@ ShipInfo ^{
                                 08=ShipCustomShipInfoData(0,info,2,ShipCustomShipInfoData(0,info,2)-1);
                                 09=ShipCustomShipInfoData(0,info,3,ShipCustomShipInfoData(0,info,3)+1);
                                 10=ShipAddCustomShipInfo(warrior,'AstroshipHelp','NoShow',Id(ship));
+                                11=ShipAddCustomShipInfo(warrior,'DreadnoughtFighter');
                             }
                             10=PlanetRace(plan,race);
                             11=if(was_race) PlanetOwner(plan,was_race);
@@ -587,6 +632,11 @@ ShipInfo ^{
                 }
                 OnActCodeTypes=t_OnStep
                 OnActStepTypes=0
+            }
+            DreadnoughtFighter ^{
+                Description=Истребитель, выпущенный из ангара дредноута.
+                Icon=826
+                Name=истребитель дредноута
             }
             AstroshipHelp ^{
                 Description=NoShow
@@ -642,6 +692,58 @@ ShipInfo ^{
                 OnActCodeTypes=t_OnDeath,t_OnStep
                 OnActStepTypes=0
             }
+            CorvetteDeflectors ^{
+                Description=NoShow
+                Icon=0
+                Name=
+                OnActCode ^{
+                    01=if(ScriptItemActionType(t_OnStep))
+                    02 ^{
+                        01=if(ShipCustomShipInfoData(0,CurInfo(),1)) ShipCustomShipInfoData(0,CurInfo(),1,ShipCustomShipInfoData(0,CurInfo(),1)-1);
+                        02=else
+                        03 ^{
+                            01=if(ShipCustomShipInfoData(0,CurInfo(),2))
+                            02 ^{
+                                01=ShipCustomShipInfoData(0,CurInfo(),2,0);
+                                02=ShipCustomShipInfoData(0,CurInfo(),1,Rnd(13,18));
+                            }
+                        }
+                    }
+                    03=else
+                    04 ^{
+                        01=if(ShipCustomShipInfoData(0,CurInfo(),2))
+                        02 ^{
+                            01=int i = min(ScriptItemActParam(),40);
+                            02=if(max(Rnd(1,100) + i,1) < 80) ScriptItemActParam(ScriptItemActParam() / 3);
+                        }
+                        03=else
+                        04 ^{
+                            01=if(StarBattle(ShipStar(ScriptItemActShip())))
+                            02 ^{
+                                01=ShipCustomShipInfoData(0,CurInfo(),2,1);
+                                02=ShipCustomShipInfoData(0,CurInfo(),1,Rnd(4,6));
+                            }
+                            03=else
+                            04 ^{
+                                01=dword ship = ShipGetBad(ScriptItemActShip());
+                                02=if(ship)
+                                03 ^{
+                                    01=if(ShipInStar(ship,ShipStar(ScriptItemActShip())))
+                                    02 ^{
+                                        01=if(ShipStrengthInAverageRanger(ship) > 0.6)
+                                        02 ^{
+                                            01=ShipCustomShipInfoData(0,CurInfo(),2,1);
+                                            02=ShipCustomShipInfoData(0,CurInfo(),1,Rnd(4,6));
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                OnActCodeTypes=t_OnStep,t_OnTakingDamage,t_OnTakingDamageSp,t_OnTakingDamageMi,t_OnTakingDamageEn
+                OnActStepTypes=0
+            }
             DefendedByGroup ^{
                 Description=Инфошка, докупающая корабли защиты
                 Icon=0
@@ -667,6 +769,89 @@ ShipInfo ^{
                             02=if(~ShipFindCustomShipInfoByType(ship,'Astroship')) int y = 1;
                             03=else y = 0;
                             04=RunFunctionFromScript('Mod_EvoDreadnought','CreateFollowGroup',planet,ship,y);
+                        }
+                    }
+                }
+                OnActCodeTypes=t_OnStep
+                OnActStepTypes=0
+            }
+            DreadnoughtTargeting ^{
+                Description=Улучшаем систему наведения дредноута
+                Icon=0
+                Name=
+                OnActCode ^{
+                    01=dword dtShip = ScriptItemActShip();
+                    02=if(!dtShip) exit;
+                    03=if(!ShipInNormalSpace(dtShip)) exit;
+                    04=int dtSlots = ShipSlots(dtShip, 1);
+                    05=if(dtSlots > 5) dtSlots = 5;
+                    06=int dtAttacks = ShipSpecialBonuses(dtShip, bonAttacks);
+                    07=for(int dtI = 1; dtI <= dtSlots; dtI = dtI + 1)
+                    08 ^{
+                        01=dword dtItem = ShipEqInSlot(dtShip, t_Weapon1, dtI);
+                        02=if(!dtItem) continue;
+                        03=int dtType = GetEquipmentStats(dtItem, 3);
+                        04=int dtShots = GetEquipmentStats(dtItem, 4) + dtAttacks;
+                        05=if(dtShots < 1) dtShots = 1;
+                        06=int dtDmg = GetEquipmentStats(dtItem, 1);
+                        07=if(dtType == 0) dtDmg = dtDmg + ShipSpecialBonuses(dtShip, bonWEnergy);
+                        08=if(dtType == 1) dtDmg = dtDmg + ShipSpecialBonuses(dtShip, bonWSplinter);
+                        09=if(dtType == 2) dtDmg = dtDmg + ShipSpecialBonuses(dtShip, bonWMissile);
+                        10=dtDmg = dtDmg * dtShots;
+                        11=dword dtCur = WeaponTarget(dtItem);
+                        12=int dtNeed = 0;
+                        13=if(!dtCur) dtNeed = 1;
+                        14=if(dtCur)
+                        15 ^{
+                            01=if(ObjectType(dtCur) == 5)
+                            02 ^{
+                                01=int dtHp = HullHP(dtCur);
+                                02=int dtSusc = HullDamageSuspectibility(dtCur, dtType);
+                                03=if(dtSusc < 1) dtSusc = 1;
+                                04=dtHp = dtHp * 100 / dtSusc;
+                                05=if(dtHp * 6 < dtDmg * 5) dtNeed = 1;
+                            }
+                        }
+                        16=if(dtNeed)
+                        17 ^{
+                            01=dword dtFirst = 0;
+                            02=dword dtBest = 0;
+                            03=int dtRange = GetEquipmentStats(dtItem, 2) + ShipSpecialBonuses(dtShip, bonWRadius);
+                            04=int dtN = 1;
+                            05=dword dtCand = ShipNearbyShips(dtShip, 1, 0, -1, '', '');
+                            06=while(dtCand && dtN <= 40)
+                            07 ^{
+                                01=if(Dist(dtShip, dtCand) > dtRange) break;
+                                02=int dtOk = 1;
+                                03=if(dtCand == dtCur) dtOk = 0;
+                                04=if(RelationToShip(dtShip, dtCand) > 9) dtOk = 0;
+                                05=if(!ShipInNormalSpace(dtCand)) dtOk = 0;
+                                06=for(int dtK = 1; dtK < dtI; dtK = dtK + 1)
+                                07 ^{
+                                    01=dword dtW = ShipEqInSlot(dtShip, t_Weapon1, dtK);
+                                    02=if(dtW)
+                                    03 ^{
+                                        01=if(WeaponTarget(dtW) == dtCand) dtOk = 0;
+                                    }
+                                }
+                                08=if(dtOk)
+                                09 ^{
+                                    01=if(!dtFirst) dtFirst = dtCand;
+                                    02=int dtCHp = HullHP(dtCand);
+                                    03=int dtCSusc = HullDamageSuspectibility(dtCand, dtType);
+                                    04=if(dtCSusc < 1) dtCSusc = 1;
+                                    05=dtCHp = dtCHp * 100 / dtCSusc;
+                                    06=if(dtCHp * 6 >= dtDmg * 5)
+                                    07 ^{
+                                        01=dtBest = dtCand;
+                                        02=break;
+                                    }
+                                }
+                                10=dtN = dtN + 1;
+                                11=dtCand = ShipNearbyShips(dtShip, dtN, 1, -1, '', '');
+                            }
+                            08=if(!dtBest && !dtCur) dtBest = dtFirst;
+                            09=if(dtBest) WeaponTarget(dtItem, dtBest);
                         }
                     }
                 }
@@ -755,6 +940,7 @@ ShipInfo ^{
                 Icon=0
                 Name=
                 OnActCode ^{
+                    00=if(ShipCustomShipInfoData(0,CurInfo(),1) < 1) exit;
                     01=dword station = IdToShip(ShipCustomShipInfoData(0,CurInfo(),1));
                     02=dword cur_ship = ScriptItemActShip();
                     03=if(station > 0)
@@ -841,63 +1027,6 @@ ShipInfo ^{
                 OnActCodeTypes=t_OnStep
                 OnActStepTypes=1,2,3,4,5,6,7,8,9,10
             }
-            DreadnoughtTargeting ^{
-                Description=Улучшаем систему наведения дредноута
-                Icon=0
-                Name=
-                OnActCode ^{
-                    01=for(int i = 1;i>=ShipSlots(ScriptItemActShip(),1);i=i+1)
-                    02 ^{
-                        01=dword ship = ScriptItemActShip();
-                        02=dword item = ShipEqInSlot(ship,t_Weapon1,1);
-                        03=dword cur_ship = WeaponTarget(item);
-                        04=if(cur_ship && !ShipCustomShipInfoData(0,CurInfo(),1))
-                        05 ^{
-                            01=int hp = HullHP(WeaponTarget(item));
-                            02=int dmg = GetEquipmentStats(item,1);
-                            03=if(GetEquipmentStats(item,3) == 0) dmg = dmg + ShipSpecialBonuses(ship,bonWEnergy);
-                            04=if(GetEquipmentStats(item,3) == 1) dmg = dmg + ShipSpecialBonuses(ship,bonWSplinter);
-                            05=if(GetEquipmentStats(item,3) == 2) dmg = dmg + ShipSpecialBonuses(ship,bonWMissile);
-                            06=hp = hp + (hp * (100 - HullDamageSuspectibility(cur_ship,GetEquipmentStats(item,3))) / 100);
-                            07=dmg = dmg * ShipSpecialBonuses(ship,bonAttacks);
-                            08=if(hp * 120 / 100 < dmg)
-                            09 ^{
-                                01=ShipCustomShipInfoData(0,CurInfo(),1,1);
-                                02=continue;
-                            }
-                        }
-                        06=else
-                        07 ^{
-                            01=for(int j = 1;StarShips(ShipStar(ship))>j;j=j+1)
-                            02 ^{
-                                01=cur_ship = ShipNearbyShips(ship,y,0,-1,'','');
-                                02=if(Dist(ship,cur_ship) > GetEquipmentStats(items,2) + ShipSpecialBonuses(ship,bonWRadius)) break;
-                                03=if(RelationToShip(ship,cur_ship) > 9) continue;
-                                04=if(!ShipInNormalSpace(cur_ship)) continue;
-                                05=if(i - 1 > 0)
-                                06 ^{
-                                    01=if(ship == WeaponTarget(ShipEqInSlot(ship,t_Weapon1,i-1))) continue;
-                                }
-                                07=if(i - 2 > 0)
-                                08 ^{
-                                    01=if(ship == WeaponTarget(ShipEqInSlot(ship,t_Weapon1,i-2))) continue;
-                                }
-                                09=if(i - 3 > 0)
-                                10 ^{
-                                    01=if(ship == WeaponTarget(ShipEqInSlot(ship,t_Weapon1,i-3))) continue;
-                                }
-                                11=if(i - 4 > 0)
-                                12 ^{
-                                    01=if(ship == WeaponTarget(ShipEqInSlot(ship,t_Weapon1,i-4))) continue;
-                                }
-                            }
-                        }
-                    }
-                    03=ShipCustomShipInfoData(0,CurInfo(),1,0);
-                }
-                OnActCodeTypes=t_OnStep
-                OnActStepTypes=0
-            }
             GaalNarcotics ^{
                 Description=NoShow
                 Icon=0
@@ -911,70 +1040,19 @@ ShipInfo ^{
                         04 ^{
                             01=if(ShipHealthFactor(cur_ship,i) != 0) coun = coun + 1;
                         }
-                        05=while(coun < max(1,GalaxyTechLevel()-4))
+                        05=while(coun < min(12,max(1,GalaxyTechLevel()-4)))
                         06 ^{
                             01=i = Rnd(13,24);
                             02=if(ShipHealthFactor(cur_ship,i) != 0) continue;
                             03=else
                             04 ^{
                                 01=ShipHealthFactor(cur_ship,i,ShipHealthFactor(0,i));
+                                02=coun = coun + 1;
                             }
                         }
                     }
                 }
                 OnActCodeTypes=t_OnStep
-                OnActStepTypes=0
-            }
-            CorvetteDeflectors ^{
-                Description=NoShow
-                Icon=0
-                Name=
-                OnActCode ^{
-                    01=if(ScriptItemActionType(t_OnStep))
-                    02 ^{
-                        01=if(ShipCustomShipInfoData(0,CurInfo(),1)) ShipCustomShipInfoData(0,CurInfo(),1,ShipCustomShipInfoData(0,CurInfo(),1)-1);
-                        02=else
-                        03 ^{
-                            01=if(ShipCustomShipInfoData(0,CurInfo(),2))
-                            02 ^{
-                                01=ShipCustomShipInfoData(0,CurInfo(),2,0);
-                                02=ShipCustomShipInfoData(0,CurInfo(),1,Rnd(13,18));
-                            }
-                        }
-                    }
-                    03=else
-                    04 ^{
-                        01=if(ShipCustomShipInfoData(0,CurInfo(),2))
-                        02 ^{
-                            01=int i = min(ScriptItemActParam(),40);
-                            02=if(max(Rnd(1,100) + i,1) < 80) ScriptItemActParam(ScriptItemActParam() / 3);
-                        }
-                        03=else
-                        04 ^{
-                            01=if(StarBattle(ShipStar(ScriptItemActShip())))
-                            02 ^{
-                                01=ShipCustomShipInfoData(0,CurInfo(),2,1);
-                                02=ShipCustomShipInfoData(0,CurInfo(),1,Rnd(4,6));
-                            }
-                            03=else
-                            04 ^{
-                                01=dword ship = ShipGetBad(ScriptItemActShip());
-                                02=if(ship)
-                                03 ^{
-                                    01=if(ShipInStar(ship,ShipStar(ScriptItemActShip())))
-                                    02 ^{
-                                        01=if(ShipStrengthInAverageRanger(ship) > 0.6)
-                                        02 ^{
-                                            01=ShipCustomShipInfoData(0,CurInfo(),2,1);
-                                            02=ShipCustomShipInfoData(0,CurInfo(),1,Rnd(4,6));
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-                OnActCodeTypes=t_OnStep,t_OnTakingDamage,t_OnTakingDamageSp,t_OnTakingDamageMi,t_OnTakingDamageEn
                 OnActStepTypes=0
             }
             GunBatteryLabelsSwitcher ^{
@@ -986,10 +1064,10 @@ ShipInfo ^{
                     02=if(form == 'Ship' || form == 'Scaner')
                     03 ^{
                         01=dword ship = FormCurShip();
-                        02=int attacks_count = ShipSpecialBonuses(ship, bonAttacks);
+                        02=int attacks_count = ShipSpecialBonuses(ship, bonAttacks); int i;
                         03=if(attacks_count > 0)
                         04 ^{
-                            01=for(int i = 1; i <= 5; i = i + 1)
+                            01=for(i = 1; i <= 5; i = i + 1)
                             02 ^{
                                 01=if(ShipEqInSlot(ship, t_Weapon1, i))
                                 02 ^{
@@ -1022,10 +1100,10 @@ ShipInfo ^{
                     02=if(form == 'Ship')
                     03 ^{
                         01=dword ship = FormCurShip();
-                        02=int attacks_count = ShipSpecialBonuses(ship, bonAttacks);
+                        02=int attacks_count = ShipSpecialBonuses(ship, bonAttacks); int i;
                         03=if(attacks_count > 0)
                         04 ^{
-                            01=for(int i = 1; i <= 5; i = i + 1)
+                            01=for(i = 1; i <= 5; i = i + 1)
                             02 ^{
                                 01=if(ShipEqInSlot(ship, t_Weapon1, i))
                                 02 ^{
@@ -1055,9 +1133,11 @@ ShipInfo ^{
                 Name=
                 OnActCode ^{
                     01=dword cur_ship = ScriptItemActShip();
-                    02=for(int i = 1; i < ArrayDim(GGalleonArray); i = i + 1)
-                    03 ^{
-                        01=if(Id(StarToCon(ShipStar(cur_ship))) == GGalleonArray[i])
+                    02=int sec = ShipCustomShipInfoData(cur_ship, 'PirateGalleon_Infos', 1);
+                    03=if(!sec) sec = Id(StarToCon(ShipStar(cur_ship)));
+                    04=for(int i = 1; i < ArrayDim(GGalleonArray); i = i + 1)
+                    05 ^{
+                        01=if(sec == GGalleonArray[i])
                         02 ^{
                             01=ArrayDelete(GGalleonArray, i);
                             02=arraychange(GGalleonArray, 5);
@@ -1263,13 +1343,13 @@ ShipInfo ^{
 Artefacts ^{
     ArtTranclucator ^{
         OnUseCode ^{
-            0=dword cur_tranc;
+            0=dword cur_tranc_dn;
             00=if(!IsScriptActive('Mod_EvoTranc'))
             000 ^{
-                01=cur_tranc = OnUseCodeTranclucator();
-                02=if(ShipFindCustomShipInfoByType(cur_tranc, 'GunBatteryLabelsSwitcherForRuinsBlyat') == -1)
+                01=cur_tranc_dn = OnUseCodeTranclucator();
+                02=if(ShipFindCustomShipInfoByType(cur_tranc_dn, 'GunBatteryLabelsSwitcherForRuinsBlyat') == -1)
                 03 ^{
-                    01=ShipAddCustomShipInfo(cur_tranc, 'GunBatteryLabelsSwitcherForRuinsBlyat');
+                    01=ShipAddCustomShipInfo(cur_tranc_dn, 'GunBatteryLabelsSwitcherForRuinsBlyat');
                 }
             }
         }

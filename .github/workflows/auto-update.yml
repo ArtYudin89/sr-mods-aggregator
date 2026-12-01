@@ -51,6 +51,9 @@ jobs:
     timeout-minutes: 350
     env:
       RCLONE_CONFIG: ${{ github.workspace }}\rclone.conf   # rclone берёт конфиг отсюда
+      # Юниты github_release читают API релизов; без токена 60 запросов в час на адрес,
+      # а адрес раннера общий. aggregate.py шлёт его только на api.github.com.
+      GH_API_TOKEN: ${{ github.token }}
     steps:
       - name: Enable git long paths (Windows)
         shell: pwsh

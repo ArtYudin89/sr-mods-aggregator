@@ -9,12 +9,16 @@ Script ^{
         45=Купить контейнер с торпедами
         58=Мне нужно пополнить контейнеры
         59=Готово! Наши роботы-погрузчики совсем скоро завершат работы. Хотите пополнить ещё один, или закончим?
-        61=Для повышения боеготовности наших подразделений мы распределяем среди бойцов специальные контейнера с боеприпасами для ракетного вооружения. К сожалению, текущая обстановка не позволяет нам раздавать контейнера согласно плану, поэтому мы даём возможность рейнджерам закупить их для собственных нужд.<br><br>В нашем распоряжении есть такой список контейнеров:<br>---------------------------------------------------------<br>Контейнер с боеголовками для Лирекрона для Вас доступен в количестве: <0> ед. по цене: <1> cr.<br><br>Контейнер с ракетами для Ракетницы для Вас доступен в количестве: <2> ед. по цене: <3> cr.<br><br>Контейнер со сферами для Мабокита для Вас доступен в количестве: <4> ед. по цене: <5> cr.<br><br>Контейнер с торпедами для Торпедного аппарата для Вас доступен в количестве: <6> ед. по цене: <7> cr.<br>---------------------------------------------------------<br>Примерно раз в год мы обновляем списки, поэтому вы сможете снова закупиться новыми контейнерами. Что, собственно, весьма полезно - контейнера имеют свойство <clr>выходить из строя<clrEnd>
         64=<br>
         67=Вернуться к закупке контейнеров
-        70=Так-так... Да. действительно, есть что пополнять. Выводим список подходящих контейнеров:<br><0><br><1><br><2><br>Какой из них желаете пополнить?
+        70=Так-так... Да, действительно, есть что пополнять. Выводим список подходящих контейнеров:<br><0><br><1><br><2><br>Какой из них желаете пополнить?
         71=Приобрести контейнеры с амуницией
         72=Рейнджер <Player>, если вас вдруг интересует амуниция для ракетного вооружения, то нам есть что вам предложить.
+        73=cr.<br><br>
+        74=ед. по цене:
+        75=Контейнер со сферами для Мабокита для Вас доступен в количестве:
+        76=Для повышения боеготовности наших подразделений мы распределяем среди бойцов специальные контейнера с боеприпасами для ракетного вооружения. К сожалению, текущая обстановка не позволяет нам раздавать контейнера согласно плану, поэтому мы даём возможность рейнджерам закупить их для собственных нужд.<br><br>В нашем распоряжении есть такой список контейнеров:<br>---------------------------------------------------------<br>Контейнер с боеголовками для Лирекрона для Вас доступен в количестве: <0> ед. по цене: <1> cr.<br><br>Контейнер с ракетами для Ракетомета для Вас доступен в количестве: <2> ед. по цене: <3> cr.<br><br><4>Контейнер с торпедами для Торпедного аппарата для Вас доступен в количестве: <5> ед. по цене: <6> cr.<br>---------------------------------------------------------<br>Примерно раз в год мы обновляем списки, поэтому вы сможете снова закупиться новыми контейнерами. Что, собственно, весьма полезно - контейнера имеют свойство <clr>выходить из строя<clrEnd>
+        77= за <0> cr.
     }
 }
 UselessItems ^{
@@ -118,7 +122,7 @@ UselessItems ^{
                     }
                     03=if(UselessItemData(CurItem(),1)-UselessItemData(CurItem(),2)>0)
                     04 ^{
-                        01=if((25+5*ItemLevel(item)-MissilesToRearm(item))>0)
+                        01=if((WeaponAmmunition(item))>0)
                         02 ^{
                             01=if (MessageBoxYesNo('Переместить боевые снаряды?'))
                             02 ^{
@@ -126,7 +130,7 @@ UselessItems ^{
                                 01=dword missile_container;
                                 02=dword missile_weapon;
                                 03=missile_container=UselessItemData(CurItem(),1)-UselessItemData(CurItem(),2);
-                                04=missile_weapon=25+5*ItemLevel(item)-MissilesToRearm(item);
+                                04=missile_weapon=WeaponAmmunition(item);
                                 05=if (missile_weapon>missile_container)
                                 06 ^{
                                     01=MissilesToRearm(item,(0-missile_container));
@@ -152,8 +156,8 @@ UselessItems ^{
             09 ^{
                 01=item=ScriptItemActObject1();
                 02=if(EqModule(item)==FindBonusByCustomTag('empty_mm')) exit;
-                03=if(ItemType(item)==t_Weapon18) flag=1;
-                04=if(WeaponAmmunition(item)==WeaponMaxAmmunition(item)) exit;
+                03=if(WeaponAmmunition(item)==WeaponMaxAmmunition(item)) exit;
+                04=if(ItemType(item)==t_Weapon18) flag=1;
                 05=else if(ItemType(item)==t_CustomWeapon)
                 05 ^{
                     01=tstr=CustomWeaponType(item);
@@ -269,7 +273,7 @@ UselessItems ^{
                     }
                     03=if(UselessItemData(CurItem(),1)-UselessItemData(CurItem(),2)>0)
                     04 ^{
-                        01=if((25+5*ItemLevel(item)-MissilesToRearm(item))>0)
+                        01=if((WeaponAmmunition(item))>0)
                         02 ^{
                             01=if (MessageBoxYesNo('Переместить боевые снаряды?'))
                             02 ^{
@@ -277,7 +281,7 @@ UselessItems ^{
                                 01=dword missile_container;
                                 02=dword missile_weapon;
                                 03=missile_container=UselessItemData(CurItem(),1)-UselessItemData(CurItem(),2);
-                                04=missile_weapon=25+5*ItemLevel(item)-MissilesToRearm(item);
+                                04=missile_weapon=WeaponAmmunition(item);
                                 05=if (missile_weapon>missile_container)
                                 06 ^{
                                     01=MissilesToRearm(item,(0-missile_container));
@@ -303,8 +307,8 @@ UselessItems ^{
             09 ^{
                 01=item=ScriptItemActObject1();
                 02=if(EqModule(item)==FindBonusByCustomTag('empty_mm')) exit;
-                03=if(ItemType(item)==t_Weapon4) flag=1;
-                04=if(WeaponAmmunition(item)==WeaponMaxAmmunition(item)) exit;
+                03=if(WeaponAmmunition(item)==WeaponMaxAmmunition(item)) exit;
+                04=if(ItemType(item)==t_Weapon4) flag=1;
                 05=else if(ItemType(item)==t_CustomWeapon)
                 05 ^{
                     01=tstr=CustomWeaponType(item);
@@ -405,7 +409,7 @@ UselessItems ^{
                     }
                     03=if(UselessItemData(CurItem(),1)-UselessItemData(CurItem(),2)>0)
                     04 ^{
-                        01=if((25+5*ItemLevel(item)-MissilesToRearm(item))>0)
+                        01=if((WeaponAmmunition(item))>0)
                         02 ^{
                             01=if (MessageBoxYesNo('Переместить боевые снаряды?'))
                             02 ^{
@@ -413,7 +417,7 @@ UselessItems ^{
                                 01=dword missile_container;
                                 02=dword missile_weapon;
                                 03=missile_container=UselessItemData(CurItem(),1)-UselessItemData(CurItem(),2);
-                                04=missile_weapon=25+5*ItemLevel(item)-MissilesToRearm(item);
+                                04=missile_weapon=WeaponAmmunition(item);
                                 05=if (missile_weapon>missile_container)
                                 06 ^{
                                     01=MissilesToRearm(item,(0-missile_container));
@@ -440,9 +444,7 @@ UselessItems ^{
                 01=item=ScriptItemActObject1();
                 02=if(EqModule(item)==FindBonusByCustomTag('empty_mm')) exit;
                 03=if(WeaponAmmunition(item)==WeaponMaxAmmunition(item)) exit;
-                04=if(ItemType(item)==t_CustomWeapon && CustomWeaponType(item)=='Mabokit') flag=1;
-                05=else flag=0;
-                06=if(flag) ScriptItemActParam(1);
+                04=if(ItemType(item)==t_CustomWeapon && CustomWeaponType(item)=='Mabokit') ScriptItemActParam(1);
             }
         }
         OnActCodeTypes=t_OnAnotherItem,t_OnAnotherItem2,t_OnCheckingUsability
@@ -551,7 +553,7 @@ UselessItems ^{
                     }
                     03=if(UselessItemData(CurItem(),1)-UselessItemData(CurItem(),2)>0)
                     04 ^{
-                        01=if((25+5*ItemLevel(item)-MissilesToRearm(item))>0)
+                        01=if((WeaponAmmunition(item))>0)
                         02 ^{
                             01=if (MessageBoxYesNo('Переместить боевые снаряды?'))
                             02 ^{
@@ -559,7 +561,7 @@ UselessItems ^{
                                 01=dword missile_container;
                                 02=dword missile_weapon;
                                 03=missile_container=UselessItemData(CurItem(),1)-UselessItemData(CurItem(),2);
-                                04=missile_weapon=25+5*ItemLevel(item)-MissilesToRearm(item);
+                                04=missile_weapon=WeaponAmmunition(item);
                                 05=if (missile_weapon>missile_container)
                                 06 ^{
                                     01=MissilesToRearm(item,(0-missile_container));
@@ -585,8 +587,8 @@ UselessItems ^{
             09 ^{
                 01=item=ScriptItemActObject1();
                 02=if(EqModule(item)==FindBonusByCustomTag('empty_mm')) exit;
-                03=if(ItemType(item)==t_Weapon15) flag=1;
-                04=if(WeaponAmmunition(item)==WeaponMaxAmmunition(item)) exit;
+                03=if(WeaponAmmunition(item)==WeaponMaxAmmunition(item)) exit;
+                04=if(ItemType(item)==t_Weapon15) flag=1;
                 05=else if(ItemType(item)==t_CustomWeapon)
                 05 ^{
                     01=tstr=CustomWeaponType(item);

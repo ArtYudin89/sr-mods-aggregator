@@ -72,6 +72,7 @@ ShipInfo ^{
                             04=RelationToRanger(planet, Player(), min(RelationToRanger(planet, Player()) + 25, 100));
                             05=Sound('Sound.Buy');
                             06=Ether(0, '', ShipCustomShipInfoTextData(0, cur_info, 1));
+                            07=if(CurrentMods('Universe\UniReduxAchievements') && GCntRun('UniReduxAchievements')) RunFunctionFromScript('UniReduxAchievements','AddHitmanReward',bounty);
                         }
                         03=else
                         04 ^{
@@ -95,7 +96,7 @@ UselessItems ^{
         Owner=None
         Size=1
         TextSpeed1=Ваш медленный и убогий жучишка. Едва способен развить по прямой <Data1> м/ч.
-        TextSpeed2=Не слишом быстрый, но уже на что-то способен. После сытного завтрака может разогнаться да <Data1> м/ч.
+        TextSpeed2=Не слишком быстрый, но уже на что-то способен. После сытного завтрака может разогнаться до <Data1> м/ч.
         TextSpeed3=Ваш личный беговой питомец. Способен разгоняться до <Data1> м/ч.
         TextSpeed4=Ваш несравненный беговой чемпион! Способен разгоняться аж до <Data1> м/ч!
         TextSpeedMax=Ваш неостановимый супержук! Запросто сделает <Data1> м/ч и даже блохой не подавится!

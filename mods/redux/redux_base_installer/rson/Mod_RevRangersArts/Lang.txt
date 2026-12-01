@@ -11,7 +11,7 @@ ShipInfo ^{
                     03 ^{
                         01=int i = 0, y = 0;
                         02=if(ShipMoney(cur_ship) < GalaxyMoney(2)) exit;
-                        03=for(i=0;ShipArts(cur_ship)>i;i=i=1)
+                        03=for(i=0;ShipArts(cur_ship)>i;i=i+1)
                         04 ^{
                             01=dword cur_item = ShipArts(cur_ship,i);
                             02=if(ItemDurability(cur_item) < 80 && ItemCanBeBroken(cur_item))
@@ -23,7 +23,7 @@ ShipInfo ^{
                         05=if(y) ShipMoney(cur_ship,ShipMoney(cur_ship)-GalaxyMoney(2));
                     }
                 }
-                OnActCodsTypes=t_OnStep
+                OnActCodeTypes=t_OnStep
                 OnActStepTypes=1
             }
         }

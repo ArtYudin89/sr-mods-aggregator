@@ -500,6 +500,16 @@ MicroModuls ^{
 }
 Script ^{
     Mod_ExpPhysGun ^{
+        AsteroidDestroyed=Уничтожение цели - Астероид -num- подтверждено. Планета plan вне опасности. Повторяю. Уничтожение цели подтверждено. Отбой боевой тревоги по всем каналам.
+        AsteroidDetected=Сперва вы не поверили собственным глазам.
+        AsteroidDetected=Огромный астероид держит курс прямиком в центр системы! Бортовой компьютер рассчитал приблизительную траекторию движения:
+        AsteroidDetected=<clr><clrEnd>
+        AsteroidDetected=Регистровый номер астероида: <AsteroidNumber>
+        AsteroidDetected=Класс астероида: <clr>Убийца планет<clrEnd>
+        AsteroidDetected=Скорость: <AsteroidSpeed>
+        AsteroidDetected=Координаты: <AsteroidCoordX>, <AsteroidCoordY>
+        AsteroidDetected=Направление: <AsteroidDirection>
+        AsteroidDetected=С вероятностью <ChanceToHit><clr>%<clrEnd> астероид столкнётся с планетой <PlanetName>!
         101=<0>
         108=Отлично, мы уже перенесли физган в ваш трюм. Как только взлетите, ищите ближайший астероид. Потом подлетите к нему и используйте встроенный в физган захват, чтобы поймать его. После чего запустите импровизированный снаряд в Разрушителя - вот, собственно, и все. Тут нет ничего сложного, но время поджимает, так что поторопитесь!
         109=Ну, что же... Это ваше право. К сожалению, мы вряд ли теперь успеем найти кого-нибудь еще... Боюсь, жителям планеты <0> теперь остается рассчитывать только на скорейшую эвакуацию... Если честно - я разочарован в вас, <Player>. Но, конечно, вам от этого ни горячо, ни холодно.
@@ -520,6 +530,16 @@ Script ^{
         156=Жаль, рейнджер, очень жаль. Упускаете такую возможность!<br><br>Ну ничего. Поставим её на наш центр и будем стрелять астероидами! Главное - в ту же планету не попасть, кхе...
         157=Чиновники попросили вас не приравнивать население планеты к представителям данного народа во избежание волнений среди малоков.
         163=Чиновники не оценили вашу шутку, но дали вам возможность изменить своё мнение.
+        164=дом жида
+        165=дом еврея
+        166=дом евреев
+        167=жидовский дом
+        168=иудейский дом
+        169=еврейский дом
+        170=пизда
+        171=хуй
+        172=fuck
+        173=блять
         31=Понял, конец связи
         33=Внимание, рейнджер <Player>! Немедленно прекратите атаку на планетоид и как можно скорее прибудьте на технологический центр <0>! Это дело первостепенной важности!
         34=Рейнджер <Player>, наконец-то вы прибыли! Мы боялись, что вы пропустите наше сообщение или не придадите ему значения, особенно учитывая, насколько важным делом вы были заняты. Но все дело в том, что ваши попытки сбить данный планетоид ни к чему не приведут - он обладает слишком необычной структурой, да и просто колоссальным запасом прочности, стандартное бортовое вооружение просто не в состоянии нанести ему хоть сколько-нибудь существенный урон.
@@ -544,15 +564,6 @@ Script ^{
         90=Планета с таким именем уже существует, повторите ввод.
         91=Новое имя планеты слишком длинное, повторите ввод.
         97=Нет уж, спасибо. Не надо мне такого счастья. Не доверяю я теперь этим вашим экспериментальным технологиям
-        AsteroidDetected=Сперва вы не поверили собственным глазам.
-        AsteroidDetected=Огромный астероид держит курс прямиком в центр системы! Бортовой компьютер рассчитал приблизительную траекторию движения:
-        AsteroidDetected=<clr><clrEnd>
-        AsteroidDetected=Регистровый номер астероида: <AsteroidNumber>
-        AsteroidDetected=Класс астероида: <clr>Убийца планет<clrEnd>
-        AsteroidDetected=Скорость: <AsteroidSpeed>
-        AsteroidDetected=Координаты: <AsteroidCoordX>, <AsteroidCoordY>
-        AsteroidDetected=Направление: <AsteroidDirection>
-        AsteroidDetected=С вероятностью <ChanceToHit><clr>%<clrEnd> астероид столкнётся с планетой <PlanetName>!
         AsteroidToMissileList ^{
             00 ^{
                 AcrynNumInCfg=ExpPhysGun_PhysGunMissileAsteroidViolet
@@ -743,6 +754,9 @@ Script ^{
             Red13 ^{
                 AcrynNumInCfg=ExpPhysGun_PhysGunMissileAsteroidRed
             }
+            Taburet ^{
+                AcrynNumInCfg=ExpPhysGun_PhysGunMissileMaloqstool
+            }
             Yellow00 ^{
                 AcrynNumInCfg=ExpPhysGun_PhysGunMissileAsteroidWhite
             }
@@ -767,34 +781,30 @@ Script ^{
             Yellow07 ^{
                 AcrynNumInCfg=ExpPhysGun_PhysGunMissileAsteroidWhite
             }
-            Taburet ^{
-                AcrynNumInCfg=ExpPhysGun_PhysGunMissileMaloqstool
-            }
         }
-        QuestStage0=Планета name находится в большой опасности. Мне необходимо найти способ уничтожить Астероид -num-, который угрожает столкновением с ней.
-        QuestStage1=Похоже, обычные пушки его не берут. Мне прислали сообщение с технологического центра tech, возможно, они чем-то смогут помочь.
-        QuestStage2No=На Технологическом Центре попытались всучить какую-то непонятную экспериментальную пушку. На вид доверия она не вызывает, так что я отказался. Меньше всего нужно, чтобы она взорвала мой корабль в самый ответственный момент. Лучше справлюсь сам.
-        QuestStage2Yes=Мне предоставили какую-то экспериментальную пушку, говорят, с помощью неё астероид можно будет уничтожить. Ну попробуем. Все что от меня требуется - это ловить маленькие астероиды и запускать их в большой. Даже ребёнок справится.
+        AtBeginning=Во время гиперпрыжков время тянется особенно медленно. Изнывая от скуки, вы открыли Галанет на странице, посвященной истории системы <StarName>. Ничего особенного... за исключением древней секты "Наследие свидетеля", которая поклялась наслать проклятие "Армагеддон 13-го уровня" на все планеты, где отказались выполнить их требования. Секта была довольно обширной и имела несколько ячеек в разных системах. Возможно, вы ещё не раз встретите упоминание о них.
+        AtBeginning=Увлёкшись чтением - данная тема всё ещё вызывает интерес у общества, - вы и не заметили, как вышли из гиперпространства.
         GalaxyNews1=Поступила информация, что в системе star обнаружен астероид рекордных размеров. К несчастью, траектория полета астероида с большой вероятностью пересечется с планетой plan, на которой сейчас объявлен режим чрезвычайного положения. В случае столкновения ни системы планетарной защиты, ни подземные убежища не смогут уберечь жителей планеты. Галактический Совет обратился с убедительной просьбой к каждому пилоту прибыть в систему и помочь с эвакуацией, либо с уничтожением астероида.
+        GalaxyPlanetDestroyed=Сегодняшний день days объявлен датой траура. Сегодня произошла одна из самых ужасных катастроф за всю историю Коалиции. Миллионы жителей планеты plan (система star) погибли в результате её столкновения с Астероидом -num-. Поиски выживших уже ведутся, но спасатели утверждают, что надежды очень призрачны - столкновение было безумно мощным. Почтим погибших минутой молчания.
+        PhysGunDestroyed=Мощный взрыв сотряс корабль и выбил вас из кресла пилота. Физган взорвался и чуть было не уничтожил ваш корабль. Не совсем, правда, понятно, что стало тому причиной... Может быть, пыль попала? Или он не выдержал полетных нагрузок? Так или иначе, теперь от этой игрушки пользы нет.
+        PhysGunDestroyedName=Уничтоженный физган
+        PhysGunName=Бортовой физган
+        PhysGunPrototypeName=Непротестированный физган
+        PlayerInviting=Рейнджер <Player>, от лица всего спасённого вами населения планеты plan, позвольте пригласить вас на торжественную церемонию награждения. Мы все вас очень ждём.
+        PlayerInvitingGalaxy=Сегодня, благодаря слаженным действиям пилотов в системе star, а также личному героизму рейнджера по имени <Player>, была предотвращена, возможно, самая крупная катастрофа за всю историю Коалиции. Астероид рекордных размеров чуть было не уничтожил всю жизнь на планете plan, но трагедии удалось избежать. Власти спасенной планеты уже изъявили желание по-королевски наградить рейнджера.
+        PlayerLockOnAsteroid=[Подготовить орудия и выставить курс на перехват, но перед этим передать информацию об астероиде на планету <PlanetName>]
         PlayerNews1=Требуется помощь всех свободных пилотов! СРОЧНО! ВСЕМ КОРАБЛЯМ!
         PlayerNews1=Чрезвычайная ситуация в системе star! Планета plan в большой опасности!
         PlayerNews1=Повторяю: Требуется помощь всех свободных пилотов! СРОЧНО! ВСЕМ КОРАБЛЯМ! Чрезвычайная ситуация в системе...
         PlayerPlanetDestroyed=Столкновение подтверждено. Практически всё население и вся инфраструктура планеты plan были уничтожены. Повторяю. Столкновение подтверждено...
-        GalaxyPlanetDestroyed=Сегодняшний день days объявлен датой траура. Сегодня произошла одна из самых ужасных катастроф за все историю Коалиции. Миллионы жителей планеты plan (система star) погибли в результате её столкновения с Астероидом -num-. Поиски выживших уже ведутся, но спасатели утверждают, что надежды очень призрачны - столкновение было безумно мощным. Почтим погибших минутой молчания.
-        PhysGunDestroyed=Мощный взрыв сотряс корабль и выбил вас из кресла пилота. Физган взорвался и чуть было не уничтожил ваш корабль. Не совсем, правда, понятно, что стало тому причиной... Может быть, пыль попала? Или он не выдержал полетных нагрузок? Так или иначе, теперь от этой игрушки пользы нет.
-        TheDayBefore=Столкновение с Астероидом -num- произойдёт в течении дня. Паника на планете plan достигла пика!
-        RenamingPlanet=История с астероидом получила неожиданное продолжение. Правительство планеты plan в качестве особой награды разрешило своему спасителю (рейнджеру по имени <Player>) переименовать планету. Галактический Совет в последний момент наложил запрет на смену названия, но абсолютная поддержка жителей спасённой планеты не оставила им выбора. Теперь планета 'plan' называется new_name! Данные всех галактических карт уже изменены.
-        PlayerInviting=Рейнджер <Player>, от лица всего спасённого вами населения планеты plan, позвольте пригласить вас на торжественную церемонию награждения. Мы все вас очень ждём.
-        PlayerInvitingGalaxy=Сегодня, благодаря слаженным действиям пилотов в системе star, а также личному героизму рейнджера по имени <Player>, была предотвращена, возможно, самая крупная катастрофа за всю историю Коалиции. Астероид рекордных размеров чуть было не уничтожил всю жизнь на планете plan, но трагедии удалось избежать. Власти спасенной планеты уже изъявили желание по-королевски наградить рейнджера.
-        AsteroidDestroyed=Уничтожение цели - Астероид -num- подтверждено. Планета plan вне опасности. Повторяю. Уничтожение цели подтверждено. Отбой боевой тревоги по всем каналам.
-        AtBeginning=Во время гиперпрыжков время тянется особенно медленно. Изнывая от скуки, вы открыли Галанет на странице, посвященной истории системы <StarName>. Ничего особенного... за исключением древней секты "Наследие свидетеля", которая поклялась наслать проклятие "Армагеддон 13-го уровня" на все планеты, где отказались выполнить их требования. Секта была довольно обширной и имела несколько ячеек в разных системах. Возможно, вы ещё не раз встретите упоминание о них.
-        AtBeginning=Увлёкшись чтением - данная тема всё ещё вызывает интерес у общества, - вы и не заметили, как вышли из гиперпространства.
-        PhysGunDestroyedName=Уничтоженный физган
-        PhysGunName=Бортовой физган
-        PhysGunPrototypeName=Непротестированный физган
-        PlayerLockOnAsteroid=[Подготовить орудия и выставить курс на перехват, но перед этим передать информацию об астероиде на планету <PlanetName>]
-        PlayerSkipQuest=[Вернуться к повседневным обязаностям]
+        PlayerSkipQuest=[Вернуться к повседневным обязанностям]
         PlayerStartQuest=[На всякий случай проверить систему на наличие аномалий]
+        QuestStage0=Планета name находится в большой опасности. Мне необходимо найти способ уничтожить Астероид -num-, который угрожает столкновением с ней.
+        QuestStage1=Похоже, обычные пушки его не берут. Мне прислали сообщение с технологического центра tech, возможно, они чем-то смогут помочь.
+        QuestStage2No=На Технологическом Центре попытались всучить какую-то непонятную экспериментальную пушку. На вид доверия она не вызывает, так что я отказался. Меньше всего нужно, чтобы она взорвала мой корабль в самый ответственный момент. Лучше справлюсь сам.
+        QuestStage2Yes=Мне предоставили какую-то экспериментальную пушку, говорят, с помощью неё астероид можно будет уничтожить. Ну попробуем. Всё, что от меня требуется - это ловить маленькие астероиды и запускать их в большой. Даже ребёнок справится.
+        RenamingPlanet=История с астероидом получила неожиданное продолжение. Правительство планеты plan в качестве особой награды разрешило своему спасителю (рейнджеру по имени <Player>) переименовать планету. Галактический Совет в последний момент наложил запрет на смену названия, но абсолютная поддержка жителей спасённой планеты не оставила им выбора. Теперь планета 'plan' называется new_name! Данные всех галактических карт уже изменены.
+        TheDayBefore=Столкновение с Астероидом -num- произойдёт в течение дня. Паника на планете plan достигла пика!
         UrineHumiliation1=ДА ТЫ ЧЁ, СОВСЕМ СТРАХ ПОТЕРЯЛ!!?
         UrineHumiliation2=ААААРГХ!!! А НУ ИДИ СЮДА, ТЫ, МЕЛКИЙ ВОНЮЧИЙ СВАРОКОК!!!
         UrineHumiliation3=Ох, фу, боже! Боже мой, что это!? Это что, ты сделал?! Да я же тебя сейчас на куски порву!!!
@@ -804,7 +814,7 @@ Script ^{
 }
 ActCodeBlocksList ^{
     PhysGunActCode ^{
-        00=[t_OnCheckingUsability2,t_OnCheckingUsabilityGoods,t_OnAnotherItem2,t_OnAnotherGoods,t_OnMissileShot,t_OnMissileShot2,t_OnMissileHittingObject,t_OnItemDestroy|]
+        00=[t_OnCheckingUsability2,t_OnCheckingUsabilityGoods,t_OnAnotherItem2,t_OnAnotherGoods,t_OnMissileShot,t_OnMissileShot2,t_OnMissileHittingObject,t_OnItemDestroy,t_OnDealingFatalDamage|]
         01=dword physGun = CurItem();
         02=if(ScriptItemActionType(t_OnCheckingUsability2))
         02 ^{
@@ -860,8 +870,12 @@ ActCodeBlocksList ^{
                             02=exit;
                         }
                     }
-                    02=int size_limit = round(ItemSize(ShipItems(Player(), 0)) / 2, 100);
-                    03=if(item_size > size_limit) MessageBox('Данный предмет имеет размер более <color=0,50,200>' + size_limit + '</color> ед. и не может быть заряжен в физган.');
+                    02=int size_limit = ItemSize(ShipItems(Player(), 0)) / 2;
+                    03=if(item_size > size_limit)
+                    03 ^{
+                        01=MessageBox('Данный предмет имеет размер более <color=0,50,200>' + size_limit + '</color> ед. и не может быть заряжен в физган.');
+                        02=exit;
+                    }
                     04=if(MessageBoxYesNo('Вы точно хотите зарядить <color=0,50,200>' + Name(loaded_item) + '</color> в физган?'))
                     04 ^{
                         01=dword physGunConf = GetCustomWeaponInfo('PhysGun');
@@ -1292,7 +1306,7 @@ ActCodeBlocksList ^{
                             02=if(size_minerals < 10 || minerals_dropped >= 3) part_size = size_minerals;
                             03=else part_size = round((0.2 * (0.1 * RndObject(0, 10, Player())) + 0.55) * size_minerals);
                             04=size_minerals = size_minerals - part_size;
-                            05=minerals_dropped = minerals_dropped = 1;
+                            05=minerals_dropped = minerals_dropped + 1;
                             06=dword minerals = CreateGoods(t_Minerals, part_size, 1);
                             07=angle = 0.01 * RndObject(0, 200, Player()) * pi;
                             08=int rad = RndObject(50, 150, Player());
@@ -1520,7 +1534,7 @@ ActCodeBlocksList ^{
                             02=if(size_minerals < 10 || minerals_dropped >= 3) part_size = size_minerals;
                             03=else part_size = round((0.2 * (0.1 * RndObject(0, 10, Player())) + 0.55) * size_minerals);
                             04=size_minerals = size_minerals - part_size;
-                            05=minerals_dropped = minerals_dropped = 1;
+                            05=minerals_dropped = minerals_dropped + 1;
                             06=minerals = CreateGoods(t_Minerals, part_size, 1);
                             07=angle = 0.01 * RndObject(0, 200, Player()) * pi;
                             08=rad = RndObject(50, 150, Player());
@@ -1546,6 +1560,10 @@ ActCodeBlocksList ^{
         10 ^{
             01=item = GetItemFromVault('PhysGunChamber');
             02=if(item) FreeItem(item);
+        }
+        11=else if(ScriptItemActionType(t_OnDealingFatalDamage))
+        11 ^{
+            01=if(ScriptItemActShip() == Player() && CurrentMods('Universe\UniReduxAchievements') && GCntRun('UniReduxAchievements')) RunFunctionFromScript('UniReduxAchievements','RecordPhysGunKill');
         }
     }
     PhysGunActCodeQuest ^{
@@ -1587,7 +1605,7 @@ ActCodeBlocksList ^{
                     02=if(size_minerals < 10 || minerals_dropped >= 3) part_size = size_minerals;
                     03=else part_size = round((0.2 * (0.1 * RndObject(0, 10, Player())) + 0.55) * size_minerals);
                     04=size_minerals = size_minerals - part_size;
-                    05=minerals_dropped = minerals_dropped = 1;
+                    05=minerals_dropped = minerals_dropped + 1;
                     06=dword minerals = CreateGoods(t_Minerals, part_size, 1);
                     07=angle = 0.01 * RndObject(0, 200, Player()) * pi;
                     08=int rad = RndObject(50, 150, Player());
@@ -1635,7 +1653,9 @@ UseCodeBlocksList ^{
             11=SetEquipmentStats(physGun, ast_size, 0);
             12=ItemSize(physGun, ItemSize(physGun) + ast_size);
             13=ScriptItemTextData(physGun, 1, ast_size);
-            14=SpecialToEquipment(FindBonusByNameInCfg(CT('Script.Mod_ExpPhysGun.AsteroidToMissileList.' + Format(AsteroidGraph(closest_asteroid), 'Asteroid.', '', '') + '.AcrynNumInCfg')), physGun);
+            14=int ast_bonus = FindBonusByNameInCfg(CT('Script.Mod_ExpPhysGun.AsteroidToMissileList.' + Format(AsteroidGraph(closest_asteroid), 'Asteroid.', '', '') + '.AcrynNumInCfg'));
+            14a=if(ast_bonus == -1) ast_bonus = FindBonusByNameInCfg('ExpPhysGun_PhysGunMissileAsteroidWhite');
+            14b=SpecialToEquipment(ast_bonus, physGun);
             15=AsteroidRespawn(closest_asteroid);
             16=dwd1 = GetCustomWeaponInfo('PhysGun');
             17=SetCustomWeaponShotData(dwd1, 'Rocket', 5000, 800, 0);
@@ -1643,6 +1663,7 @@ UseCodeBlocksList ^{
             19=ItemDurability(physGun, ItemDurability(physGun) - RndObject(2, 5, Player()));
             20=if(!ItemDurability(physGun)) ItemDurability(physGun, 0);
             21=ItemOnUseCode(physGun, GenerateCodeStringFromBlock('UseCodeBlocksList.PhysGunUseCodeLoaded'));
+            21a=Sound('Sound.PlanetGet');
             22=MessageBox('Ближайший астероид успешно захвачен физганом');
         }
         06=else MessageBox('Физган уже заряжен');
@@ -1673,7 +1694,7 @@ ShipInfo ^{
                 OnActCode ^{
                     01=if(ScriptItemActionType(t_OnTakingDamage))
                     01 ^{
-                        01=if(ObjectType(ScriptItemActObject1()) == 8) ScriptItemActParam(round(0.10 * ItemSize(ShipItems(ship, 0))));
+                        01=if(ObjectType(ScriptItemActObject1()) == 8) ScriptItemActParam(max(0, min(round(0.10 * ItemSize(ShipItems(ScriptItemActShip(), 0))), Hitpoints(ScriptItemActShip()) - 1)));
                         02=else ScriptItemActParam(0);
                     }
                     02=else if(ScriptItemActionType(t_OnTakingDamageSp))
@@ -1685,6 +1706,10 @@ ShipInfo ^{
                             01 ^{
                                 01=dword ship = ScriptItemActShip();
                                 02=int damage = round(0.01 * RndObject(34, 41, Player()) * ItemSize(ShipItems(ship, 0)));
+                                02a=int pg_hits = ShipCustomShipInfoData(0, CurInfo(), 1) + 1;
+                                02b=ShipCustomShipInfoData(0, CurInfo(), 1, pg_hits);
+                                02c=if(pg_hits >= 3) damage = Hitpoints(ship);
+                                02d=else if(damage >= Hitpoints(ship)) damage = Hitpoints(ship) - 1;
                                 03=ScriptItemActParam(damage);
                                 04=if(Hitpoints(ship) <= damage)
                                 04 ^{

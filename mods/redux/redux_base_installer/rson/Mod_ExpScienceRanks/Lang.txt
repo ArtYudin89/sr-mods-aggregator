@@ -1348,9 +1348,9 @@ MicroModuls ^{
         Cost=100
         CustomTag=ExpScienceRanks_TickDefenseMode
         Equipments=Hull
-        FragilityEnergy=66
-        FragilityMissile=66
-        FragilitySplinter=66
+        FragilityEnergy=75
+        FragilityMissile=80
+        FragilitySplinter=80
         KindGraph=MD
         LockedAcryn=3
         Name=Клещ: защитный режим
@@ -1432,7 +1432,7 @@ RankScientific ^{
     5 ^{
         BlackHolesCount=14
         Name=Кандидат наук
-        Text=Рационалист и мастер научного объяснения. Способен создать правдоподобную теорию на любую загадку мироздания, начиная с тайны постоянного исчезающего с кафедры сахара и заканчивая феноменом бесконечных студенческих лени, слабоумия и отваги.
+        Text=Рационалист и мастер научного объяснения. Способен создать правдоподобную теорию на любую загадку мироздания, начиная с тайны постоянно исчезающего с кафедры сахара и заканчивая феноменом бесконечных студенческих лени, слабоумия и отваги.
     }
     6 ^{
         BlackHolesCount=18
@@ -1442,7 +1442,7 @@ RankScientific ^{
     7 ^{
         BlackHolesCount=24
         Name=Профессор
-        Text=Выдвиженец самых смелых, вплоть до полной абсурдности, теорий и идей. Без него галактика не узнала бы о таких невообразимых теориях, как: "Теория приносительности", "Теория струн и ладов", "Теория большого пшика"<br>К счастью, так их окрестили сатирики, а не коллеги.
+        Text=Выдвиженец самых смелых, вплоть до полной абсурдности, теорий и идей. Без него галактика не узнала бы о таких невообразимых теориях, как "Теория приносительности", "Теория струн и ладов", "Теория большого пшика"<br>К счастью, так их окрестили сатирики, а не коллеги.
     }
     8 ^{
         BlackHolesCount=30
@@ -1458,6 +1458,7 @@ RankScientific ^{
 }
 Script ^{
     Mod_ExpScienceRanks ^{
+        RankRiseCongrats=За ваши заслуги в изучении феномена "чёрных дыр" вам, <Player>, присваивается учёная степень #0#<br>#2#<br>#1#<br>#2#<br>И в качестве приятного дополнения к новому званию мы дарим вам #3#.
         137=ИИ вашего корабля оценил текущую обстановку как безопасную и переключился в <0> режим.
         139=ИИ вашего корабля оценил текущую обстановку как близкую к критической и переключился в режим <0>.
         185=Какой эффект вы хотели бы попробовать наложить на <0>?<br>На данный момент шансы получить определённый уровень акрина таковы:<br>Первый уровень - <1>%<br>Второй уровень - <2>%<br>Третий уровень - <3>%
@@ -1507,7 +1508,6 @@ Script ^{
         387=выключено
         389=Извините, но подходящих акринов под данное оборудование мы не нашли. Вероятно, акринировать его попросту невозможно.
         390=<0>
-        391=
         393=Вы исследовали уже <0> Чёрных Дыр и потому представлены к новой учёной степени <1>.<br>Торжественную церемонию и вручение подарка вам организуют на любой научной базе.<br>До тех пор подсчёт исследованных вами Чёрных Дыр приостановлен.
         40=Рад служить прогрессу!
         401=(экипировано)
@@ -1533,7 +1533,9 @@ Script ^{
         422=(Для нестандартных предметов отсутствует база акринации)
         423=Покинуть отдел
         424=Эксперимент по акринации (повысьте научное звание)
-        RankRiseCongrats=За ваши заслуги в изучении феномена "чёрных дыр" вам, <Player>, присваивается учёная степень #0#<br>#2#<br>#1#<br>#2#<br>И в качестве приятного дополнения к новому званию мы дарим вам #3#.
+        425=х4
+        426=Возьмите
+        427=Возьмите всё неизвестное оборудование
     }
 }
 ShipInfo ^{
@@ -1589,7 +1591,7 @@ ShipInfo ^{
                             03=if(ShipCustomShipInfoData(Player(),CurInfo(),1) == 2)
                             04 ^{
                                 01=ABShipModifiers(ScriptItemActObject1(),'recharge',ABShipModifiers(ScriptItemActObject1(),'recharge')+15);
-                                02=ABShipModifiers(ScriptItemActObject1(),'fragility',ABShipModifiers(ScriptItemActObject1(),'fragility')-25);
+                                02=ABShipModifiers(ScriptItemActObject1(),'fragility',ABShipModifiers(ScriptItemActObject1(),'fragility')+25);
                                 03=ABShipModifiers(ScriptItemActObject1(),'speed',ABShipModifiers(ScriptItemActObject1(),'speed')+5);
                                 04=ABShipModifiers(ScriptItemActObject1(),'regen',ABShipModifiers(ScriptItemActObject1(),'regen')-20);
                                 05=ShipCustomShipInfoData(Player(),CurInfo(),1,0);
@@ -1617,7 +1619,7 @@ ShipInfo ^{
                         03=if(HullSpecial(Player()) == FindBonusByCustomTag('ExpScienceRanks_TickDefenseMode'))
                         04 ^{
                             01=ABShipModifiers(ScriptItemActObject1(),'recharge',ABShipModifiers(ScriptItemActObject1(),'recharge')-15);
-                            02=ABShipModifiers(ScriptItemActObject1(),'fragility',ABShipModifiers(ScriptItemActObject1(),'fragility')+25);
+                            02=ABShipModifiers(ScriptItemActObject1(),'fragility',ABShipModifiers(ScriptItemActObject1(),'fragility')-25);
                             03=ABShipModifiers(ScriptItemActObject1(),'speed',ABShipModifiers(ScriptItemActObject1(),'speed')-5);
                             04=ABShipModifiers(ScriptItemActObject1(),'regen',ABShipModifiers(ScriptItemActObject1(),'regen')+20);
                             05=ShipCustomShipInfoData(Player(),CurInfo(),1,2);

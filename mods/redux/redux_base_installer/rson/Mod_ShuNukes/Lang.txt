@@ -1,30 +1,28 @@
 Tips ^{
-    28=Ядерные торпеды - особо мощное оружие, которое можно закупить на <clr>Военной Базе<clrEnd> или на <clr>Доминионе<clrEnd>.
-    28=При установке шахты на корабль, закупив ракет на одной из точек закупки, вы сможете запускать их через особую кнопку на панели оружия.
-    28=Учтите, что стрелять <clr>из пушки по воробьям не выйдет<clrEnd>.
+    29=Ядерные торпеды - особо мощное оружие, которое можно закупить на <clr>Военной Базе<clrEnd> или на <clr>Доминионе<clrEnd>.
+    29=При установке шахты на корабль, закупив ракет на одной из точек закупки, вы сможете запускать их через особую кнопку на панели оружия.
+    29=Учтите, что стрелять <clr>из пушки по воробьям не выйдет<clrEnd>.
 }
 Items ^{
     CustomCountables ^{
+        ShuNukes_NukesWeight ^{
+            Name=
+            Text=
+            UnitSize=1
+        }
+        ShuNukes_CombinedNukeTorpedo ^{
+            Name=Гибридная торпеда
+            Text=Сверхмощное самонаводящееся оружие для борьбы с крупными целями или скоплениями противника. Запрещено Советом Коалиции из-за колоссальной мощности, допускается лишь по санкции КВСМК.
+            Text=<clr><clrEnd>
+            Text=Количество: <N> шт.
+            UnitSize=12
+        }
         ShuNukes_DirtyNukeTorpedo ^{
             Name=Термоядерная торпеда
             Text=Мощное самонаводящееся оружие для борьбы с крупными целями или скоплениями противника.
             Text=<clr><clrEnd>
             Text=Количество: <N> шт.
             UnitSize=6
-        }
-        ShuNukes_NukeTorpedo ^{
-            Name=Ядерная торпеда
-            Text=Мощное самонаводящееся оружие для борьбы с крупными целями или скоплениями противника. Запрещено Советом Коалиции из-за устаревшей технологии.
-            Text=<clr><clrEnd>
-            Text=Количество: <N> шт.
-            UnitSize=15
-        }
-        ShuNukes_CombinedNukeTorpedo ^{
-            Name=Комбинированная торпеда
-            Text=Сверхмощное самонаводящееся оружие для борьбы с крупными целями или скоплениями противника. Запрещено Советом Коалиции из-за колоссальной мощности, допускается лишь по санкции КВСМК.
-            Text=<clr><clrEnd>
-            Text=Количество: <N> шт.
-            UnitSize=12
         }
         ShuNukes_EMNukeTorpedo ^{
             Name=Электромагнитная торпеда
@@ -40,9 +38,43 @@ Items ^{
             Text=Количество: <N> шт.
             UnitSize=5
         }
+        ShuNukes_NukeTorpedo ^{
+            Name=Ядерная торпеда
+            Text=Мощное самонаводящееся оружие для борьбы с крупными целями или скоплениями противника. Запрещено Советом Коалиции из-за устаревшей технологии.
+            Text=<clr><clrEnd>
+            Text=Количество: <N> шт.
+            UnitSize=15
+        }
     }
     Weapon ^{
         CustomWeapon ^{
+            CombinedNukeTorpedo ~{
+                BaseGun=Missile_Launcher
+                MinDamage=1
+                MaxDamage=1
+                DamageSet=Missile,Shock,Magnetic,Destruct,Decelerate,BonusToDamaged,Undefendable
+                ShotType=Torpedo
+                Speed=0
+                AverageRadius=1000
+                SecondaryDamageRadius=350
+                MissileRadius=1000
+                MissileMinSpeed=800
+                MissileMaxSpeed=1000
+                MissileChanceToBeHit=15
+                mWeaponDamage=1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00
+                ShotsPerTurn=1
+                ArcadeType=Torpedo_Tube
+                MiningFactor=10
+                kCost=300
+                AverageSize=175
+                TechLevel=8
+                InventTechLevel=Turbogravitron
+                StoreAvailability=SystemOnly
+                ShotEffectPath=Weapon.4
+                ShotEffectPalette=69
+                SplashEffectPath=Weapon.NoGraph
+                MissileExplosionEffectPath=Weapon.MissileHit
+            }
             DirtyNukeTorpedo ~{
                 BaseGun=Missile_Launcher
                 MinDamage=1
@@ -67,33 +99,6 @@ Items ^{
                 StoreAvailability=SystemOnly
                 ShotEffectPath=Weapon.4
                 ShotEffectPalette=67
-                SplashEffectPath=Weapon.NoGraph
-                MissileExplosionEffectPath=Weapon.MissileHit
-            }
-            NukeTorpedo ~{
-                BaseGun=Missile_Launcher
-                MinDamage=1
-                MaxDamage=1
-                DamageSet=Missile,Shock,Magnetic,Destruct,Undefendable
-                ShotType=Torpedo
-                Speed=0
-                AverageRadius=1000
-                SecondaryDamageRadius=250
-                MissileRadius=1000
-                MissileMinSpeed=1000
-                MissileMaxSpeed=1200
-                MissileChanceToBeHit=15
-                mWeaponDamage=1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00
-                ShotsPerTurn=1
-                ArcadeType=Torpedo_Tube
-                MiningFactor=10
-                kCost=120
-                AverageSize=150
-                TechLevel=8
-                InventTechLevel=Turbogravitron
-                StoreAvailability=SystemOnly
-                ShotEffectPath=Weapon.4
-                ShotEffectPalette=66
                 SplashEffectPath=Weapon.NoGraph
                 MissileExplosionEffectPath=Weapon.MissileHit
             }
@@ -124,33 +129,6 @@ Items ^{
                 SplashEffectPath=Weapon.NoGraph
                 MissileExplosionEffectPath=Weapon.MissileHit
             }
-            CombinedNukeTorpedo ~{
-                BaseGun=Missile_Launcher
-                MinDamage=1
-                MaxDamage=1
-                DamageSet=Missile,Shock,Magnetic,Destruct,Decelerate,BonusToDamaged,Undefendable
-                ShotType=Torpedo
-                Speed=0
-                AverageRadius=1000
-                SecondaryDamageRadius=350
-                MissileRadius=1000
-                MissileMinSpeed=800
-                MissileMaxSpeed=1000
-                MissileChanceToBeHit=15
-                mWeaponDamage=1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00
-                ShotsPerTurn=1
-                ArcadeType=Torpedo_Tube
-                MiningFactor=10
-                kCost=300
-                AverageSize=175
-                TechLevel=8
-                InventTechLevel=Turbogravitron
-                StoreAvailability=SystemOnly
-                ShotEffectPath=Weapon.4
-                ShotEffectPalette=69
-                SplashEffectPath=Weapon.NoGraph
-                MissileExplosionEffectPath=Weapon.MissileHit
-            }
             NeutronNukeTorpedo ~{
                 BaseGun=Missile_Launcher
                 MinDamage=1
@@ -178,10 +156,40 @@ Items ^{
                 SplashEffectPath=Weapon.NoGraph
                 MissileExplosionEffectPath=Weapon.MissileHit
             }
+            NukeTorpedo ~{
+                BaseGun=Missile_Launcher
+                MinDamage=1
+                MaxDamage=1
+                DamageSet=Missile,Shock,Magnetic,Destruct,Undefendable
+                ShotType=Torpedo
+                Speed=0
+                AverageRadius=1000
+                SecondaryDamageRadius=250
+                MissileRadius=1000
+                MissileMinSpeed=1000
+                MissileMaxSpeed=1200
+                MissileChanceToBeHit=15
+                mWeaponDamage=1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00
+                ShotsPerTurn=1
+                ArcadeType=Torpedo_Tube
+                MiningFactor=10
+                kCost=120
+                AverageSize=150
+                TechLevel=8
+                InventTechLevel=Turbogravitron
+                StoreAvailability=SystemOnly
+                ShotEffectPath=Weapon.4
+                ShotEffectPalette=66
+                SplashEffectPath=Weapon.NoGraph
+                MissileExplosionEffectPath=Weapon.MissileHit
+            }
             ShuNukes ^{
                 1=NukeTorpedo
                 2=DirtyNukeTorpedo
-                Count=2
+                3=CombinedNukeTorpedo
+                4=EMNukeTorpedo
+                5=NeutronNukeTorpedo
+                Count=5
             }
         }
         LevelToLetter ^{
@@ -195,17 +203,13 @@ Items ^{
             8=H
         }
         Missile ^{
+            CombinedNukeTorpedo ^{
+                Name=Гибридная торпеда
+                Text=Сверхмощное самонаводящееся оружие для борьбы с крупными целями или скоплениями противника. Запрещено Советом Коалиции из-за колоссальной мощности, допускается лишь по санкции КВСМК.
+            }
             DirtyNukeTorpedo ^{
                 Name=Термоядерная торпеда
                 Text=Мощное самонаводящееся оружие для борьбы с крупными целями или скоплениями противника. Запрещено Советом Коалиции.
-            }
-            NukeTorpedo ^{
-                Name=Ядерная торпеда
-                Text=Мощное самонаводящееся оружие для борьбы с крупными целями или скоплениями противника.
-            }
-            CombinedNukeTorpedo ^{
-                Name=Комбинированная торпеда
-                Text=Сверхмощное самонаводящееся оружие для борьбы с крупными целями или скоплениями противника. Запрещено Советом Коалиции из-за колоссальной мощности, допускается лишь по санкции КВСМК.
             }
             EMNukeTorpedo ^{
                 Name=Электромагнитная торпеда
@@ -215,13 +219,17 @@ Items ^{
                 Name=Нейтронная торпеда
                 Text=Мощное самонаводящееся оружие для борьбы с крупными целями или скоплениями противника.
             }
+            NukeTorpedo ^{
+                Name=Ядерная торпеда
+                Text=Мощное самонаводящееся оружие для борьбы с крупными целями или скоплениями противника.
+            }
         }
         Name ^{
-            DirtyNukeTorpedo=---
-            NukeTorpedo=---
             CombinedNukeTorpedo=---
+            DirtyNukeTorpedo=---
             EMNukeTorpedo=---
             NeutronNukeTorpedo=---
+            NukeTorpedo=---
         }
         OriginalWeaponType ~{
             Industrial_Laser=1
@@ -243,89 +251,89 @@ Items ^{
             Caphasitor=17
             Lirecron=18
         }
-        Text ^{
-            DirtyNukeTorpedo=---
-            NukeTorpedo=---
-            CombinedNukeTorpedo=---
-            EMNukeTorpedo=---
-            NeutronNukeTorpedo=---
-        }
         ShuNukesParams ^{
-            DirtyNukeTorpedo=---
+            CombinedNukeTorpedo ^{
+                DialogStatus=0
+                MaxDamageMin=1000
+                MaxDamageStep=180
+                MinDamageMin=700
+                MinDamageStep=135
+                NukesPerYear=0
+                NukesSold=0
+                RangeMin=900
+                RangeStep=75
+                SpeedMin=600
+                SpeedStep=65
+            }
             Count=5
+            DirtyNukeTorpedo ^{
+                DialogStatus=0
+                MaxDamageMin=600
+                MaxDamageStep=120
+                MinDamageMin=450
+                MinDamageStep=85
+                NukesPerYear=0
+                NukesSold=0
+                RangeMin=700
+                RangeStep=75
+                SpeedMin=600
+                SpeedStep=65
+            }
+            EMNukeTorpedo ^{
+                DialogStatus=0
+                MaxDamageMin=120
+                MaxDamageStep=40
+                MinDamageMin=50
+                MinDamageStep=15
+                NukesPerYear=0
+                NukesSold=0
+                RangeMin=300
+                RangeStep=45
+                SpeedMin=800
+                SpeedStep=65
+            }
+            NeutronNukeTorpedo ^{
+                DialogStatus=0
+                MaxDamageMin=500
+                MaxDamageStep=120
+                MinDamageMin=350
+                MinDamageStep=85
+                NukesPerYear=0
+                NukesSold=0
+                RangeMin=800
+                RangeStep=100
+                SpeedMin=800
+                SpeedStep=95
+            }
             NukeShaftWeight=120
+            NukeTorpedo ^{
+                DialogStatus=0
+                MaxDamageMin=400
+                MaxDamageStep=90
+                MinDamageMin=150
+                MinDamageStep=55
+                NukesPerYear=0
+                NukesSold=0
+                RangeMin=700
+                RangeStep=75
+                SpeedMin=600
+                SpeedStep=65
+            }
             NukeTypes ^{
                 1=NukeTorpedo
                 2=DirtyNukeTorpedo
                 3=CombinedNukeTorpedo
                 4=EMNukeTorpedo
                 5=NeutronNukeTorpedo
+                Count=5
             }
-            NukeTorpedo ^{
-                MinDamageMin=150
-                MinDamageStep=55
-                MaxDamageMin=400
-                MaxDamageStep=90
-                RangeMin=700
-                RangeStep=75
-                SpeedMin=600
-                SpeedStep=65
-                NukesPerYear=0
-                NukesSold=0
-                DialogStatus=0
-            }
-            DirtyNukeTorpedo ^{
-                MinDamageMin=450
-                MinDamageStep=85
-                MaxDamageMin=600
-                MaxDamageStep=120
-                RangeMin=700
-                RangeStep=75
-                SpeedMin=600
-                SpeedStep=65
-                NukesPerYear=0
-                NukesSold=0
-                DialogStatus=0
-            }
-            NeutronNukeTorpedo ^{
-                MinDamageMin=350
-                MinDamageStep=85
-                MaxDamageMin=500
-                MaxDamageStep=120
-                RangeMin=800
-                RangeStep=100
-                SpeedMin=800
-                SpeedStep=95
-                NukesPerYear=0
-                NukesSold=0
-                DialogStatus=0
-            }
-            EMNukeTorpedo ^{
-                MinDamageMin=50
-                MinDamageStep=15
-                MaxDamageMin=120
-                MaxDamageStep=40
-                RangeMin=300
-                RangeStep=45
-                SpeedMin=800
-                SpeedStep=65
-                NukesPerYear=0
-                NukesSold=0
-                DialogStatus=0
-            }
-            CombinedNukeTorpedo ^{
-                MinDamageMin=700
-                MinDamageStep=135
-                MaxDamageMin=1000
-                MaxDamageStep=180
-                RangeMin=900
-                RangeStep=75
-                SpeedMin=600
-                SpeedStep=65
-                NukesPerYear=0
-                NukesSold=0
-                DialogStatus=0
-            }
+        }
+        Text ^{
+            CombinedNukeTorpedo=---
+            DirtyNukeTorpedo=---
+            EMNukeTorpedo=---
+            NeutronNukeTorpedo=---
+            NukeTorpedo=---
         }
     }
 }
@@ -374,11 +382,11 @@ MicroModuls ^{
     }
 }
 Help ^{
-    DirtyNukeTorpedo=Термоядерная торпеда (<color=255,240,100>ПКМ</color> - сменить боеприпас)
-    NukeTorpedo=Ядерная торпеда (<color=255,240,100>ПКМ</color> - сменить боеприпас)
     CombinedNukeTorpedo=Гибридная торпеда (<color=255,240,100>ПКМ</color> - сменить боеприпас)
+    DirtyNukeTorpedo=Термоядерная торпеда (<color=255,240,100>ПКМ</color> - сменить боеприпас)
     EMNukeTorpedo=Электромагнитная торпеда (<color=255,240,100>ПКМ</color> - сменить боеприпас)
     NeutronNukeTorpedo=Нейтронная торпеда (<color=255,240,100>ПКМ</color> - сменить боеприпас)
+    NukeTorpedo=Ядерная торпеда (<color=255,240,100>ПКМ</color> - сменить боеприпас)
 }
 FormInfo ^{
     JanuaryFirst=1 января
@@ -389,10 +397,17 @@ FormShip ^{
 }
 Script ^{
     Mod_ShuNukes ^{
-        0=<0>
+        0=Я хочу закупить на вашу станцию ядерных торпед
+        1=Я хочу установить на вашу станцию ядерное оружие
+        2=<0>
         MilitaryRankName ^{
             4=Истребителем
         }
+        NukeDetected=Сканерный кэш засёк запуск торпеды класса "Стрела"!
+        NukeDetected=Местоположение запуска: (x;y);
+        NukeDetected=Носитель шахты: ship.
+        LauncherInstallFailed=Не удалось установить пусковую шахту на текущий корпус. Средства не списаны.
+        LauncherRemovalFailed=Не удалось демонтировать пусковую шахту. Она остаётся установленной.
         NukeDialogCB ^{
             AnswerBuyNukes=Считай, уже сделано. Но на всякий случай хочу сразу предупредить - наши торпеды особо ядрёные. "Припекать" от них в корабле может знатно, так что озаботься использованием противорадиационного костюма... Ну, либо фольгой кабину обшей, хе-хе. Хотя воспоминания об уроках гражданской обороны говорят мне, что потребуется особая фольга, толщиной в пару сантиметров, не меньше.
             AnswerDeinstallLaunchShaft=С нас снять не заржавеет - каждая пусковая на счету.<br>Ну, вот, уже всё готово, видишь? Только назад уже так бесплатно не вернём - не надейся.
@@ -401,7 +416,7 @@ Script ^{
             AnswerNuke=...
             AnswerNukeFirstTime=Тебе наверняка уже прожужжали уши о том, как малоки Гралгар "дезинфицировали"? Если нет, то, вкратце, сказ таков, что залили они ту планетку ядерным огнём по самую стратосферу. Это дело им, как известно, не помогло, зато планете настал бесповоротный кирдык, так что Совет Коалиции решил запретить подобные "ядерные излияния" от греха подальше. Однако запретили они это дело не полностью, ведь ядерные бабахи хоть и не экологичны, зато весьма эффективны.
             AnswerNukeFirstTime=Но это я всё к чему. У нас на применение ядерного оружия никаких запретов, ясное дело, нету, но вот добывать сырье и производить новые торпеды выходит накладно. По этой причине оснащать термоядерными установками всех желающих мы не можем. Приходится ограниченно выдавать торпеды только наиболее авторитетным и умелым парням. Ты в это число с недавнего времени входишь. По заслугам тебе положено выдавать до <NukesMax> ядерных торпед в год, но оплачивать установку <clr>пусковой шахты<clrEnd> и стоимость самих торпед тебе придётся из своего кармана. Предложение устраивает?
-            AnswerNukeFirstTimeNo=Ну, думай, что уж. С нас подождать не убудет. Главное, чтобы с тебя враги за это время шкуру не убыли.
+            AnswerNukeFirstTimeNo=Ну, думай, что уж. С нас подождать не убудет. Главное, чтобы с тебя враги за это время шкуру не спустили.
             AnswerNukeFirstTimeTwice=Сказали по делу, и за их базар мы ответим.
             AnswerNukeNoLauncher=Итак, пусковой шахты парни у тебя не обнаружили, но, если хочешь, поставим - за ней дело не встанет. Стандартный торпедный аппарат коалиционного образца класса <Class> обойдётся тебе в <Cost> cr. Если пригонишь корабль покруче, то и торпедный аппарат сможем вкорячить покруче, но только если <clr>по размеру<clrEnd> влезет. Они так-то довольно здоровые, заразы - <NukeSize> кубометров.
             AnswerNukeNoLauncherNoMoreNukes=А вот по торпедам, прости - больше <clr>выдать тебе в этом году не сможем<clrEnd>. Свою долю из общака ты уже всю выбрал, а нам ещё ими свои собственные корабли и доминионы оснащать.
@@ -409,20 +424,22 @@ Script ^{
             AnswerNukeWithLauncher=Так, ну, пусковая установка у тебя уже есть, но если вдруг будет не нужна, то всегда можем снять и забрать себе.
             AnswerNukeWithLauncherNoMoreNukes=А вот по торпедам, прости - больше <clr>выдать тебе в этом году не сможем<clrEnd>. Свою долю из общака ты уже всю выбрал, а нам ещё ими свои собственные корабли и доминионы оснащать.
             AnswerNukeWithLauncherNukes=А по торпедам можем тебе предложить ещё <NukesCount> шт. за <NukeCost> cr. Только учти, что на небольшие манёвренные корабли они наводиться не будут, ибо слишком медленные и неповоротливые для таких задач.
-            AnswerRefuse=Сегодня не нужно, а завтра - кто знает. Лучше передумай этот вопрос ещё раз, а то, не ровён час, совсем без думалки останешься.
+            AnswerRefuse=Сегодня не нужно, а завтра - кто знает. Лучше обдумай этот вопрос ещё раз, а то, не ровён час, совсем без думалки останешься.
             HowMuchNukes=Сколько торпед отгрузить?
             PlayerAskNuke=Я хотел бы приобрести у вас термоядерное оружие
             PlayerAskNukeFirstTimeTwice=На одной пиратской базе мне сказали, что став <Rank> я смогу попросить у клана некое мощное оружие...
             PlayerBuyNukes=Я бы хотел закупить ядерных торпед (<Cost> cr. за штуку)
+            PlayerBuyNukesNoMoney=Я бы хотел закупить ядерных торпед (<Cost> cr. за штуку) (Недостаточно средств)
             PlayerDeinstallLaunchShaft=Я хочу демонтировать свою пусковую установку
             PlayerInstallLaunchShaft=Я хочу установить на корабль пусковую установку (<Cost> cr.)
             PlayerInstallLaunchShaftNoFit=Я хочу установить на корабль пусковую установку (слишком маленький корпус)
+            PlayerInstallLaunchShaftNoMoney=Я хочу установить на корабль пусковую установку (<Cost> cr.) (Недостаточно средств)
             PlayerNukeFirstTimeNo=Пока что звучит как-то сомнительно, надо подумать
             PlayerNukeFirstTimeYes=Да, устраивает вполне
             PlayerRefuse=Пожалуй, мне пока ничего не нужно, спасибо
         }
         NukeDialogPB ^{
-            AnswerNukeFirstTimeNoRank=Да есть конечно, об чём базар! Только вот ты это оружие себе не получишь, поскольку в нашей среде ещё не долго шебуршишь, авторитета не имеешь. А вот как <Rank> станешь - дуй на ближайший <clr>доминион<clrEnd>, там спроси снова за эту бодягу.
+            AnswerNukeFirstTimeNoRank=Да есть, конечно, об чём базар! Только вот ты это оружие себе не получишь, поскольку в нашей среде ещё недолго шебуршишь, авторитета не имеешь. А вот как <Rank> станешь - дуй на ближайший <clr>доминион<clrEnd>, там спроси снова за эту бодягу.
             PlayerAskNukeFirstTime=Слушайте, вы ж пиратское братство и всё такое... Нет ли у вас какого-нибудь реально мощного оружия против военных да доминаторов?
             PlayerNukeFirstTimeNoRank=Уразумел
         }
@@ -459,19 +476,19 @@ Script ^{
             PlayerAskNuke=Я хотел бы приобрести у вас ядерное оружие
             PlayerAskNukeFirstTime=Скажите, а разве нет у вас какого-нибудь ультимативно мощного оружия против доминаторов? Их бы взять, да и бахнуть чем посильней...
             PlayerAskNukeFirstTimeTwice=Когда-то мне обещали, что, став <Rank>, я смогу получить в распоряжение некое мощное оружие...
+            PlayerBuyCombinedNukes=Я бы хотел закупить гибридных торпед (<Cost> cr. за штуку)
+            PlayerBuyCombinedNukesNoMoney=Я бы хотел закупить гибридных торпед (<Cost> cr. за штуку) (Недостаточно средств)
+            PlayerBuyEMNukes=Я бы хотел закупить электромагнитных торпед (<Cost> cr. за штуку)
+            PlayerBuyEMNukesNoMoney=Я бы хотел закупить электромагнитных торпед (<Cost> cr. за штуку) (Недостаточно средств)
             PlayerBuyMod=Мощное оружие - хорошо, а ошеломляюще мощное - ещё лучше! Нет ли у вас каких-либо возможностей <color=220,20,20>улучшить<clr> ядерное оружие?
             PlayerBuyModEnd=Отлично! Пора испробовать улучшение в бою.
             PlayerBuyModNo=Пожалуй, я ещё не готов к такой мощи. В другой раз.
             PlayerBuyModReady=Пожалуй, посмотрю на что-нибудь ещё
             PlayerBuyModReturn=Я готов, начинайте замену!
-            PlayerBuyNukes=Я бы хотел закупить термоядерных торпед (<Cost> cr. за штуку)
-            PlayerBuyNukesNoMoney=Я бы хотел закупить термоядерных торпед (<Cost> cr. за штуку) (Недостаточно средств)
-            PlayerBuyEMNukes=Я бы хотел закупить электромагнитных торпед (<Cost> cr. за штуку)
-            PlayerBuyEMNukesNoMoney=Я бы хотел закупить электромагнитных торпед (<Cost> cr. за штуку) (Недостаточно средств)
             PlayerBuyNeutronNukes=Я бы хотел закупить нейтронных торпед (<Cost> cr. за штуку)
             PlayerBuyNeutronNukesNoMoney=Я бы хотел закупить нейтронных торпед (<Cost> cr. за штуку) (Недостаточно средств)
-            PlayerBuyCombinedNukes=Я бы хотел закупить гибридных торпед (<Cost> cr. за штуку)
-            PlayerBuyCombinedNukesNoMoney=Я бы хотел закупить гибридных торпед (<Cost> cr. за штуку) (Недостаточно средств)
+            PlayerBuyNukes=Я бы хотел закупить термоядерных торпед (<Cost> cr. за штуку)
+            PlayerBuyNukesNoMoney=Я бы хотел закупить термоядерных торпед (<Cost> cr. за штуку) (Недостаточно средств)
             PlayerDeinstallLaunchShaft=Я хочу демонтировать пусковую установку со своего корабля
             PlayerInstallLaunchShaft=Я хочу установить на корабль пусковую установку (<Cost> cr.)
             PlayerInstallLaunchShaftNoFit=Я хочу установить на корабль пусковую установку (слишком маленький корпус)
@@ -498,7 +515,7 @@ Script ^{
                 Info=ShuNukes_ReloaderUpgrade
                 Name=Патронташ
                 Text=2. Модификация "Патронташ" (#aviable#)
-                Text=Вспомогательные системы подачи снаряда и подготовки шахты к новому залпу, а также обновлённые программы наведения значительно снижают временные затраты установки на пререрыв между залпами
+                Text=Вспомогательные системы подачи снаряда и подготовки шахты к новому залпу, а также обновлённые программы наведения значительно снижают временные затраты установки на перерыв между залпами
                 Text=На <clr>три<clrEnd> дня (но не менее одного) снижает время на перезарядку установки
                 Text=Стоимость установки: money cr.
             }
@@ -508,7 +525,7 @@ Script ^{
                 Info=ShuNukes_SpeederUpgrade
                 Name=Катапульта
                 Text=3. Модификация "Катапульта" (#aviable#)
-                Text=Дополнительные ускорители, установленные в шахте, позволяют торпеде развить гораздо большую крейсерскую скорость, и, тем самым, повышают шансы снаряду миновать систему противоракетной обороны.
+                Text=Дополнительные ускорители, установленные в шахте, позволяют торпеде развить гораздо большую крейсерскую скорость и тем самым повышают шансы снаряду миновать систему противоракетной обороны.
                 Text=Скорость торпеды увеличена на <clr>750<clrEnd> ед.
                 Text=Стоимость установки: money cr.
             }
@@ -551,237 +568,11 @@ Script ^{
             PlayerBuyOk=Я согласен, начнём оформление покупки
             PlayerInstallOk=Я согласен, устанавливайте
         }
-        NukeDetected=Сканерный кэш засёк запуск торпеды класса "Стрела"!
-        NukeDetected=Местоположение запуска: (x;y);
-        NukeDetected=Носитель шахты: ship.
     }
 }
 ShipInfo ^{
     AddInfo ^{
         CustomInfos ^{
-            ShuNukes_TargetEMNuke ^{
-                Description=---
-                Icon=0
-                Name=Инфошка, детектящая попадание электромагнитной торпеды
-                OnActCode ^{
-                    01=if(ScriptItemActionType(t_OnStep))
-                    02 ^{
-                        01=if(CurTurn() > ShipCustomShipInfoData(0,CurInfo(),1) + 30) ShipDeleteCustomShipInfo(0,CurInfo());
-                    }
-                    03=else
-                    04 ^{
-                        01=if(ScriptItemActObject1() == IdToShip(ShipCustomShipInfoData(0,CurInfo(),2)) && CustomMissileType(ScriptItemActObject2()) == 'EMNukeTorpedo')
-                        02 ^{
-                            01=int player_can_see = FilmFlags(0);
-                            02=dword boom_ship = ScriptItemActShip(), bomb_star = ShipStar(ScriptItemActShip());
-                            03=if(player_can_see)
-                            04 ^{
-                                01=ShowStaticEffect('EMP_bomb_BAM', CoordX(boom_ship), CoordY(boom_ship));
-                                02=FilmSound('Sound.Zamknulo', boom_ship);
-                            }
-                        }
-                    }
-                    05=for(i = StarShips(bomb_star) - 1; i >= 0; i = i - 1)
-                    06 ^{
-                        01=dword ship = StarShips(bomb_star, i);
-                        02=if(boom_ship)
-                        03 ^{
-                            01=int Tdist = Dist(boom_ship, ship);
-                            02=if(Tdist > 450) continue;
-                        }
-                        04=else
-                        05 ^{
-                            01=Tdist = Dist(bomb, ship);
-                            02=if(Tdist > 450) continue;
-                        }
-                        06=str tempType = TrimNumbers(ShipType(ship));
-                        07=if(!ShipInNormalSpace(ship))
-                        08 ^{
-                            01=if(tempType == 'Rattor')
-                            01 ^{
-                                01=if(ShipInScript(ship, 0))
-                                01 ^{
-                                    01=if(GetData(0, ship) == -1)
-                                    01 ^{
-                                        01=NoDropToShip(ship, 1);
-                                        02=if(ScriptItemActionType(t_OnItemPickUp))
-                                        02 ^{
-                                            01=CoordX(bomb, CoordX(ship));
-                                            02=CoordY(bomb, CoordY(ship));
-                                        }
-                                        03=DealDamageToShip(ship, bomb, 1000000);
-                                    }
-                                }
-                            }
-                            02=continue;
-                        }
-                        09=if(ShipTypeN(ship) == t_Kling)
-                        10 ^{
-                            01=if(ShipSubType(ship) == 7)
-                            02 ^{
-                                01=if(tempType == '' || tempType == 'Rattor')
-                                01 ^{
-                                    01=if(ShipFindCustomShipInfoByType(ship, 'ShipImmortalInfo') == -1)
-                                    01 ^{
-                                        01=if(!ScriptItemActionType(t_OnStep, 11))
-                                        01 ^{
-                                            01=ShipSetBad(ship, ship);
-                                            02=OrderFollowShip(ship, ship, 3);
-                                            03=ItemDurability(ShipEqInSlot(ship, t_Engine), 100);
-                                            04=OrderForsage(ship, 1);
-                                        }
-                                        02=else
-                                        02 ^{
-                                            01=NoDropToShip(ship, 1);
-                                            02=DealDamageToShip(ship, 0, 1000000, 0);
-                                            03=if(player_can_see) ShowEffect('Weapon.NoGraph', 0, ship, 0, 0, 6, 0, 0,0,0);
-                                        }
-                                    }
-                                }
-                            }
-                            03=if(tempType == 'DomRuins') exit;
-                        }
-                        11=if(tempType == 'KillerAsteroid') exit;
-                        12=if(tempType == 'Klissan' || tempType == 'Neurolink' || tempType == 'Machpella')
-                        13 ^{
-                            01=int targ_infos = ShipFindCustomShipInfoByType(ship, 'ExpArts_ShipStunned');
-                            02=if(targ_infos == -1)
-                            03 ^{
-                                01=int DayLong = round(15.0 - (10.0 * (Tdist * Tdist) / 62500));
-                                02=if(ship == Player()) ShipAddCustomShipInfo(ship, 'ExpArts_ShipStunned', 'Вы подверглись воздействию неизвестного излучения и временно утратили контроль над собственными действиями.', DayLong);
-                                03=else ShipAddCustomShipInfo(ship, 'ExpArts_ShipStunned', '', DayLong + 1);
-                                04=ShipSpecialBonuses(ship, bonHook, ShipSpecialBonuses(ship, bonHook) - 50000);
-                                05=if(!NoTalkToShip(ship))
-                                06 ^{
-                                    01=NoTalkToShip(ship, 1);
-                                    02=ShipCustomShipInfoData(ship, ShipFindCustomShipInfoByType(ship, 'ExpArts_ShipStunned'), 3, 1);
-                                }
-                            }
-                            04=else ShipCustomShipInfoData(ship, targ_infos, 1, ShipCustomShipInfoData(ship, targ_infos, 1) + DayLong);
-                        }
-                        14=int is_the_boss = (ship == Keller() || ship == Terron() || ship == Blazer() || tempType == 'NisperBoss');
-                        15=for(int j = ShipItems(ship) - 1; j >= 1; j = j - 1)
-                        16 ^{
-                            01=dword item = ShipItems(ship, j);
-                            02=if(ItemIsBroken(item)) continue;
-                            03=if(!ItemIsInUse(item)) continue;
-                            04=if(ItemType(item) == t_ArtefactPower || ItemType(item) == t_ArtefactDef) continue;
-                            05=if(ItemType(item) < t_ArtefactHull)
-                            06 ^{
-                                01=if(EquipmentImageName(item) == 'ArtHullv2' || EquipmentImageName(item) == 'ArtHullv3' || EquipmentImageName(item) == 'ArtHull') continue;
-                            }
-                            07=if(~EqSpecial(item))
-                            08 ^{
-                                01=if(CT('MicroModuls.' + BonusNumInCfg(EqSpecial(item)) + '.BioEquip') == 1) continue;
-                                02=if(BonusNumInCfg(EqSpecial(item) == 'RevAcryn_BattleDroid8')) continue;
-                            }
-                            09=if(EqCustomFaction(item) == 'Klissan') continue;
-                            10=if(CurrentMods('ShusRangers\ShuNukes') && ItemName(item) == CT('UselessItems.ShuNukes_NukesWeight.Name')) continue;
-                            11=int reduce = round(75.0 - (45.0 * (Tdist * Tdist) / 62500));
-                            12=if(!ShipProtectability(ship)) reduce = reduce * 2;
-                            13=if(ship == boom_ship) reduce = 100;
-                            14=if(is_the_boss) reduce = reduce / 10;
-                            15=if(ObjectType(ship) == 4 || tempType == 'Dreadnought' || tempType == 'DefPlatform' || tempType == 'PirateGalleon' || tempType == 'PirateFrigate' || tempType == 'DreadnoughtFlagship' || tempType == 'NisperRuins') reduce = reduce / 4;
-                            16=if((tempType == 'Warrior' && ShipSubType(ship) == 1) || tempType == 'PirateCorvette' || tempType == 'WarriorBigFlagship') reduce = reduce / 2;
-                            17=if(ArtefactTypeInUse(ship,'ArtReverser'))
-                            18 ^{
-                                01=reduce = reduce / 10 * RndObject(2,3,ship);
-                                02=ShipCustomShipInfoData(ship,'RefEnergyInfo',3,ShipCustomShipInfoData(ship,'RefEnergyInfo',3)+RndObject(1,3,ship));
-                                03=if(ship == Player()) CustomEther('EnergyRebuff',0,'','Реверсер защитил ваш корабль от негативного воздействия ЭМП-волны');
-                            }
-                            19=if(ArtefactTypeInUse(ship,t_ArtefactDef) || ArtefactTypeInUse(ship,'ArtDefv2') || ArtefactTypeInUse(ship,'ArtDefv3'))
-                            20 ^{
-                                01=reduce = reduce / 10 * RndObject(7,9,ship);
-                            }
-                            21=ItemDurability(item, ItemDurability(item) - reduce);
-                            22=if(ItemIsBroken(item))
-                            23 ^{
-                                01=if(IsPlayer(ship)) Ether(8, '', Format(CT('Script.Mod_ExpArts.ItemDestroyedByEMP'), '<Item'+'>', ItemFullName(item) + '<color=' + ItemIsInUse(item, ship) + ',0,0></color>', '255,240,100'));
-                            }
-                            24=if(is_the_boss) continue;
-                            25=ItemDurability(ShipEqInSlot(ship, t_Engine), 0);
-                            26=int memHP = HullHP(ship);
-                            27=HullHP(ship, HullHP(ship) + 100);
-                            28=ShipSpecialBonuses(ship, bonHull, ShipSpecialBonuses(ship, bonHull) + reduce * 15);
-                            29=DealDamageToShip(ship, 0, 10, 256);
-                            30=ShipSpecialBonuses(ship, bonHull, ShipSpecialBonuses(ship, bonHull) - reduce * 15);
-                            31=if(HullHP(ship) != memHP) HullHP(ship, memHP);
-                        }
-                        17=for(j = ShipSlots(ship, 2); j >= 1; j = j - 1)
-                        18 ^{
-                            01=item = ShipEqInSlot(ship, t_Artefact, j);
-                            02=if(!item) continue;
-                            03=if(ItemIsBroken(item)) continue;
-                            04=if(!ItemCanBeBroken(item)) continue;
-                            05=if(ItemType(item) > t_Artefact && ItemType(item) < t_ArtefactRadar) continue;
-                            06=reduce = round(75.0 - (45.0 * (Tdist * Tdist) / 62500));
-                            07=if(!ShipProtectability(ship)) reduce = reduce * 2;
-                            08=if(ship == boom_ship) reduce = 100;
-                            09=if(is_the_boss) reduce = reduce / 10;
-                            10=if(ArtefactTypeInUse(ship,'ArtReverser')) reduce / 10 * RndObject(2,3,ship);
-                            11=if(ArtefactTypeInUse(ship,t_ArtEnergyDef)) reduce / 10 * RndObject(6,7,ship);
-                            12=if(ArtefactTypeInUse(ship,'ArtEnergyDefv2')) reduce / 10 * RndObject(5,7,ship);
-                            13=if(ArtefactTypeInUse(ship,'ArtEnergyDefv3')) reduce / 10 * RndObject(5,6,ship);
-                            14=ItemDurability(item, ItemDurability(item) - reduce);
-                            15=if(ItemIsBroken(item))
-                            16 ^{
-                                01=if(IsPlayer(ship)) Ether(8, '', Format(CT('Script.Mod_ExpArts.ItemDestroyedByEMP'), '<Item'+'>', ItemFullName(item) + '<color=' + ItemIsInUse(item, ship) + ',0,0></color>', '255,240,100'));
-                            }
-                        }
-                    }
-                    07=for(i = StarMissiles(bomb_star) - 1; i >= 0; i = i - 1)
-                    08 ^{
-                        01=dword mis = StarMissiles(bomb_star,i);
-                        02=if(boom_ship) Tdist = Dist(boom_ship, mis);
-                        03=else Tdist = Dist(bomb, mis);
-                        04=if(Tdist > 450) continue;
-                        05=MissileLive(mis,1000);
-                    }
-                    09=for(i = StarItems(bomb_star) - 1; i >= 0; i = i - 1)
-                    10 ^{
-                        01=mis = StarItems(bomb_star,i);
-                        02=if(boom_ship) Tdist = Dist(boom_ship, mis);
-                        03=else Tdist = Dist(bomb, mis);
-                        04=if(Tdist > 450) continue;
-                        05=if(!ItemCanBeBroken(item)) continue;
-                        06=if(ItemType(item) > t_Artefact && ItemType(item) < t_ArtefactRadar) continue;
-                        07=reduce = round(75.0 - (45.0 * (Tdist * Tdist) / 62500)) * 2;
-                        08=if(EquipmentImageName(mis) == 'ArtReverser') reduce / 10 * RndObject(2,3,mis);
-                        09=if(ItemType(mis) == t_ArtEnergyDef) reduce / 10 * RndObject(6,7,mis);
-                        10=if(EquipmentImageName(mis) == 'ArtEnergyDefv2') reduce / 10 * RndObject(5,7,mis);
-                        11=if(EquipmentImageName(mis) == 'ArtEnergyDefv3') reduce / 10 * RndObject(5,6,mis);
-                        12=ItemDurability(mis, ItemDurability(mis) - reduce);
-                    }
-                }
-                OnActCodeTypes=t_OnStep,t_OnTakingDamageMi
-                OnActStepTypes=1
-            }
-            ShuNukes_TargetNeutronNuke ^{
-                Description=---
-                Icon=0
-                Name=Инфошка, детектящая попадание нейтронной торпеды
-                OnActCode ^{
-                    01=if(ScriptItemActionType(t_OnStep))
-                    02 ^{
-                        01=if(CurTurn() > ShipCustomShipInfoData(0,CurInfo(),1) + 30) ShipDeleteCustomShipInfo(0,CurInfo());
-                    }
-                    03=else
-                    04 ^{
-                        01=if(ScriptItemActObject1() == IdToShip(ShipCustomShipInfoData(0,CurInfo(),2)) && CustomMissileType(ScriptItemActObject2()) == 'NeutronNukeTorpedo')
-                        02 ^{
-                            01=for(int i = 0; i < StarShips(ShipStar(ScriptItemActShip())); i = i + 1)
-                            02 ^{
-                                01=dword cur_ship = StarShips(ShipStar(ScriptItemActShip()),i), ship = ScriptItemActShip();
-                                02=if(Dist(cur_ship,ship) > 350) continue;
-                                03=ShipHealthFactor(cur_ship,0,PortionInDiapason(Dist(cur_ship,ship),0,350,ShipHealthFactor(0,0)/2,ShipHealthFactor(0,0)*3));
-                                04=ShipHealthFactorStatus(cur_ship,0,100);
-                            }
-                        }
-                    }
-                }
-                OnActCodeTypes=t_OnStep,t_OnTakingDamageMi
-                OnActStepTypes=1
-            }
             ShuNukes_NPCNuclearMissiles ^{
                 Description=На борту данного корабля <NukeShafts> для запуска ядерных торпед.
                 Description=<clr><clrEnd>
@@ -812,10 +603,10 @@ ShipInfo ^{
                                     03=else if(ShipStar(cur_ship) != ShipStar(target)) exit;
                                     04=int tech = ItemLevel(ShipEqInSlot(cur_ship, t_Hull));
                                     05=str nuke_type = ShipCustomShipInfoTextData(0, cur_info, 1);
-                                    06=if(Dist(cur_ship, target) > g_NukeParams[nuke_type, 'RangeStep'] * tech + g_NukeParams[nuke_type, 'RangeMin']) exit;
+                                    06=if(Dist(cur_ship, target) > int(CT('Items.Weapon.ShuNukesParams.' + nuke_type + '.RangeStep')) * tech + int(CT('Items.Weapon.ShuNukesParams.' + nuke_type + '.RangeMin'))) exit;
                                     07=if(ShipSpecialBonuses(target, bonAttacks) < 1) exit;
                                     08=int damage = HullDamage(target);
-                                    09=if((HullDamage(target) >= 85 && round(HullHP(target) * 100/ HullDamageSuspectibility(target,0)) < 400) || round(HullHP(target) * 100/ HullDamageSuspectibility(target,0)) < 400) exit;
+                                    09=if((HullDamage(target) >= 85 && round(HullHP(target) * 100 / max(HullDamageSuspectibility(target,0),1)) < 400) || round(HullHP(target) * 100 / max(HullDamageSuspectibility(target,0),1)) < 400) exit;
                                     10=if(ShipTypeN(target) == t_Kling)
                                     10 ^{
                                         01=if(DomikProgramm(target) == 9) exit;
@@ -828,8 +619,8 @@ ShipInfo ^{
                                     14=ShipCustomShipInfoData(0, cur_info, 1, nukes_cnt - nuke_shafts);
                                     15=ShipCustomShipInfoData(0, cur_info, 3, CurTurn() + PortionInDiapason(tech, 1, 8, 9, 3) + RndObject(0, 5, cur_ship));
                                     16=if(ItemExtraSpecialsCountByType(ShipEqInSlot(Player(),t_Hull),FindBonusByNameInCfg('ShuNukes_ReloaderUpgrade'))) ShipCustomShipInfoData(0, cur_info, 3, max(CurTurn() + 1,ShipCustomShipInfoData(0, cur_info, 3)-3));
-                                    17=dword nukes = RunFunctionFromScript('Mod_ShuNukes', 'FindShipItemById' cur_ship, ShipCustomShipInfoTextData(0, cur_info, 3));
-                                    18=if(nukes || ShipTypeN(target) != t_Kling) ItemSize(nukes, max(ItemSize(nukes, 'Count') - nuke_shafts, 0), 'Count');
+                                    17=dword nukes = RunFunctionFromScript('Mod_ShuNukes', 'FindShipItemById', cur_ship, ShipCustomShipInfoTextData(0, cur_info, 3));
+                                    18=if(nukes) ItemSize(nukes, max(ItemSize(nukes, 'Count') - nuke_shafts, 0), 'Count');
                                     19=else exit;
                                 }
                             }
@@ -838,7 +629,7 @@ ShipInfo ^{
                                 01=if(ShipCustomShipInfoData(0, cur_info, 3) <= CurTurn())
                                 01 ^{
                                     01=if(!RndObject(0, 2, cur_ship)) ShipCustomShipInfoData(0, cur_info, 1, nukes_cnt + 1);
-                                    02=nukes = RunFunctionFromScript('Mod_ShuNukes', 'FindShipItemById' cur_ship, ShipCustomShipInfoTextData(0, cur_info, 3));
+                                    02=nukes = RunFunctionFromScript('Mod_ShuNukes', 'FindShipItemById', cur_ship, ShipCustomShipInfoTextData(0, cur_info, 3));
                                     03=if(nukes)
                                     03 ^{
                                         01=ItemSize(nukes, ItemSize(nukes, 'Count') + Rnd(3,5), 'Count');
@@ -867,7 +658,7 @@ ShipInfo ^{
                                         01=if(PlanetOwner(place) <= Gaal)
                                         01 ^{
                                             01=if(RndObject(0, ShipTypeN(cur_ship), cur_ship)) ShipCustomShipInfoData(0, cur_info, 1, nukes_cnt + 1);
-                                            02=nukes = RunFunctionFromScript('Mod_ShuNukes', 'FindShipItemById' cur_ship, ShipCustomShipInfoTextData(0, cur_info, 3));
+                                            02=nukes = RunFunctionFromScript('Mod_ShuNukes', 'FindShipItemById', cur_ship, ShipCustomShipInfoTextData(0, cur_info, 3));
                                             03=if(nukes)
                                             03 ^{
                                                 01=ItemSize(nukes, ItemSize(nukes, 'Count') + 1, 'Count');
@@ -881,7 +672,7 @@ ShipInfo ^{
                                         01=if(PlanetOwner(place) == PirateClan)
                                         01 ^{
                                             01=if(RndObject(0, ShipTypeN(cur_ship), cur_ship)) ShipCustomShipInfoData(0, cur_info, 1, nukes_cnt + 1);
-                                            02=nukes = RunFunctionFromScript('Mod_ShuNukes', 'FindShipItemById' cur_ship, ShipCustomShipInfoTextData(0, cur_info, 3));
+                                            02=nukes = RunFunctionFromScript('Mod_ShuNukes', 'FindShipItemById', cur_ship, ShipCustomShipInfoTextData(0, cur_info, 3));
                                             03=if(nukes)
                                             03 ^{
                                                 01=ItemSize(nukes, ItemSize(nukes, 'Count') + 1, 'Count');
@@ -900,7 +691,7 @@ ShipInfo ^{
                                         01=if(ShipStanding(place) >= 2 && ShipStanding(place) <= 4)
                                         01 ^{
                                             01=if(RndObject(0, ShipTypeN(cur_ship), cur_ship)) ShipCustomShipInfoData(0, cur_info, 1, nukes_cnt + 1);
-                                            02=nukes = RunFunctionFromScript('Mod_ShuNukes', 'FindShipItemById' cur_ship, ShipCustomShipInfoTextData(0, cur_info, 3));
+                                            02=nukes = RunFunctionFromScript('Mod_ShuNukes', 'FindShipItemById', cur_ship, ShipCustomShipInfoTextData(0, cur_info, 3));
                                             03=if(nukes)
                                             03 ^{
                                                 01=ItemSize(nukes, ItemSize(nukes, 'Count') + 1, 'Count');
@@ -914,7 +705,7 @@ ShipInfo ^{
                                         01=if(ShipStanding(place) >= 6 && ShipStanding(place) <= 8)
                                         01 ^{
                                             01=if(RndObject(0, ShipTypeN(cur_ship), cur_ship)) ShipCustomShipInfoData(0, cur_info, 1, nukes_cnt + 1);
-                                            02=nukes = RunFunctionFromScript('Mod_ShuNukes', 'FindShipItemById' cur_ship, ShipCustomShipInfoTextData(0, cur_info, 3));
+                                            02=nukes = RunFunctionFromScript('Mod_ShuNukes', 'FindShipItemById', cur_ship, ShipCustomShipInfoTextData(0, cur_info, 3));
                                             03=if(nukes)
                                             03 ^{
                                                 01=ItemSize(nukes, ItemSize(nukes, 'Count') + 1, 'Count');
@@ -929,7 +720,7 @@ ShipInfo ^{
                     }
                     04=else if(ScriptItemActionType(t_OnDeath))
                     04 ^{
-                        01=nukes = RunFunctionFromScript('Mod_ShuNukes', 'FindShipItemById' cur_ship, ShipCustomShipInfoTextData(0, cur_info, 3));
+                        01=nukes = RunFunctionFromScript('Mod_ShuNukes', 'FindShipItemById', cur_ship, ShipCustomShipInfoTextData(0, cur_info, 3));
                         02=if(nukes)
                         02 ^{
                             01=if(ItemSize(nukes)) NoDropItem(nukes, 0);
@@ -938,8 +729,8 @@ ShipInfo ^{
                     05=else if(ScriptItemActionType(t_OnShowingItemInfo))
                     05 ^{
                         01=nuke_shafts = substr(ShipCustomShipInfoTextData(0, cur_info, 2), 0, 1);
-                        02=nukes = RunFunctionFromScript('Mod_ShuNukes', 'FindShipItemById' cur_ship, substr(ShipCustomShipInfoTextData(0, cur_info, 2), 2));
-                        03=if(!nukes) throw 'Nuke weight are missing at hold of ' + Name(cur_ship) + ', line 7!';
+                        02=nukes = RunFunctionFromScript('Mod_ShuNukes', 'FindShipItemById', cur_ship, substr(ShipCustomShipInfoTextData(0, cur_info, 2), 2));
+                        03=if(!nukes) exit;
                         04=if(nuke_shafts <= 1) str text = CT('ShipInfo.AddInfo.CustomInfos.ShuNukes_NPCNuclearMissiles.OneShaft');
                         05=else if(nuke_shafts <= 4) text = Format(CT('ShipInfo.AddInfo.CustomInfos.ShuNukes_NPCNuclearMissiles.SeveralShafts'), '<NukeShafts'+'>', nuke_shafts);
                         06=else text = Format(CT('ShipInfo.AddInfo.CustomInfos.ShuNukes_NPCNuclearMissiles.ManyShafts'), '<NukeShafts'+'>', nuke_shafts);
@@ -948,10 +739,10 @@ ShipInfo ^{
                     }
                     06=else
                     06 ^{
-                        01=nukes = RunFunctionFromScript('Mod_ShuNukes', 'FindShipItemById' cur_ship, substr(ShipCustomShipInfoTextData(0, cur_info, 2), 2));
+                        01=nukes = RunFunctionFromScript('Mod_ShuNukes', 'FindShipItemById', cur_ship, substr(ShipCustomShipInfoTextData(0, cur_info, 2), 2));
                         02=if(nukes) ItemIsInUse(nukes, cur_ship, 1);
-                        03=else throw 'Nuke weight are missing at hold of ' + Name(cur_ship) + ', line 8!';
-                        04=nukes = RunFunctionFromScript('Mod_ShuNukes', 'FindShipItemById' cur_ship, ShipCustomShipInfoTextData(0, cur_info, 3));
+                        03=else exit;
+                        04=nukes = RunFunctionFromScript('Mod_ShuNukes', 'FindShipItemById', cur_ship, ShipCustomShipInfoTextData(0, cur_info, 3));
                         05=if(nukes)
                         05 ^{
                             01=if(!ItemSize(nukes)) ItemIsInUse(nukes, cur_ship, 1);
@@ -995,7 +786,7 @@ ShipInfo ^{
                                     04=else if(ShipStar(cur_ship) != ShipStar(target)) exit;
                                     05=int tech = ItemLevel(ShipEqInSlot(cur_ship, t_Hull));
                                     06=str nuke_type = ShipCustomShipInfoTextData(0, cur_info, 1);
-                                    07=if(Dist(cur_ship, target) > g_NukeParams[nuke_type, 'RangeStep'] * tech + g_NukeParams[nuke_type, 'RangeMin']) exit;
+                                    07=if(Dist(cur_ship, target) > int(CT('Items.Weapon.ShuNukesParams.' + nuke_type + '.RangeStep')) * tech + int(CT('Items.Weapon.ShuNukesParams.' + nuke_type + '.RangeMin'))) exit;
                                     08=if(((HullDamage(target) >= 85 && round(HullHP(target) * 100 / max(HullDamageSuspectibility(target,2),1)) < 400) || round(HullHP(target) * 100 / max(HullDamageSuspectibility(target,2),1)) < 600) && round(HullHP(cur_ship)) > 700) exit;
                                     09=int ship_type_n = ShipTypeN(target);
                                     10=if(ship_type_n == t_Kling)
@@ -1008,23 +799,23 @@ ShipInfo ^{
                                             04=RunFunctionFromScript('Mod_ShuNukes', 'LaunchNukeMissile', cur_ship, target, tech, ShipCustomShipInfoTextData(0, cur_info, 1));
                                             05=ShipCustomShipInfoData(0, cur_info, 1, nukes_cnt - 1);
                                             06=ShipCustomShipInfoData(0, cur_info, 3, CurTurn() + PortionInDiapason(tech, 1, 8, 9, 3) + RndObject(0, 5, cur_ship));
-                                            07=if(ItemExtraSpecialsCountByType(ShipEqInSlot(Player(),t_Hull),FindBonusByNameInCfg('ShuNukes_ReloaderUpgrade'))) ShipCustomShipInfoData(0, cur_info, 3, max(CurTurn() + 1,ShipCustomShipInfoData(0, cur_info, 3)-3));
-                                            08=dword nukes = RunFunctionFromScript('Mod_ShuNukes', 'FindShipItemById' cur_ship, ShipCustomShipInfoTextData(0, cur_info, 3));
+                                            07=if(ItemExtraSpecialsCountByType(ShipEqInSlot(cur_ship,t_Hull),FindBonusByNameInCfg('ShuNukes_ReloaderUpgrade'))) ShipCustomShipInfoData(0, cur_info, 3, max(CurTurn() + 1,ShipCustomShipInfoData(0, cur_info, 3)-3));
+                                            08=dword nukes = RunFunctionFromScript('Mod_ShuNukes', 'FindShipItemById', cur_ship, ShipCustomShipInfoTextData(0, cur_info, 3));
                                             09=if(nukes) ItemSize(nukes, max(ItemSize(nukes, 'Count') - 1, 0), 'Count');
                                             10=else exit;
                                         }
                                     }
                                     12=else
                                     13 ^{
-                                        01=if(DomikProgramm(cur_ship) == 7) exit;
-                                        02=if(DomikProgramm(cur_ship) == 9) exit;
-                                        03=else if(DomikProgramm(cur_ship) == 11) exit;
-                                        04=else if(DomikProgramm(cur_ship) == progSabCrack) exit;
+                                        01=if(ShipTypeN(cur_ship) == t_Kling)
+                                        02 ^{
+                                            01=if(DomikProgramm(cur_ship) == 7 || DomikProgramm(cur_ship) == 9 || DomikProgramm(cur_ship) == 11 || DomikProgramm(cur_ship) == progSabCrack) exit;
+                                        }
                                         05=RunFunctionFromScript('Mod_ShuNukes', 'LaunchNukeMissile', cur_ship, target, tech, ShipCustomShipInfoTextData(0, cur_info, 1));
                                         06=ShipCustomShipInfoData(0, cur_info, 1, nukes_cnt - 1);
                                         07=ShipCustomShipInfoData(0, cur_info, 3, CurTurn() + PortionInDiapason(tech, 1, 8, 9, 3) + RndObject(0, 5, cur_ship));
-                                        08=if(ItemExtraSpecialsCountByType(ShipEqInSlot(Player(),t_Hull),FindBonusByNameInCfg('ShuNukes_ReloaderUpgrade'))) ShipCustomShipInfoData(0, cur_info, 3, max(CurTurn() + 1,ShipCustomShipInfoData(0, cur_info, 3)-3));
-                                        09=nukes = RunFunctionFromScript('Mod_ShuNukes', 'FindShipItemById' cur_ship, ShipCustomShipInfoTextData(0, cur_info, 3));
+                                        08=if(ItemExtraSpecialsCountByType(ShipEqInSlot(cur_ship,t_Hull),FindBonusByNameInCfg('ShuNukes_ReloaderUpgrade'))) ShipCustomShipInfoData(0, cur_info, 3, max(CurTurn() + 1,ShipCustomShipInfoData(0, cur_info, 3)-3));
+                                        09=nukes = RunFunctionFromScript('Mod_ShuNukes', 'FindShipItemById', cur_ship, ShipCustomShipInfoTextData(0, cur_info, 3));
                                         10=if(nukes) ItemSize(nukes, max(ItemSize(nukes, 'Count') - 1, 0), 'Count');
                                         11=else exit;
                                     }
@@ -1034,8 +825,9 @@ ShipInfo ^{
                             04 ^{
                                 01=if(ShipCustomShipInfoData(0, cur_info, 3) <= CurTurn())
                                 01 ^{
-                                    01=if(!RndObject(0, 2, cur_ship)) ShipCustomShipInfoData(0, cur_info, 1, nukes_cnt + 1);
-                                    02=nukes = RunFunctionFromScript('Mod_ShuNukes', 'FindShipItemById' cur_ship, ShipCustomShipInfoTextData(0, cur_info, 3));
+                                    01=if(RndObject(0, 2, cur_ship)) exit;
+                                    01=ShipCustomShipInfoData(0, cur_info, 1, nukes_cnt + 1);
+                                    02=nukes = RunFunctionFromScript('Mod_ShuNukes', 'FindShipItemById', cur_ship, ShipCustomShipInfoTextData(0, cur_info, 3));
                                     03=if(nukes)
                                     04 ^{
                                         01=ItemSize(nukes, ItemSize(nukes, 'Count') + 1, 'Count');
@@ -1051,7 +843,7 @@ ShipInfo ^{
                             02=if(!bon_nuke) bon_nuke = FindBonusByNameInCfg('ShuNukes_NukeShaft');
                             03=if(!ItemExtraSpecialsCountByType(ShipEqInSlot(cur_ship, t_Hull), bon_nuke))
                             03 ^{
-                                01=ItemExtraSpecialsAddByType(ShipEqInSlot(cur_ship, t_Hull), bon_nuke, substr(ShipCustomShipInfoTextData(0, cur_info, 2), 0, 1));
+                                01=ItemExtraSpecialsAddByType(ShipEqInSlot(cur_ship, t_Hull), bon_nuke, int(GetParFromString(ShipCustomShipInfoTextData(0, cur_info, 2), ',', 0, 0)));
                             }
                             04=int nukes_limit = ShipCustomShipInfoData(0, cur_info, 2);
                             05=if(nukes_cnt < nukes_limit)
@@ -1063,8 +855,9 @@ ShipInfo ^{
                                     03 ^{
                                         01=if(PlanetOwner(place) <= Gaal)
                                         02 ^{
-                                            01=if(RndObject(0, ShipTypeN(cur_ship), cur_ship)) ShipCustomShipInfoData(0, cur_info, 1, nukes_limit);
-                                            02=nukes = RunFunctionFromScript('Mod_ShuNukes', 'FindShipItemById' cur_ship, ShipCustomShipInfoTextData(0, cur_info, 3));
+                                            01=if(!RndObject(0, ShipTypeN(cur_ship), cur_ship)) exit;
+                                            01=ShipCustomShipInfoData(0, cur_info, 1, nukes_limit);
+                                            02=nukes = RunFunctionFromScript('Mod_ShuNukes', 'FindShipItemById', cur_ship, ShipCustomShipInfoTextData(0, cur_info, 3));
                                             03=if(nukes)
                                             04 ^{
                                                 01=ItemSize(nukes, ItemSize(nukes, 'Count') + (nukes_limit - nukes_cnt), 'Count');
@@ -1077,8 +870,9 @@ ShipInfo ^{
                                     05 ^{
                                         01=if(PlanetOwner(place) == PirateClan)
                                         02 ^{
-                                            01=if(RndObject(0, ShipTypeN(cur_ship), cur_ship)) ShipCustomShipInfoData(0, cur_info, 1, nukes_cnt + 1);
-                                            02=nukes = RunFunctionFromScript('Mod_ShuNukes', 'FindShipItemById' cur_ship, ShipCustomShipInfoTextData(0, cur_info, 3));
+                                            01=if(!RndObject(0, ShipTypeN(cur_ship), cur_ship)) exit;
+                                            01=ShipCustomShipInfoData(0, cur_info, 1, nukes_cnt + 1);
+                                            02=nukes = RunFunctionFromScript('Mod_ShuNukes', 'FindShipItemById', cur_ship, ShipCustomShipInfoTextData(0, cur_info, 3));
                                             03=if(nukes)
                                             04 ^{
                                                 01=ItemSize(nukes, ItemSize(nukes, 'Count') + 1, 'Count');
@@ -1089,7 +883,7 @@ ShipInfo ^{
                                         03=else
                                         04 ^{
                                             01=ShipCustomShipInfoData(0, cur_info, 1, nukes_cnt + 1);
-                                            02=nukes = RunFunctionFromScript('Mod_ShuNukes', 'FindShipItemById' cur_ship, ShipCustomShipInfoTextData(0, cur_info, 3));
+                                            02=nukes = RunFunctionFromScript('Mod_ShuNukes', 'FindShipItemById', cur_ship, ShipCustomShipInfoTextData(0, cur_info, 3));
                                             03=if(nukes)
                                             04 ^{
                                                 01=ItemSize(nukes, ItemSize(nukes, 'Count') + 1, 'Count');
@@ -1107,8 +901,9 @@ ShipInfo ^{
                                     03 ^{
                                         01=if(ShipStanding(place) >= 2 && ShipStanding(place) <= 4)
                                         02 ^{
-                                            01=if(RndObject(0, ShipTypeN(cur_ship), cur_ship)) ShipCustomShipInfoData(0, cur_info, 1, nukes_cnt + 1);
-                                            02=nukes = RunFunctionFromScript('Mod_ShuNukes', 'FindShipItemById' cur_ship, ShipCustomShipInfoTextData(0, cur_info, 3));
+                                            01=if(!RndObject(0, ShipTypeN(cur_ship), cur_ship)) exit;
+                                            01=ShipCustomShipInfoData(0, cur_info, 1, nukes_cnt + 1);
+                                            02=nukes = RunFunctionFromScript('Mod_ShuNukes', 'FindShipItemById', cur_ship, ShipCustomShipInfoTextData(0, cur_info, 3));
                                             03=if(nukes)
                                             04 ^{
                                                 01=ItemSize(nukes, ItemSize(nukes, 'Count') + 1, 'Count');
@@ -1121,8 +916,9 @@ ShipInfo ^{
                                     05 ^{
                                         01=if(ShipStanding(place) >= 6 && ShipStanding(place) <= 8)
                                         02 ^{
-                                            01=if(RndObject(0, ShipTypeN(cur_ship), cur_ship)) ShipCustomShipInfoData(0, cur_info, 1, nukes_cnt + 1);
-                                            02=nukes = RunFunctionFromScript('Mod_ShuNukes', 'FindShipItemById' cur_ship, ShipCustomShipInfoTextData(0, cur_info, 3));
+                                            01=if(!RndObject(0, ShipTypeN(cur_ship), cur_ship)) exit;
+                                            01=ShipCustomShipInfoData(0, cur_info, 1, nukes_cnt + 1);
+                                            02=nukes = RunFunctionFromScript('Mod_ShuNukes', 'FindShipItemById', cur_ship, ShipCustomShipInfoTextData(0, cur_info, 3));
                                             03=if(nukes)
                                             04 ^{
                                                 01=ItemSize(nukes, ItemSize(nukes, 'Count') + 1, 'Count');
@@ -1137,7 +933,7 @@ ShipInfo ^{
                     }
                     05=else if(ScriptItemActionType(t_OnDeath))
                     06 ^{
-                        01=nukes = RunFunctionFromScript('Mod_ShuNukes', 'FindShipItemById' cur_ship, ShipCustomShipInfoTextData(0, cur_info, 3));
+                        01=nukes = RunFunctionFromScript('Mod_ShuNukes', 'FindShipItemById', cur_ship, ShipCustomShipInfoTextData(0, cur_info, 3));
                         02=if(nukes)
                         03 ^{
                             01=if(ItemSize(nukes)) NoDropItem(nukes, 0);
@@ -1145,8 +941,8 @@ ShipInfo ^{
                     }
                     07=else if(ScriptItemActionType(t_OnShowingItemInfo))
                     08 ^{
-                        01=int nuke_shafts = substr(ShipCustomShipInfoTextData(0, cur_info, 2), 0, 1);
-                        02=nukes = RunFunctionFromScript('Mod_ShuNukes', 'FindShipItemById' cur_ship, substr(ShipCustomShipInfoTextData(0, cur_info, 2), 2));
+                        01=int nuke_shafts = int(GetParFromString(ShipCustomShipInfoTextData(0, cur_info, 2), ',', 0, 0));
+                        02=nukes = RunFunctionFromScript('Mod_ShuNukes', 'FindShipItemById', cur_ship, GetParFromString(ShipCustomShipInfoTextData(0, cur_info, 2), ',', 1, 0));
                         03=if(!nukes) exit;
                         04=if(nuke_shafts <= 1) str text = CT('ShipInfo.AddInfo.CustomInfos.ShuNukes_NPCNuclearMissilesNoArmada.OneShaft');
                         05=else if(nuke_shafts <= 4) text = Format(CT('ShipInfo.AddInfo.CustomInfos.ShuNukes_NPCNuclearMissilesNoArmada.SeveralShafts'), '<NukeShafts'+'>', nuke_shafts);
@@ -1156,10 +952,10 @@ ShipInfo ^{
                     }
                     09=else
                     10 ^{
-                        01=nukes = RunFunctionFromScript('Mod_ShuNukes', 'FindShipItemById' cur_ship, substr(ShipCustomShipInfoTextData(0, cur_info, 2), 2));
+                        01=nukes = RunFunctionFromScript('Mod_ShuNukes', 'FindShipItemById', cur_ship, GetParFromString(ShipCustomShipInfoTextData(0, cur_info, 2), ',', 1, 0));
                         02=if(nukes) ItemIsInUse(nukes, cur_ship, 1);
                         03=else exit;
-                        04=nukes = RunFunctionFromScript('Mod_ShuNukes', 'FindShipItemById' cur_ship, ShipCustomShipInfoTextData(0, cur_info, 3));
+                        04=nukes = RunFunctionFromScript('Mod_ShuNukes', 'FindShipItemById', cur_ship, ShipCustomShipInfoTextData(0, cur_info, 3));
                         05=if(nukes)
                         06 ^{
                             01=if(!ItemSize(nukes)) ItemIsInUse(nukes, cur_ship, 1);
@@ -1194,6 +990,7 @@ ShipInfo ^{
                     02=dword cur_ship = Player();
                     03=if(ScriptItemActionType(t_OnStep))
                     04 ^{
+                        00=RunFunctionFromScript('Mod_ShuNukes', 'EnsurePlayerNukeShaft');
                         01=int nuke_shafts = ShipCustomShipInfoData(0, cur_info, 1);
                         02=if(nuke_shafts)
                         03 ^{
@@ -1204,11 +1001,10 @@ ShipInfo ^{
                                 02=exit;
                             }
                             04=str nuke_type = 'ShuNukes_' + ShipCustomShipInfoTextData(0, cur_info, 1);
-                            05=dword target = ShipCustomShipInfoTextData(0, cur_info, 3, '');
+                            05=dword target = IdToShip(int(ShipCustomShipInfoTextData(0, cur_info, 3, '')));
+                            05=if(!target) exit;
+                            05=if(ShipStar(target) != ShipStar(cur_ship)) exit;
                             06=int tech = ItemLevel(ShipEqInSlot(cur_ship, t_Hull));
-                            07=RunFunctionFromScript('Mod_ShuNukes', 'LaunchNukeMissile', cur_ship, target, tech, ShipCustomShipInfoTextData(0, cur_info, 1), nuke_shafts);
-                            08=ShipCustomShipInfoData(0, cur_info, 3, CurTurn() + PortionInDiapason(tech, 1, 8, 9, 3));
-                            09=if(ItemExtraSpecialsCountByType(ShipEqInSlot(Player(),t_Hull),FindBonusByNameInCfg('ShuNukes_ReloaderUpgrade'))) ShipCustomShipInfoData(0, cur_info, 3, max(CurTurn() + 1,ShipCustomShipInfoData(0, cur_info, 3)-3));
                             10=for(int i = ShipItems(cur_ship) - 1; i >= 1; i = i - 1)
                             11 ^{
                                 01=dword nukes = ShipItems(cur_ship, i);
@@ -1218,8 +1014,14 @@ ShipInfo ^{
                                 }
                                 04=nukes = 0;
                             }
-                            12=if(nukes) int nukes_cnt = ItemSize(nukes, max(ItemSize(nukes, 'Count') - nuke_shafts, 0), 'Count');
-                            13=else throw 'Choosed nuke torpedos are missing at hold of ' + Name(cur_ship) + '!';
+                            12=if(!nukes) exit;
+                            12=if(nuke_shafts > ItemSize(nukes, 'Count')) nuke_shafts = ItemSize(nukes, 'Count');
+                            12=if(nuke_shafts <= 0) exit;
+                            12=RunFunctionFromScript('Mod_ShuNukes', 'LaunchNukeMissile', cur_ship, target, tech, ShipCustomShipInfoTextData(0, cur_info, 1), nuke_shafts);
+                            12=ShipCustomShipInfoData(0, cur_info, 3, CurTurn() + PortionInDiapason(tech, 1, 8, 9, 3));
+                            12=if(ItemExtraSpecialsCountByType(ShipEqInSlot(Player(),t_Hull),FindBonusByNameInCfg('ShuNukes_ReloaderUpgrade'))) ShipCustomShipInfoData(0, cur_info, 3, max(CurTurn() + 1,ShipCustomShipInfoData(0, cur_info, 3)-3));
+                            13=int nukes_cnt = ItemSize(nukes, 'Count') - nuke_shafts;
+                            13=ItemSize(nukes, nukes_cnt, 'Count');
                             14=if(!nukes_cnt)
                             15 ^{
                                 01=if(!NoDropItem(nukes)) FreeItem(GetItemFromShip(cur_ship, nukes));
@@ -1235,7 +1037,7 @@ ShipInfo ^{
                                     02=if(ItemType(nukes) == t_UselessCountableItem)
                                     02 ^{
                                         01=new_nuke_type = EquipmentImageName(nukes);
-                                        02=if(new_nuke_type == 'ShuNukes_NukeTorpedo' || new_nuke_type == 'ShuNukes_DirtyNukeTorpedo') break;
+                                        02=if((new_nuke_type == 'ShuNukes_NukeTorpedo' || new_nuke_type == 'ShuNukes_DirtyNukeTorpedo' || new_nuke_type == 'ShuNukes_CombinedNukeTorpedo' || new_nuke_type == 'ShuNukes_EMNukeTorpedo' || new_nuke_type == 'ShuNukes_NeutronNukeTorpedo') && ItemSize(nukes, 'Count') > 0) break;
                                     }
                                     03=new_nuke_type = '';
                                 }
@@ -1243,8 +1045,8 @@ ShipInfo ^{
                                 08 ^{
                                     01=new_nuke_type = GetParFromString(new_nuke_type, '_', 1, 0);
                                     02=ShipCustomShipInfoTextData(0, cur_info, 1, new_nuke_type);
-                                    03=StarMapBlinkingMessage(Format(CT('Script.Mod_ShuNukes.SetNukeTargetButtonMessages.NukeTypeSet'), '<NukeType'+'>', CT('Items.CustomCountables.' + new_nuke_type + '.Name'), ''));
-                                    04=InterfaceState('StarMap', 'PS_' + nuke_type, 0);
+                                    03=StarMapBlinkingMessage(Format(CT('Script.Mod_ShuNukes.SetNukeTargetButtonMessages.NukeTypeSet'), '<NukeType'+'>', CT('Items.CustomCountables.ShuNukes_' + new_nuke_type + '.Name'), ''));
+                                    04=InterfaceState('StarMap', 'PS_' + GetParFromString(nuke_type, '_', 1, 0), 0);
                                     05=InterfaceState('StarMap', 'PS_' + new_nuke_type, 1);
                                     06=Sound('Sound.NukeTypeSet');
                                 }
@@ -1263,7 +1065,7 @@ ShipInfo ^{
                             02=if(ItemType(nukes) == t_UselessCountableItem)
                             03 ^{
                                 01=str text = EquipmentImageName(nukes);
-                                02=if(text == 'ShuNukes_NukeTorpedo' || text == 'ShuNukes_DirtyNukeTorpedo') text = 'StarMap';
+                                02=if((text == 'ShuNukes_NukeTorpedo' || text == 'ShuNukes_DirtyNukeTorpedo' || text == 'ShuNukes_CombinedNukeTorpedo' || text == 'ShuNukes_EMNukeTorpedo' || text == 'ShuNukes_NeutronNukeTorpedo')) text = 'StarMap';
                                 03=else text = '';
                             }
                             04=else text = '';
@@ -1271,31 +1073,18 @@ ShipInfo ^{
                         03=else text = CurrentForm();
                         04=if(CurrentForm() == 'Ship' || CurrentForm() == 'StarMap')
                         05 ^{
+                            00=RunFunctionFromScript('Mod_ShuNukes', 'EnsurePlayerNukeShaft');
                             01=nukes_cnt = ItemExtraSpecialsCountByType(ShipEqInSlot(cur_ship, t_Hull), FindBonusByNameInCfg('ShuNukes_NukeShaft'));
-                            02=if(ScriptItemActionType(t_OnEnteringForm))
-                            03 ^{
-                                01=if(text == 'Ship')
-                                02 ^{
-                                    01=dword nuke_weight = IdToItem(GetParFromString(ShipCustomShipInfoTextData(0, cur_info, 2), ',', 1, 0));
-                                    02=if(!nuke_weight)
-                                    03 ^{
-                                        01=nuke_weight = CreateQuestItem('ShuNukes_NukesWeight', Maloc);
-                                        02=ItemSize(nuke_weight, g_NukeParams['WeightPerShaft'] * nukes_cnt);
-                                        03=ItemCost(nuke_weight, 0);
-                                        04=AddItemToShip(Player(), nuke_weight);
-                                        05=ItemIsInUse(nuke_weight, Player(), 1);
-                                        06=NoDropItem(nuke_weight, 1);
-                                        07=ShipCustomShipInfoTextData(0, cur_info, 2, SetParFromString(ShipCustomShipInfoTextData(0, cur_info, 2), ',', 1, '' + Id(nuke_weight)));
-                                    }
-                                }
-                            }
                             04=if(!nukes_cnt)
                             05 ^{
                                 01=ShipCustomShipInfoDescription(0, cur_info, 'NoShow');
                                 02=InterfaceState('StarMap', 'PS_ImageNukeBG', 0);
                                 03=InterfaceState('StarMap', 'PS_NukeTorpedo', 0);
                                 04=InterfaceState('StarMap', 'PS_DirtyNukeTorpedo', 0);
-                                05=exit;
+                                05=InterfaceState('StarMap', 'PS_CombinedNukeTorpedo', 0);
+                                06=InterfaceState('StarMap', 'PS_EMNukeTorpedo', 0);
+                                07=InterfaceState('StarMap', 'PS_NeutronNukeTorpedo', 0);
+                                08=exit;
                             }
                             06=ShipCustomShipInfoDescription(0, cur_info, 'Show');
                             07=InterfaceState('StarMap', 'PS_ImageNukeBG', 1);
@@ -1314,12 +1103,14 @@ ShipInfo ^{
                             13=if(!nukes) for(i = ShipItems(Player()) - 1; i >= 1; i = i - 1)
                             14 ^{
                                 01=nukes = ShipItems(Player(), i);
-                                02=if(ItemType(nukes) == t_UselessCountableItem)
-                                03 ^{
-                                    01=new_nuke_type = EquipmentImageName(nukes);
-                                    02=if(new_nuke_type == nuke_type) break;
-                                    03=if(new_nuke_type != 'ShuNukes_NukeTorpedo' && new_nuke_type != 'ShuNukes_DirtyNukeTorpedo') new_nuke_type = '';
+                                02=if(ItemType(nukes) != t_UselessCountableItem) continue;
+                                03=str scan_type = EquipmentImageName(nukes);
+                                04=if(scan_type == nuke_type)
+                                05 ^{
+                                    01=new_nuke_type = scan_type;
+                                    02=break;
                                 }
+                                06=if(new_nuke_type == '' && (scan_type == 'ShuNukes_NukeTorpedo' || scan_type == 'ShuNukes_DirtyNukeTorpedo' || scan_type == 'ShuNukes_CombinedNukeTorpedo' || scan_type == 'ShuNukes_EMNukeTorpedo' || scan_type == 'ShuNukes_NeutronNukeTorpedo') && ItemSize(nukes, 'Count') > 0) new_nuke_type = scan_type;
                             }
                             15=if(new_nuke_type == nuke_type)
                             16 ^{
@@ -1404,7 +1195,7 @@ ShipInfo ^{
                             }
                             03=else text3 = 'Отсутствует';
                         }
-                        23=text = Format(text, '<NukeShaftsSize'+'>', ItemSize(IdToItem(GetParFromString(ShipCustomShipInfoTextData(0, cur_info, 2), ',', 1, 0))), '<NukeType'+'>', CT('Items.CustomCountables.ShuNukes_' + ShipCustomShipInfoTextData(0, cur_info, 1) + '.Name'), '<NukesLeft'+'>', nukes_cnt, '<Range'+'>', g_NukeParams[nuke_type, 'RangeStep'] * tech + g_NukeParams[nuke_type, 'RangeMin'], '<DamageMin'+'>', g_NukeParams[nuke_type, 'MinDamageMin'] + tech * g_NukeParams[nuke_type, 'MinDamageStep'] + (ItemExtraSpecialsCountByType(ShipEqInSlot(cur_ship,t_Hull),FindBonusByNameInCfg('ShuNukes_DamagerUpgrade')) * 450), '<DamageMax'+'>', (g_NukeParams[nuke_type, 'MaxDamageMin'] + tech * g_NukeParams[nuke_type, 'MaxDamageStep']) + (ItemExtraSpecialsCountByType(ShipEqInSlot(cur_ship,t_Hull),FindBonusByNameInCfg('ShuNukes_DamagerUpgrade')) * 450), '<Speed'+'>', g_NukeParams[nuke_type, 'SpeedMin'] + tech * g_NukeParams[nuke_type, 'SpeedStep'] + (ItemExtraSpecialsCountByType(ShipEqInSlot(cur_ship,t_Hull),FindBonusByNameInCfg('ShuNukes_ReloaderUpgrade')) * 750), '<Status'+'>', text2, 'Modif', text3);
+                        23=text = Format(text, '<NukeShaftsSize'+'>', (nuke_shafts * int(CT('Items.Weapon.ShuNukesParams.NukeShaftWeight'))), '<NukeType'+'>', CT('Items.CustomCountables.ShuNukes_' + ShipCustomShipInfoTextData(0, cur_info, 1) + '.Name'), '<NukesLeft'+'>', nukes_cnt, '<Range'+'>', int(CT('Items.Weapon.ShuNukesParams.' + nuke_type + '.RangeStep')) * tech + int(CT('Items.Weapon.ShuNukesParams.' + nuke_type + '.RangeMin')), '<DamageMin'+'>', int(CT('Items.Weapon.ShuNukesParams.' + nuke_type + '.MinDamageMin')) + tech * int(CT('Items.Weapon.ShuNukesParams.' + nuke_type + '.MinDamageStep')) + (ItemExtraSpecialsCountByType(ShipEqInSlot(cur_ship,t_Hull),FindBonusByNameInCfg('ShuNukes_DamagerUpgrade')) * 450), '<DamageMax'+'>', (int(CT('Items.Weapon.ShuNukesParams.' + nuke_type + '.MaxDamageMin')) + tech * int(CT('Items.Weapon.ShuNukesParams.' + nuke_type + '.MaxDamageStep'))) + (ItemExtraSpecialsCountByType(ShipEqInSlot(cur_ship,t_Hull),FindBonusByNameInCfg('ShuNukes_DamagerUpgrade')) * 450), '<Speed'+'>', int(CT('Items.Weapon.ShuNukesParams.' + nuke_type + '.SpeedMin')) + tech * int(CT('Items.Weapon.ShuNukesParams.' + nuke_type + '.SpeedStep')) + (ItemExtraSpecialsCountByType(ShipEqInSlot(cur_ship,t_Hull),FindBonusByNameInCfg('ShuNukes_ReloaderUpgrade')) * 750), '<Status'+'>', text2, 'Modif', text3);
                         24=ShipCustomShipInfoDescription(0, cur_info, text);
                     }
                     09=else if(ScriptItemActionType(t_OnPlayerChangeHull))
@@ -1412,18 +1203,12 @@ ShipInfo ^{
                         01=nuke_shafts = ItemExtraSpecialsCountByType(ScriptItemActObject1(), FindBonusByNameInCfg('ShuNukes_NukeShaft'));
                         02=if(nuke_shafts)
                         03 ^{
-                            01=ShipCustomShipInfoTextData(0, cur_info, 2, SetParFromString(ShipCustomShipInfoTextData(0, cur_info, 2), ',', 0, '' + nuke_shafts));
-                            02=nuke_weight = IdToItem(GetParFromString(ShipCustomShipInfoTextData(0, cur_info, 2), ',', 1, 0));
-                            03=if(nuke_weight) ItemSize(nuke_weight, g_NukeParams['WeightPerShaft'] * nuke_shafts);
-                            04=else throw 'nuke_weight are missing at hold of ' + Name(cur_ship) + '!';
+                            01=RunFunctionFromScript('Mod_ShuNukes', 'SyncNukeWeight', cur_ship, 'ShuNukes_NuclearMissiles', nuke_shafts);
                             05=ShipCustomShipInfoData(0, cur_info, 3, CurTurn() + PortionInDiapason(ItemLevel(ScriptItemActObject1()), 1, 8, 9, 3));
                         }
                         04=else
                         05 ^{
-                            01=ShipCustomShipInfoTextData(0, cur_info, 2, SetParFromString(ShipCustomShipInfoTextData(0, cur_info, 2), ',', 0, '0'));
-                            02=nuke_weight = IdToItem(GetParFromString(ShipCustomShipInfoTextData(0, cur_info, 2), ',', 1, 0));
-                            03=if(nuke_weight) ItemSize(nuke_weight, 0);
-                            04=else throw 'nuke_weight are missing at hold of ' + Name(cur_ship) + '!';
+                            01=RunFunctionFromScript('Mod_ShuNukes', 'SyncNukeWeight', cur_ship, 'ShuNukes_NuclearMissiles', 0);
                         }
                     }
                     11=else
@@ -1435,104 +1220,59 @@ ShipInfo ^{
                             02=if(ScriptItemActionType(t_OnCustomTargetting)) ShipCustomShipInfoData(0, cur_info, 1, 0);
                             03=exit;
                         }
-                        04=if(CurrentMods('Evolution\EvoArmada'))
+                        04=if(HullHP(target) < 500)
                         05 ^{
-                            01=if(ShipSpecialBonuses(target, bonAttacks) < 1 && ObjectType(target) != 4)
-                            02 ^{
-                                01=ScriptItemActParam(-1);
-                                02=if(ScriptItemActionType(t_OnCustomTargetting))
-                                02 ^{
-                                    01=StarMapBlinkingMessage(CT('Script.Mod_ShuNukes.SetNukeTargetButtonMessages.InvalidShip'));
-                                    02=ShipCustomShipInfoData(0, cur_info, 1, 0);
-                                }
-                                03=exit;
+                            01=ScriptItemActParam(-1);
+                            02=if(ScriptItemActionType(t_OnCustomTargetting))
+                            03 ^{
+                                01=StarMapBlinkingMessage(CT('Script.Mod_ShuNukes.SetNukeTargetButtonMessages.InvalidShip'));
+                                02=ShipCustomShipInfoData(0, cur_info, 1, 0);
                             }
-                            03=ScriptItemActParam(1);
-                            04=if(ScriptItemActionType(t_OnCustomTargetting))
-                            05 ^{
-                                01=nuke_shafts = abs(ShipCustomShipInfoData(0, cur_info, 1));
-                                02=ShipCustomShipInfoTextData(0, cur_info, 3, target);
-                                03=if(nuke_shafts > 1)
-                                04 ^{
-                                    01=nukes_cnt = 0;
-                                    02=nuke_type = 'ShuNukes_' + ShipCustomShipInfoTextData(0, cur_info, 1);
-                                    03=for(i = ShipItems(Player()) - 1; i >= 1; i = i - 1)
-                                    04 ^{
-                                        01=nukes = ShipItems(Player(), i);
-                                        02=if(ItemType(nukes) == t_UselessCountableItem)
-                                        03 ^{
-                                            01=if(EquipmentImageName(nukes) == nuke_type)
-                                            02 ^{
-                                                01=nukes_cnt = ItemSize(nukes, 'Count');
-                                                02=break;
-                                            }
-                                        }
-                                        04=nukes = 0;
-                                    }
-                                    05=if(!nukes || !nukes_cnt) throw 'Something goes wrong about nuke torpedos at hold of ' + Name(cur_ship) + '!';
-                                    06=if(nukes_cnt > 1)
-                                    07 ^{
-                                        01=text = NumberBox('Bm.FormShip2.NukeNumberIcon', CT('Script.Mod_ShuNukes.SetNukeTargetButtonMessages.HowMuchToLaunch'), 1, nuke_shafts, nukes_cnt);
-                                        02=if(text != 'Cancel') ShipCustomShipInfoData(0, cur_info, 1, text);
-                                        03=else
-                                        04 ^{
-                                            01=ShipCustomShipInfoData(0, cur_info, 1, 0);
-                                            02=ShipCustomShipInfoTextData(0, cur_info, 3, '');
-                                            03=ScriptItemActParam(-1);
-                                        }
-                                    }
-                                    08=else ShipCustomShipInfoData(0, cur_info, 1, nuke_shafts);
-                                }
-                                05=else ShipCustomShipInfoData(0, cur_info, 1, nuke_shafts);
-                            }
+                            04=exit;
                         }
-                        06=else
-                        07 ^{
-                            01=if(round(HullHP(target) * 100/ HullDamageSuspectibility(target,0)) < 400)
-                            02 ^{
-                                01=ScriptItemActParam(-1);
-                                02=if(ScriptItemActionType(t_OnCustomTargetting)) StarMapBlinkingMessage(CT('Script.Mod_ShuNukes.SetNukeTargetButtonMessages.InvalidShip'));
-                                03=ShipCustomShipInfoData(0, cur_info, 1, 0);
-                                04=exit;
-                            }
-                            03=ScriptItemActParam(1);
-                            04=if(ScriptItemActionType(t_OnCustomTargetting))
-                            05 ^{
-                                01=nuke_shafts = abs(ShipCustomShipInfoData(0, cur_info, 1));
-                                02=ShipCustomShipInfoTextData(0, cur_info, 3, target);
-                                03=if(nuke_shafts > 1)
+                        06=ScriptItemActParam(1);
+                        07=if(ScriptItemActionType(t_OnCustomTargetting))
+                        08 ^{
+                            01=nuke_shafts = abs(ShipCustomShipInfoData(0, cur_info, 1));
+                            02=ShipCustomShipInfoTextData(0, cur_info, 3, '' + Id(target));
+                            03=if(nuke_shafts > 1)
+                            04 ^{
+                                01=nukes_cnt = 0;
+                                02=nuke_type = 'ShuNukes_' + ShipCustomShipInfoTextData(0, cur_info, 1);
+                                03=for(i = ShipItems(Player()) - 1; i >= 1; i = i - 1)
                                 04 ^{
-                                    01=nukes_cnt = 0;
-                                    02=nuke_type = 'ShuNukes_' + ShipCustomShipInfoTextData(0, cur_info, 1);
-                                    03=for(i = ShipItems(Player()) - 1; i >= 1; i = i - 1)
-                                    04 ^{
-                                        01=nukes = ShipItems(Player(), i);
-                                        02=if(ItemType(nukes) == t_UselessCountableItem)
-                                        03 ^{
-                                            01=if(EquipmentImageName(nukes) == nuke_type)
-                                            02 ^{
-                                                01=nukes_cnt = ItemSize(nukes, 'Count');
-                                                02=break;
-                                            }
-                                        }
-                                        04=nukes = 0;
-                                    }
-                                    05=if(!nukes || !nukes_cnt) throw 'Something goes wrong about nuke torpedos at hold of ' + Name(cur_ship) + '!';
-                                    06=if(nukes_cnt > 1)
-                                    07 ^{
-                                        01=text = NumberBox('Bm.FormShip2.NukeNumberIcon', CT('Script.Mod_ShuNukes.SetNukeTargetButtonMessages.HowMuchToLaunch'), 1, nuke_shafts, nukes_cnt);
-                                        02=if(text != 'Cancel') ShipCustomShipInfoData(0, cur_info, 1, text);
-                                        03=else
-                                        04 ^{
-                                            01=ShipCustomShipInfoData(0, cur_info, 1, 0);
-                                            02=ShipCustomShipInfoTextData(0, cur_info, 3, '');
-                                            03=ScriptItemActParam(-1);
+                                    01=nukes = ShipItems(Player(), i);
+                                    02=if(ItemType(nukes) == t_UselessCountableItem)
+                                    03 ^{
+                                        01=if(EquipmentImageName(nukes) == nuke_type)
+                                        02 ^{
+                                            01=nukes_cnt = ItemSize(nukes, 'Count');
+                                            02=break;
                                         }
                                     }
-                                    08=else ShipCustomShipInfoData(0, cur_info, 1, nuke_shafts);
+                                    04=nukes = 0;
                                 }
-                                05=else ShipCustomShipInfoData(0, cur_info, 1, nuke_shafts);
+                                05=if(!nukes || !nukes_cnt)
+                                05 ^{
+                                    01=ShipCustomShipInfoData(0, cur_info, 1, 0);
+                                    02=ShipCustomShipInfoTextData(0, cur_info, 3, '');
+                                    03=ScriptItemActParam(-1);
+                                    04=exit;
+                                }
+                                06=if(nukes_cnt > 1)
+                                07 ^{
+                                    01=text = NumberBox('Bm.FormShip2.NukeNumberIcon', CT('Script.Mod_ShuNukes.SetNukeTargetButtonMessages.HowMuchToLaunch'), 1, nuke_shafts, nukes_cnt);
+                                    02=if(text != 'Cancel') ShipCustomShipInfoData(0, cur_info, 1, text);
+                                    03=else
+                                    04 ^{
+                                        01=ShipCustomShipInfoData(0, cur_info, 1, 0);
+                                        02=ShipCustomShipInfoTextData(0, cur_info, 3, '');
+                                        03=ScriptItemActParam(-1);
+                                    }
+                                }
+                                08=else ShipCustomShipInfoData(0, cur_info, 1, nukes_cnt);
                             }
+                            05=else ShipCustomShipInfoData(0, cur_info, 1, nuke_shafts);
                         }
                     }
                 }
@@ -1544,6 +1284,229 @@ ShipInfo ^{
                 StatusNoAmmo=<color=255,0,0>Нет зарядов</color>
                 StatusReady=<color=0,255,0>Готово к залпу</color>
                 StatusReloading=Перезарядка <color=248,252,248>(</color><Days> <color=248,252,248>дн.)</color>
+            }
+            ShuNukes_TargetEMNuke ^{
+                Description=---
+                Icon=0
+                Name=Инфошка, детектящая попадание электромагнитной торпеды
+                OnActCode ^{
+                    01=if(ScriptItemActionType(t_OnStep))
+                    02 ^{
+                        01=if(CurTurn() > ShipCustomShipInfoData(0,CurInfo(),1) + 30 || ShipCustomShipInfoData(0,CurInfo(),1) > CurTurn()) ShipDeleteCustomShipInfo(0,CurInfo());
+                        02=exit;
+                    }
+                    03=else
+                    04 ^{
+                        01=dword bomb = ScriptItemActObject1();
+                        02=if(ObjectType(bomb) != 7) exit;
+                        03=if(CustomMissileType(bomb) != 'EMNukeTorpedo') exit;
+                        04=int player_can_see = FilmFlags(0);
+                        05=dword boom_ship = ScriptItemActShip(), bomb_star = ShipStar(ScriptItemActShip());
+                        06=if(player_can_see)
+                        07 ^{
+                            01=ShowStaticEffect('EMP_bomb_BAM', CoordX(boom_ship), CoordY(boom_ship));
+                            02=FilmSound('Sound.Zamknulo', boom_ship);
+                        }
+                    }
+                    05=for(int i = StarShips(bomb_star) - 1; i >= 0; i = i - 1)
+                    06 ^{
+                        01=dword ship = StarShips(bomb_star, i);
+                        02=if(boom_ship)
+                        03 ^{
+                            01=int Tdist = Dist(boom_ship, ship);
+                            02=if(Tdist > 450) continue;
+                        }
+                        04=else
+                        05 ^{
+                            01=Tdist = Dist(bomb, ship);
+                            02=if(Tdist > 450) continue;
+                        }
+                        06=str tempType = TrimNumbers(ShipType(ship));
+                        07=if(!ShipInNormalSpace(ship))
+                        08 ^{
+                            01=if(tempType == 'Rattor')
+                            01 ^{
+                                01=if(ShipInScript(ship, 0))
+                                01 ^{
+                                    01=if(GetData(0, ship) == -1)
+                                    01 ^{
+                                        01=NoDropToShip(ship, 1);
+                                        02=if(ScriptItemActionType(t_OnItemPickUp))
+                                        02 ^{
+                                            01=CoordX(bomb, CoordX(ship));
+                                            02=CoordY(bomb, CoordY(ship));
+                                        }
+                                        03=DealDamageToShip(ship, bomb, 1000000);
+                                    }
+                                }
+                            }
+                            02=continue;
+                        }
+                        09=if(ShipTypeN(ship) == t_Kling)
+                        10 ^{
+                            01=if(ShipSubType(ship) == 7)
+                            02 ^{
+                                01=if(tempType == '' || tempType == 'Rattor')
+                                01 ^{
+                                    01=if(ShipFindCustomShipInfoByType(ship, 'ShipImmortalInfo') == -1)
+                                    01 ^{
+                                        01=if(!ScriptItemActionType(t_OnStep, 11))
+                                        01 ^{
+                                            01=ShipSetBad(ship, ship);
+                                            02=OrderFollowShip(ship, ship, 3);
+                                            03=ItemDurability(ShipEqInSlot(ship, t_Engine), 100);
+                                            04=OrderForsage(ship, 1);
+                                        }
+                                        02=else
+                                        02 ^{
+                                            01=NoDropToShip(ship, 1);
+                                            02=DealDamageToShip(ship, 0, 1000000, 0);
+                                            03=if(player_can_see) ShowEffect('Weapon.NoGraph', 0, ship, 0, 0, 6, 0, 0,0,0);
+                                        }
+                                    }
+                                }
+                            }
+                            03=if(tempType == 'DomRuins') continue;
+                        }
+                        11=if(tempType == 'KillerAsteroid') continue;
+                        12=if(tempType == 'Klissan' || tempType == 'Neurolink' || tempType == 'Machpella')
+                        13 ^{
+                            01=int targ_infos = ShipFindCustomShipInfoByType(ship, 'ExpArts_ShipStunned');
+                            02=int DayLong = round(15.0 - (10.0 * (Tdist * Tdist) / 62500));
+                            02=if(targ_infos == -1)
+                            03 ^{
+                                02=if(ship == Player()) ShipAddCustomShipInfo(ship, 'ExpArts_ShipStunned', 'Вы подверглись воздействию неизвестного излучения и временно утратили контроль над собственными действиями.', DayLong);
+                                03=else ShipAddCustomShipInfo(ship, 'ExpArts_ShipStunned', '', DayLong + 1);
+                                04=ShipSpecialBonuses(ship, bonHook, ShipSpecialBonuses(ship, bonHook) - 50000);
+                                05=if(!NoTalkToShip(ship))
+                                06 ^{
+                                    01=NoTalkToShip(ship, 1);
+                                    02=ShipCustomShipInfoData(ship, ShipFindCustomShipInfoByType(ship, 'ExpArts_ShipStunned'), 3, 1);
+                                }
+                            }
+                            04=else ShipCustomShipInfoData(ship, targ_infos, 1, ShipCustomShipInfoData(ship, targ_infos, 1) + DayLong);
+                        }
+                        14=int is_the_boss = (ship == Keller() || ship == Terron() || ship == Blazer() || tempType == 'NisperBoss');
+                        14=int reduce = round(75.0 - (45.0 * (Tdist * Tdist) / 62500));
+                        14=if(!ShipProtectability(ship)) reduce = reduce * 2;
+                        14=if(ship == boom_ship) reduce = 100;
+                        14=if(is_the_boss) reduce = reduce / 10;
+                        14=if(ObjectType(ship) == 4 || tempType == 'Dreadnought' || tempType == 'DefPlatform' || tempType == 'PirateGalleon' || tempType == 'PirateFrigate' || tempType == 'DreadnoughtFlagship' || tempType == 'NisperRuins') reduce = reduce / 4;
+                        14=if((tempType == 'Warrior' && ShipSubType(ship) == 1) || tempType == 'PirateCorvette' || tempType == 'WarriorBigFlagship') reduce = reduce / 2;
+                        14=if(ArtefactTypeInUse(ship,'ArtReverser'))
+                        14 ^{
+                            01=reduce = reduce / 10 * RndObject(2,3,ship);
+                            02=if(ShipFindCustomShipInfoByType(ship,'RefEnergyInfo') != -1) ShipCustomShipInfoData(ship,'RefEnergyInfo',3,ShipCustomShipInfoData(ship,'RefEnergyInfo',3)+RndObject(1,3,ship));
+                            03=if(ship == Player()) CustomEther('EnergyRebuff',0,'','Реверсер защитил ваш корабль от негативного воздействия ЭМП-волны');
+                            01=reduce = reduce / 10 * RndObject(7,9,ship);
+                        }
+                        14=if(ArtefactTypeInUse(ship,t_ArtefactDef) || ArtefactTypeInUse(ship,'ArtDefv2') || ArtefactTypeInUse(ship,'ArtDefv3'))
+                        15=for(int j = ShipItems(ship) - 1; j >= 1; j = j - 1)
+                        16 ^{
+                            01=dword item = ShipItems(ship, j);
+                            02=if(ItemIsBroken(item)) continue;
+                            03=if(!ItemIsInUse(item)) continue;
+                            04=if(ItemType(item) == t_ArtefactPower || ItemType(item) == t_ArtefactDef) continue;
+                            05=if(ItemType(item) < t_ArtefactHull)
+                            06 ^{
+                                01=if(EquipmentImageName(item) == 'ArtHullv2' || EquipmentImageName(item) == 'ArtHullv3' || EquipmentImageName(item) == 'ArtHull') continue;
+                            }
+                            07=if(~EqSpecial(item))
+                            08 ^{
+                                01=if(CT('MicroModuls.' + BonusNumInCfg(EqSpecial(item)) + '.BioEquip') == 1) continue;
+                                02=if(BonusNumInCfg(EqSpecial(item)) == 'RevAcryn_BattleDroid8') continue;
+                            }
+                            09=if(EqCustomFaction(item) == 'Klissan') continue;
+                            10=if(CurrentMods('ShusRangers\ShuNukes') && ItemName(item) == CT('UselessItems.ShuNukes_NukesWeight.Name')) continue;
+                            21=ItemDurability(item, ItemDurability(item) - reduce);
+                            22=if(ItemIsBroken(item))
+                            23 ^{
+                                01=if(IsPlayer(ship)) Ether(8, '', Format(CT('Script.Mod_ExpArts.ItemDestroyedByEMP'), '<Item'+'>', ItemFullName(item) + '<color=' + ItemIsInUse(item, ship) + ',0,0></color>', '255,240,100'));
+                            }
+                            01=ItemDurability(ShipEqInSlot(ship, t_Engine), 0);
+                            02=int memHP = HullHP(ship);
+                            03=HullHP(ship, HullHP(ship) + 100);
+                            04=ShipSpecialBonuses(ship, bonHull, ShipSpecialBonuses(ship, bonHull) + reduce * 15);
+                            05=DealDamageToShip(ship, 0, 10, 256);
+                            06=ShipSpecialBonuses(ship, bonHull, ShipSpecialBonuses(ship, bonHull) - reduce * 15);
+                            07=if(HullHP(ship) != memHP) HullHP(ship, memHP);
+                        }
+                        16=if(!is_the_boss)
+                        17=for(j = ShipSlots(ship, 2); j >= 1; j = j - 1)
+                        18 ^{
+                            01=item = ShipEqInSlot(ship, t_Artefact, j);
+                            02=if(!item) continue;
+                            03=if(ItemIsBroken(item)) continue;
+                            04=if(!ItemCanBeBroken(item)) continue;
+                            05=if(ItemType(item) > t_Artefact && ItemType(item) < t_ArtefactRadar) continue;
+                            06=reduce = round(75.0 - (45.0 * (Tdist * Tdist) / 62500));
+                            07=if(!ShipProtectability(ship)) reduce = reduce * 2;
+                            08=if(ship == boom_ship) reduce = 100;
+                            09=if(is_the_boss) reduce = reduce / 10;
+                            10=if(ArtefactTypeInUse(ship,'ArtReverser')) reduce = reduce / 10 * RndObject(2,3,ship);
+                            11=if(ArtefactTypeInUse(ship,t_ArtEnergyDef)) reduce = reduce / 10 * RndObject(6,7,ship);
+                            12=if(ArtefactTypeInUse(ship,'ArtEnergyDefv2')) reduce = reduce / 10 * RndObject(5,7,ship);
+                            13=if(ArtefactTypeInUse(ship,'ArtEnergyDefv3')) reduce = reduce / 10 * RndObject(5,6,ship);
+                            14=ItemDurability(item, ItemDurability(item) - reduce);
+                            15=if(ItemIsBroken(item))
+                            16 ^{
+                                01=if(IsPlayer(ship)) Ether(8, '', Format(CT('Script.Mod_ExpArts.ItemDestroyedByEMP'), '<Item'+'>', ItemFullName(item) + '<color=' + ItemIsInUse(item, ship) + ',0,0></color>', '255,240,100'));
+                            }
+                        }
+                    }
+                    07=for(i = StarMissiles(bomb_star) - 1; i >= 0; i = i - 1)
+                    08 ^{
+                        01=dword mis = StarMissiles(bomb_star,i);
+                        02=if(boom_ship) Tdist = Dist(boom_ship, mis);
+                        03=else Tdist = Dist(bomb, mis);
+                        04=if(Tdist > 450) continue;
+                        05=MissileLive(mis,1000);
+                    }
+                    09=for(i = StarItems(bomb_star) - 1; i >= 0; i = i - 1)
+                    10 ^{
+                        01=mis = StarItems(bomb_star,i);
+                        02=if(boom_ship) Tdist = Dist(boom_ship, mis);
+                        03=else Tdist = Dist(bomb, mis);
+                        04=if(Tdist > 450) continue;
+                        05=if(!ItemCanBeBroken(mis)) continue;
+                        06=if(ItemType(mis) > t_Artefact && ItemType(mis) < t_ArtefactRadar) continue;
+                        07=reduce = round(75.0 - (45.0 * (Tdist * Tdist) / 62500)) * 2;
+                        08=if(EquipmentImageName(mis) == 'ArtReverser') reduce = reduce / 10 * RndObject(2,3,mis);
+                        09=if(ItemType(mis) == t_ArtEnergyDef) reduce = reduce / 10 * RndObject(6,7,mis);
+                        10=if(EquipmentImageName(mis) == 'ArtEnergyDefv2') reduce = reduce / 10 * RndObject(5,7,mis);
+                        11=if(EquipmentImageName(mis) == 'ArtEnergyDefv3') reduce = reduce / 10 * RndObject(5,6,mis);
+                        12=ItemDurability(mis, ItemDurability(mis) - reduce);
+                    }
+                }
+                OnActCodeTypes=t_OnStep,t_OnTakingDamageMi
+                OnActStepTypes=1
+            }
+            ShuNukes_TargetNeutronNuke ^{
+                Description=---
+                Icon=0
+                Name=Инфошка, детектящая попадание нейтронной торпеды
+                OnActCode ^{
+                    01=if(ScriptItemActionType(t_OnStep))
+                    02 ^{
+                        01=if(CurTurn() > ShipCustomShipInfoData(0,CurInfo(),1) + 30 || ShipCustomShipInfoData(0,CurInfo(),1) > CurTurn()) ShipDeleteCustomShipInfo(0,CurInfo());
+                        02=exit;
+                    }
+                    03=else
+                    04 ^{
+                        01=dword bomb = ScriptItemActObject1();
+                        02=if(ObjectType(bomb) != 7) exit;
+                        03=if(CustomMissileType(bomb) != 'NeutronNukeTorpedo') exit;
+                        04=dword ship = ScriptItemActShip(), bomb_star = ShipStar(ScriptItemActShip());
+                        05=for(int i = 0; i < StarShips(bomb_star); i = i + 1)
+                        06 ^{
+                            01=dword cur_ship = StarShips(bomb_star, i);
+                            02=if(Dist(cur_ship,ship) > 350) continue;
+                            03=if(ShipTypeN(cur_ship) != t_Tranclucator) ShipHealthFactor(cur_ship,0,PortionInDiapason(Dist(cur_ship,ship),0,350,ShipHealthFactor(0,0)*3,ShipHealthFactor(0,0)/2));
+                        }
+                    }
+                }
+                OnActCodeTypes=t_OnStep,t_OnTakingDamageMi
+                OnActStepTypes=1
             }
         }
     }

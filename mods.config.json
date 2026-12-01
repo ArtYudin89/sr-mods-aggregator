@@ -55,6 +55,11 @@
     "Reflection/RefGalamapUpgradeOldBG",
     "Reflection/RefGalamapUpgrade"
   ],
+  "github_release_ignore": {
+    "cheniska/Space-Rangers-Mods@redux": ["Universe_Redux_1.6_Fixes_*"],
+    "cheniska/Space-Rangers-Mods@reflection": ["Reflection_1.8*_Fixes*"],
+    "cheniska/Space-Rangers-Mods@solar": ["Solar_Fixes*"]
+  },
   "units": [
     {
       "name": "redux_base_installer",
@@ -62,8 +67,9 @@
       "display_name": "Universe Redux — установщик",
       "role": "pack",
       "load_order": 10,
-      "known_version": "",
-      "gdrive": "https://drive.google.com/drive/folders/1K2u8XaPFcuYmwvLIu9xsgobzZjVPVPYO",
+      "known_version": "1.7.0",
+      "github_release": "https://github.com/cheniska/Space-Rangers-Mods/releases/tag/redux",
+      "assets": ["Universe_Redux_1.7.0.exe", "Universe_Redux_1.7.0-*.bin"],
       "kind": "folder",
       "enabled": true,
       "manual": true,
@@ -75,10 +81,12 @@
       "display_name": "Universe Redux — фиксы",
       "role": "fixes",
       "load_order": 20,
-      "known_version": "",
-      "gdrive": "https://drive.google.com/drive/folders/1VcHsQIzpUFWAA4B8pms9Q4u8KTlBTs_p",
-      "kind": "folder",
-      "enabled": true
+      "known_version": "1.7.0",
+      "github_release": "https://github.com/cheniska/Space-Rangers-Mods/releases/tag/redux",
+      "assets": ["Redux_Fixes_1.7.0_*.zip"],
+      "kind": "file",
+      "enabled": true,
+      "note": "Накопительные фиксы под Redux 1.7.0 (с 30.11.2026, имя с хэшем меняется с каждым выпуском). Фиксы старой 1.6 лежат в том же релизе — в github_release_ignore."
     },
     {
       "name": "original_installer",
@@ -198,9 +206,10 @@
       "display_name": "Reflection — установщик",
       "role": "pack",
       "load_order": 130,
-      "known_version": "",
-      "gdrive": "https://drive.google.com/drive/folders/13AZsYbYYpY-ZIgLXbsxtQtf2r8Vx58fJ",
-      "kind": "folder",
+      "known_version": "1.9.0",
+      "github_release": "https://github.com/cheniska/Space-Rangers-Mods/releases/tag/reflection",
+      "assets": ["Reflection_1.9.0.exe"],
+      "kind": "file",
       "enabled": true
     },
     {
@@ -209,10 +218,26 @@
       "display_name": "Reflection — фиксы",
       "role": "fixes",
       "load_order": 140,
+      "known_version": "1.9.0",
+      "github_release": "https://github.com/cheniska/Space-Rangers-Mods/releases/tag/reflection",
+      "assets": ["Reflection_Fixes_1.9.0_*.zip"],
+      "kind": "file",
+      "enabled": true,
+      "note": "Накопительные фиксы под Reflection 1.9.0 (с 30.11.2026, имя с хэшем меняется с каждым выпуском). Фиксы старой 1.8.19 — в github_release_ignore."
+    },
+    {
+      "name": "refmusic",
+      "camp": "redux",
+      "display_name": "Reflection — RefMusic (музыка)",
+      "role": "mod",
+      "load_order": 145,
       "known_version": "",
-      "gdrive": "https://drive.google.com/drive/folders/1O0nv3nisA0Pro1ViypDTg5Bm2Jfj0C2w",
-      "kind": "folder",
-      "enabled": true
+      "github_release": "https://github.com/cheniska/Space-Rangers-Mods/releases/tag/reflection",
+      "assets": ["RefMusic.zip"],
+      "kind": "file",
+      "enabled": true,
+      "addon": true,
+      "note": "С Reflection 1.9.0 RefMusic вынесен из установщика отдельным архивом (1,35 ГиБ); мод по выбору — решение Артёма 28.11.2026."
     },
     {
       "name": "polaria_backgrounds",
@@ -233,8 +258,9 @@
       "role": "pack",
       "load_order": 150,
       "known_version": "",
-      "gdrive": "https://drive.google.com/drive/folders/1EpHNLHocyXfRNX3WziI1Tzk47snNMoEh",
-      "kind": "folder",
+      "github_release": "https://github.com/cheniska/Space-Rangers-Mods/releases/tag/community",
+      "assets": ["Community_Mods_Release_*.zip"],
+      "kind": "file",
       "enabled": true
     },
     {
@@ -419,9 +445,10 @@
       "display_name": "Solar (FC_Fan)",
       "role": "mod",
       "load_order": 20,
-      "known_version": "2026-10-15",
-      "gdrive": "https://drive.google.com/drive/folders/1sL9JtvDt_OBdMnPT1BssIVTeYorg6SSe",
-      "kind": "folder",
+      "known_version": "2026-11-27",
+      "github_release": "https://github.com/cheniska/Space-Rangers-Mods/releases/tag/solar",
+      "assets": ["Solar_Release_*.zip"],
+      "kind": "file",
       "enabled": true,
       "addon": true,
       "note": "Папка @Chenis_ka на GDrive (ссылка от 16.10.2026) — обновляется ночным прогоном, как остальные юниты. До этого разовая выкладка: архив Solar_Release_2026-10-15.zip (sha256 472440f5…) пришёл в Telegram 15.10.2026; в папке лежит архив с тем же именем, пересобранный автором 15.10 вечером (sha256 06a6edeb…, новее 5 файлов: SolCountKeypad и SolUtilities/Native). Пак везёт свой Rangers.exe 2.1.2500 (6 October 2026) и загрузчик XenoNative (dsound.dll, XenoCore.dll, XenoNative/) — addon: в установку сборки не входит, его файлы игры лаунчер кладёт поверх сборки."

@@ -38,7 +38,7 @@ ShipInfo ^{
                             }
                             03=exit;
                         }
-                        06=if(ShipCustomShipInfoData(0, curInfo, 1))
+                        06=if(ShipCustomShipInfoData(0, curInfo, 1) && ShipCustomShipInfoData(0, curInfo, 1)!=3)
                         07 ^{
                             01=if(ShipInNormalSpace(ship))
                             02 ^{
@@ -67,7 +67,7 @@ ShipInfo ^{
                                 01=flag=0;
                                 02=for(i=1; i<=zcount; i=i+1)
                                 03 ^{
-                                    01=infodata=findsubstr(zondsId,'#'+i+'#')+3;
+                                    01=infodata=findsubstr(zondsId,'#'+i+'#')+3; if(i>9) infodata=infodata+1;
                                     02=itemId=substr(zondsId, infodata, findsubstr(zondsId, '#'+(i+1)+'#')-infodata);
                                     03=if(~FindItemInShip(ship, IdToItem(itemId)))
                                     04 ^{
@@ -94,7 +94,7 @@ ShipInfo ^{
                                         03 ^{
                                             01=for(i=1; i<=zcount; i=i+1)
                                             02 ^{
-                                                01=infodata=findsubstr(zondsId,'#'+i+'#')+3;
+                                                01=infodata=findsubstr(zondsId,'#'+i+'#')+3; if(i>9) infodata=infodata+1;
                                                 02=itemId=substr(zondsId, infodata, findsubstr(zondsId, '#'+(i+1)+'#')-infodata);
                                                 03=FreeItem(GetItemFromVault(Id(ship)+'__'+itemId));
                                             }
@@ -126,7 +126,7 @@ ShipInfo ^{
                                 03 ^{
                                     01=for(i=1; i<=zcount; i=i+1)
                                     02 ^{
-                                        01=infodata=findsubstr(zondsId,'#'+i+'#')+3;
+                                        01=infodata=findsubstr(zondsId,'#'+i+'#')+3; if(i>9) infodata=infodata+1;
                                         02=itemId=substr(zondsId, infodata, findsubstr(zondsId, '#'+(i+1)+'#')-infodata);
                                         03=FreeItem(GetItemFromVault(Id(ship)+'__'+itemId));
                                     }
@@ -146,7 +146,7 @@ ShipInfo ^{
                             06 ^{
                                 01=for(i=1; i<=zcount; i=i+1)
                                 02 ^{
-                                    01=infodata=findsubstr(zondsId,'#'+i+'#')+3;
+                                    01=infodata=findsubstr(zondsId,'#'+i+'#')+3; if(i>9) infodata=infodata+1;
                                     02=itemId=substr(zondsId, infodata, findsubstr(zondsId, '#'+(i+1)+'#')-infodata);
                                     03=item=GetItemFromVault(Id(ship)+'__'+itemId);
                                     04=AddItemToShip(ship, item);
@@ -159,7 +159,7 @@ ShipInfo ^{
                                     02=ItemSize(hull, ItemSize(hull)+abs(freespace)+Rnd(1,5));
                                     03=HullHP(ship, ItemSize(hull));
                                 }
-                                06=OrderTakeOff(ship);
+                                06=OrderLock(ship, 0); OrderTakeOff(ship);
                                 07=ShipCustomShipInfoData(0, curInfo, 1, 2);
                                 08=ShipCustomShipInfoData(0, curInfo, 3, 0);
                             }
@@ -183,7 +183,7 @@ ShipInfo ^{
                                         01=curcount=0;
                                         02=for(i=1; i<=zcount; i=i+1)
                                         03 ^{
-                                            01=infodata=findsubstr(zondsId,'#'+i+'#')+3;
+                                            01=infodata=findsubstr(zondsId,'#'+i+'#')+3; if(i>9) infodata=infodata+1;
                                             02=itemId=substr(zondsId, infodata, findsubstr(zondsId, '#'+(i+1)+'#')-infodata);
                                             03=item=IdToItem(itemId);
                                             04=if(~FindItemInShip(ship, item)) curcount=curcount+1;
@@ -192,7 +192,7 @@ ShipInfo ^{
                                         05 ^{
                                             01=for(i=1; i<=zcount; i=i+1)
                                             02 ^{
-                                                01=infodata=findsubstr(zondsId,'#'+i+'#')+3;
+                                                01=infodata=findsubstr(zondsId,'#'+i+'#')+3; if(i>9) infodata=infodata+1;
                                                 02=itemId=substr(zondsId, infodata, findsubstr(zondsId, '#'+(i+1)+'#')-infodata);
                                                 03=item=GetItemFromShip(ship, IdToItem(itemId));
                                                 04=PutItemInVault(Id(ship)+'__'+itemId, item);
@@ -234,24 +234,24 @@ ShipInfo ^{
                                             01=if(PlanetTerrain(planet, 0)!=PlanetTerrainExplored(planet, 0) || PlanetTerrain(planet, 1)!=PlanetTerrainExplored(planet, 1) || PlanetTerrain(planet, 2)!=PlanetTerrainExplored(planet, 2)) ArrayAdd(temparr, Id(planet));
                                         }
                                     }
-                                    06=if(ArrayDim(temparr)<=1) planet=0;
-                                    07=else planet=temparr[Rnd(1, ArrayDim(temparr)-1)];
-                                    08=ShipCustomShipInfoData(0, curInfo, 3, planet);
-                                    09=ArrayClear(temparr);
                                 }
+                                04=if(ArrayDim(temparr)<=1) planet=0;
+                                05=else planet=temparr[Rnd(1, ArrayDim(temparr)-1)];
+                                06=ShipCustomShipInfoData(0, curInfo, 3, planet);
+                                07=ArrayClear(temparr);
                             }
                         }
                         16=else if(ShipCustomShipInfoData(0, curInfo, 1)==3 && ShipCustomShipInfoData(0, curInfo, 2)<=CurTurn()) ShipCustomShipInfoData(0, curInfo, 1, 4);
                         17=else if(ShipCustomShipInfoData(0, curInfo, 1)==4)
                         18 ^{
-                            01=SFT('RevDiggers logging: Planet Id is '+ShipCustomShipInfoData(0, curInfo, 3));
+                            01=if(0) SFT('RevDiggers logging: Planet Id is '+ShipCustomShipInfoData(0, curInfo, 3));
                             02=planet=IdToPlanet(ShipCustomShipInfoData(0, curInfo, 3));
                             03=system=PlanetToStar(planet);
                             04=if(StarOwner(system)==1 || StarCustomFaction(system)!='')
                             05 ^{
                                 01=for(i=1; i<=zcount; i=i+1)
                                 02 ^{
-                                    01=infodata=findsubstr(zondsId,'#'+i+'#')+3;
+                                    01=infodata=findsubstr(zondsId,'#'+i+'#')+3; if(i>9) infodata=infodata+1;
                                     02=itemId=substr(zondsId, infodata, findsubstr(zondsId, '#'+(i+1)+'#')-infodata);
                                     03=FreeItem(GetItemFromVault(Id(ship)+'__'+itemId));
                                 }
@@ -272,7 +272,7 @@ ShipInfo ^{
                                 04 ^{
                                     01=for(i=1; i<=zcount; i=i+1)
                                     02 ^{
-                                        01=infodata=findsubstr(zondsId,'#'+i+'#')+3;
+                                        01=infodata=findsubstr(zondsId,'#'+i+'#')+3; if(i>9) infodata=infodata+1;
                                         02=itemId=substr(zondsId, infodata, findsubstr(zondsId, '#'+(i+1)+'#')-infodata);
                                         03=item=GetItemFromVault(Id(ship)+'__'+itemId);
                                         04=AddItemToShip(ship, item);
@@ -305,7 +305,7 @@ ShipInfo ^{
                                                             05=infodata=infodata+1;
                                                             06=ShipCustomShipInfoData(ship, trancOwnerInfo, 3, infodata);
                                                             07=str tempstr=ShipCustomShipInfoTextData(ship, trancOwnerInfo, 1);
-                                                            08=tempstr=tempstr+Id(item)+'*'+(infodata+1)+'*';
+                                                            08=if(tempstr!='') tempstr=tempstr+','+Id(item); else tempstr=Id(item);
                                                             09=ShipCustomShipInfoTextData(ship, trancOwnerInfo, 1, tempstr);
                                                             10=tempstr=ShipCustomShipInfoTextData(ship, trancOwnerInfo, 2);
                                                             11=tempstr=tempstr+'N';
@@ -351,7 +351,7 @@ ShipInfo ^{
                                                 03 ^{
                                                     01=flag=1;
                                                     02=str customtype;
-                                                    03=item=Rnd(1,4);
+                                                    03=item=Rnd(0,3);
                                                     04=if(!item)
                                                     05 ^{
                                                         01=customtype='grav_beam';
@@ -518,7 +518,7 @@ ShipInfo ^{
                                         10=else if(tRnd<=85)
                                         11 ^{
                                             01=item=Rnd(t_Food, t_Narcotics);
-                                            02=GoodsAdd(ship, item, min(freespace, (skill+1)*10)+Rnd(1,5));
+                                            02=if(freespace>0) GoodsAdd(ship, item, min(freespace, (skill+1)*10+Rnd(1,5)));
                                         }
                                         12=else
                                         13 ^{
@@ -539,10 +539,10 @@ ShipInfo ^{
                                                 01=minpr=10;
                                                 02=maxpr=40;
                                             }
-                                            09=BuildListOfMMByPriority(temparr, minpr, maxpr);
-                                            10=for(j=1; j<Rnd(1,2); j=j+1)
+                                            09=int mmcnt=BuildListOfMMByPriority(temparr, minpr, maxpr); int mmnum=Rnd(1,2); if(!mmcnt) mmnum=0;
+                                            10=for(j=1; j<=mmnum; j=j+1)
                                             11 ^{
-                                                01=item=CreateMM(temparr[Rnd(1, ArrayDim(temparr)-1)]);
+                                                01=item=CreateMM(temparr[Rnd(0, mmcnt-1)]);
                                                 02=AddItemToShip(ship, item);
                                             }
                                             12=ArrayClear(temparr);
@@ -614,7 +614,7 @@ ShipInfo ^{
                                 03=if(ShipInNormalSpace(ship))
                                 04 ^{
                                     01=system=PlanetToStar(planet);
-                                    02=if(StarOwner(system==1) || StarCustomFaction(system)!='') ShipCustomShipInfoData(0, curInfo, 3, 0);
+                                    02=if(StarOwner(system)==1 || StarCustomFaction(system)!='') ShipCustomShipInfoData(0, curInfo, 3, 0);
                                     03=else
                                     04 ^{
                                         01=OrderLock(ship, 1);
@@ -627,7 +627,7 @@ ShipInfo ^{
                                     01=curcount=0;
                                     02=for(i=1; i<=zcount; i=i+1)
                                     03 ^{
-                                        01=infodata=findsubstr(zondsId,'#'+i+'#')+3;
+                                        01=infodata=findsubstr(zondsId,'#'+i+'#')+3; if(i>9) infodata=infodata+1;
                                         02=itemId=substr(zondsId, infodata, findsubstr(zondsId, '#'+(i+1)+'#')-infodata);
                                         03=item=IdToItem(itemId);
                                         04=if(~FindItemInShip(ship, item)) curcount=curcount+1;
@@ -636,7 +636,7 @@ ShipInfo ^{
                                     05 ^{
                                         01=for(i=1; i<=zcount; i=i+1)
                                         02 ^{
-                                            01=infodata=findsubstr(zondsId,'#'+i+'#')+3;
+                                            01=infodata=findsubstr(zondsId,'#'+i+'#')+3; if(i>9) infodata=infodata+1;
                                             02=itemId=substr(zondsId, infodata, findsubstr(zondsId, '#'+(i+1)+'#')-infodata);
                                             03=item=GetItemFromShip(ship, IdToItem(itemId));
                                             04=PutItemInVault(Id(ship)+'__'+itemId, item);
@@ -707,8 +707,8 @@ ShipInfo ^{
                                             04=else zondlevel=min(GalaxyTechLevel()-1, 5);
                                             05=for(i=1; i<=Rnd(1,maxcount); i=i+1)
                                             06 ^{
-                                                01=dword cloneItem=CreateZond(Rnd(0, zondlevel), None);
-                                                02=item=CreateQuestItem('RevDiggersFakeSatellite'+Rnd(0,zondlevel), Rnd(Maloc, Gaal));
+                                                01=dword zl=Rnd(0, zondlevel); dword cloneItem=CreateZond(zl, None);
+                                                02=item=CreateQuestItem('RevDiggersFakeSatellite'+zl, Rnd(Maloc, Gaal));
                                                 03=UselessItemData(item, 1, GetEquipmentStats(cloneItem, 0));
                                                 04=UselessItemData(item, 2, GetEquipmentStats(cloneItem, 1));
                                                 05=UselessItemData(item, 3, GetEquipmentStats(cloneItem, 2));
@@ -753,7 +753,7 @@ ShipInfo ^{
                         02=zondsId=ShipCustomShipInfoTextData(0, curInfo, 2);
                         03=for(i=1; i<=zcount; i=i+1)
                         04 ^{
-                            01=infodata=findsubstr(zondsId,'#'+i+'#')+3;
+                            01=infodata=findsubstr(zondsId,'#'+i+'#')+3; if(i>9) infodata=infodata+1;
                             02=itemId=substr(zondsId, infodata, findsubstr(zondsId, '#'+(i+1)+'#')-infodata);
                             03=item=IdToItem(itemId);
                             04=if(~FindItemInShip(ship, item))
@@ -765,7 +765,7 @@ ShipInfo ^{
                     }
                     17=else
                     18 ^{
-                        01=if(ShipCustomShipInfoData(0, curInfo, 1))
+                        01=if(ShipCustomShipInfoData(0, curInfo, 1) && ShipCustomShipInfoData(0, curInfo, 1)!=3)
                         02 ^{
                             01=if(OrderLock(ship)) OrderLock(ship, 0);
                             02=if(ShipCustomShipInfoData(0, curInfo, 1)==7) ShipCustomShipInfoData(0, curInfo, 3, 0);
@@ -807,7 +807,7 @@ UselessItems ^{
             06 ^{
                 01=if(ScriptItemActObject1()==item)
                 02 ^{
-                    01=if(IsPlayer(ship) && (substr(Name(item), 0, 3)!='#mark#')) SetName(item, '#mark#'+Name(item));
+                    01=if(IsPlayer(ship) && (substr(Name(item), 0, 6)!='#mark#')) SetName(item, '#mark#'+Name(item));
                 }
             }
         }
@@ -844,7 +844,7 @@ UselessItems ^{
             06 ^{
                 01=if(ScriptItemActObject1()==item)
                 02 ^{
-                    01=if(IsPlayer(ship) && (substr(Name(item), 0, 3)!='#mark#')) SetName(item, '#mark#'+Name(item));
+                    01=if(IsPlayer(ship) && (substr(Name(item), 0, 6)!='#mark#')) SetName(item, '#mark#'+Name(item));
                 }
             }
         }
@@ -881,7 +881,7 @@ UselessItems ^{
             06 ^{
                 01=if(ScriptItemActObject1()==item)
                 02 ^{
-                    01=if(IsPlayer(ship) && (substr(Name(item), 0, 3)!='#mark#')) SetName(item, '#mark#'+Name(item));
+                    01=if(IsPlayer(ship) && (substr(Name(item), 0, 6)!='#mark#')) SetName(item, '#mark#'+Name(item));
                 }
             }
         }
@@ -918,7 +918,7 @@ UselessItems ^{
             06 ^{
                 01=if(ScriptItemActObject1()==item)
                 02 ^{
-                    01=if(IsPlayer(ship) && (substr(Name(item), 0, 3)!='#mark#')) SetName(item, '#mark#'+Name(item));
+                    01=if(IsPlayer(ship) && (substr(Name(item), 0, 6)!='#mark#')) SetName(item, '#mark#'+Name(item));
                 }
             }
         }
@@ -955,7 +955,7 @@ UselessItems ^{
             06 ^{
                 01=if(ScriptItemActObject1()==item)
                 02 ^{
-                    01=if(IsPlayer(ship) && (substr(Name(item), 0, 3)!='#mark#')) SetName(item, '#mark#'+Name(item));
+                    01=if(IsPlayer(ship) && (substr(Name(item), 0, 6)!='#mark#')) SetName(item, '#mark#'+Name(item));
                 }
             }
         }
@@ -992,7 +992,7 @@ UselessItems ^{
             06 ^{
                 01=if(ScriptItemActObject1()==item)
                 02 ^{
-                    01=if(IsPlayer(ship) && (substr(Name(item), 0, 3)!='#mark#')) SetName(item, '#mark#'+Name(item));
+                    01=if(IsPlayer(ship) && (substr(Name(item), 0, 6)!='#mark#')) SetName(item, '#mark#'+Name(item));
                 }
             }
         }
@@ -1029,7 +1029,7 @@ UselessItems ^{
             06 ^{
                 01=if(ScriptItemActObject1()==item)
                 02 ^{
-                    01=if(IsPlayer(ship) && (substr(Name(item), 0, 3)!='#mark#')) SetName(item, '#mark#'+Name(item));
+                    01=if(IsPlayer(ship) && (substr(Name(item), 0, 6)!='#mark#')) SetName(item, '#mark#'+Name(item));
                 }
             }
         }
@@ -1066,7 +1066,7 @@ UselessItems ^{
             06 ^{
                 01=if(ScriptItemActObject1()==item)
                 02 ^{
-                    01=if(IsPlayer(ship) && (substr(Name(item), 0, 3)!='#mark#')) SetName(item, '#mark#'+Name(item));
+                    01=if(IsPlayer(ship) && (substr(Name(item), 0, 6)!='#mark#')) SetName(item, '#mark#'+Name(item));
                 }
             }
         }

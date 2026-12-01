@@ -6,17 +6,25 @@
     "ScriptName": "Mod_ExpArts",
     "ScriptFileOut": "D:\\Mod_ExpArts.scr",
     "ScriptTextOut": "D:\\Mod_ExpArts.txt",
+    "LangDatIn": "",
+    "LangDatOut": "",
+    "MainDatIn": "",
+    "MainDatOut": "",
+    "CacheDatIn": "",
+    "CacheDatOut": "",
+    "ExportLangTxt": false,
+    "ExportLangDat": false,
     "Visual.Objects": [
         {
             "ConstellationCount": 0,
             "DialogAnswers": [
                 {
+                    "Type": "TDialogAnswer",
                     "Name": "fastexit",
                     "Pos.x": 0,
-                    "Pos.y": 515,
-                    "Type": "TDialogAnswer",
+                    "Pos.y": 505,
                     "Parent": -1,
-                    "#": 25,
+                    "#": 26,
                     "Msg": "Конец связи",
                     "AMsg.Num": "0",
                     "_orig_danswer": "DAnswer('fastexit~'+CT(\"Script.Mod_ExpArts.2\"))"
@@ -24,12 +32,12 @@
             ],
             "DialogMessages": [
                 {
+                    "Type": "TDialogMsg",
                     "Name": "",
                     "Pos.x": 0,
-                    "Pos.y": 445,
-                    "Type": "TDialogMsg",
+                    "Pos.y": 435,
                     "Parent": -1,
-                    "#": 24,
+                    "#": 25,
                     "Msg": "Эй, ты что там делаешь?! Ну держись!",
                     "DMsg.Num": "0",
                     "_orig_dtext": "DText(CT(\"Script.Mod_ExpArts.1\"))"
@@ -37,17 +45,22 @@
             ],
             "Dialogs": [
                 {
-                    "Name": "DialogHasker",
                     "Type": "TDialog",
+                    "Name": "DialogHasker",
                     "Pos.x": 0,
-                    "Pos.y": 375,
+                    "Pos.y": 365,
                     "Parent": -1,
-                    "#": 23
+                    "#": 24
                 }
             ],
             "Groups": [
                 {
+                    "Type": "TGroup",
                     "Name": "PlayerGroup",
+                    "Pos.x": 0,
+                    "Pos.y": 180,
+                    "Parent": -1,
+                    "#": 18,
                     "Owner": 62,
                     "Group.Type": 126,
                     "CntShipMin": 1,
@@ -70,30 +83,30 @@
                     "StrengthMax": "0",
                     "Ruins": "",
                     "+Planet": "InitPlanet",
-                    "+State": 0,
-                    "Type": "TGroup",
-                    "Pos.x": 0,
-                    "Pos.y": 250,
-                    "Parent": -1,
-                    "#": 17
+                    "+State": 0
                 }
             ],
             "Items": [],
             "Operations": [
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": 0,
+                    "Pos.y": 575,
+                    "Parent": -1,
+                    "#": 19,
                     "Code.Type": "Global",
                     "Code": [
-                        "GRun();"
-                    ],
-                    "#": 18,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 0,
-                    "Pos.y": 585
+                        "if(!GCntRun(GScriptName)) GRun();"
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": 60,
+                    "Pos.y": 575,
+                    "Parent": -1,
+                    "#": 20,
                     "Code.Type": "Init",
                     "Code": [
                         "//Этот список полезен для быстрого получения имён артов из других модов",
@@ -134,10 +147,11 @@
                         "",
                         "                      int new_race = ItemOwner(item);",
                         "                      dword tranc = ArtTranclucatorToShip(item);",
+                        "                      //Раса самого корабля-транклюкатора, иначе после запуска он показывает старую расу",
+                        "                      if(new_race <= Gaal) ShipPilotRace(tranc, new_race);",
                         "                      for(int l = ShipItems(tranc) - 1; l >= 0; l = l - 1)",
                         "                      {",
-                        "                          item = ShipItems(tranc, l);",
-                        "                          ItemOwner(item, new_race);",
+                        "                          ItemOwner(ShipItems(tranc, l), new_race);",
                         "                      }",
                         "                }",
                         "                else if(ItemType(item) <= t_ArtFastRacks)",
@@ -377,7 +391,7 @@
                         "                        ItemExtraSpecialsAddByType(item, FindBonusByNameInCfg('ExpArts_TillCapacitors'), 1);",
                         "                        ItemSize(item, ItemSize(item) + ItemSize(CurItem()));",
                         "                        ItemCost(item, ItemCost(item) + ItemCost(CurItem()));",
-                        "                        if(GetEquipmentStats(item, 6) & 1048576) SetEquipmentStats(item,1,GetEquipmentStats(item,0));",
+                        "                        if(GetEquipmentStats(item, 6) & 1048576) SetEquipmentStats(item,GetEquipmentStats(item,0),1);",
                         "                        cnt = cnt - 1;",
                         "                        continue;",
                         "                    }",
@@ -460,6 +474,7 @@
                         "            cur_item = CreateCustomArt(CustomArtsLangNames[tin - 1], tin4, tin5, tin3);",
                         "            ItemDurability(cur_item, Rnd(0, 100));",
                         "",
+                        "            if(!ArrayDim(tarr1)) break; //Незаселёнки кончились",
                         "            tin5 = Rnd(0, ArrayDim(tarr1) - 1);",
                         "            AddItemToPlanet(tarr1[tin5, 'Planet'], cur_item);",
                         "            tarr1[tin5, 'ItemsLeft'] = tarr1[tin5, 'ItemsLeft'] - 1;",
@@ -475,6 +490,7 @@
                         "            cur_item = CreateQuestItem('SaperNabor', Rnd(0, 4));",
                         "            ItemCost(cur_item, Rnd(7000, 12000) * GalaxyTechLevel() + Rnd(-750, 750));",
                         "",
+                        "            if(!ArrayDim(tarr1)) break; //Незаселёнки кончились",
                         "            tin5 = Rnd(0, ArrayDim(tarr1) - 1);",
                         "            AddItemToPlanet(tarr1[tin5, 'Planet'], cur_item);",
                         "            tarr1[tin5, 'ItemsLeft'] = tarr1[tin5, 'ItemsLeft'] - 1;",
@@ -482,7 +498,7 @@
                         "        }",
                         "    }",
                         "    //Размещаются отсеки контрабандиста",
-                        "    else if(tin == 5)",
+                        "    else if(tin == 4)",
                         "    {",
                         "        tin2 = Rnd(3, 6);",
                         "        for(i = 0; i < tin2; i = i + 1)",
@@ -493,6 +509,7 @@
                         "            UselessItemData(cur_item, 1, Rnd(1, 6));",
                         "            UselessItemData(cur_item, 2, Rnd(25, 50));",
                         "",
+                        "            if(!ArrayDim(tarr1)) break; //Незаселёнки кончились",
                         "            tin5 = Rnd(0, ArrayDim(tarr1) - 1);",
                         "            AddItemToPlanet(tarr1[tin5, 'Planet'], cur_item);",
                         "            tarr1[tin5, 'ItemsLeft'] = tarr1[tin5, 'ItemsLeft'] - 1;",
@@ -509,6 +526,7 @@
                         "            ItemSize(cur_item, ItemSize(cur_item) + Rnd(-4, 4));",
                         "            ItemCost(cur_item, Rnd(500, 2500) * GalaxyTechLevel() + Rnd(-200, 200));",
                         "",
+                        "            if(!ArrayDim(tarr1)) break; //Незаселёнки кончились",
                         "            tin5 = Rnd(0, ArrayDim(tarr1) - 1);",
                         "            AddItemToPlanet(tarr1[tin5, 'Planet'], cur_item);",
                         "            tarr1[tin5, 'ItemsLeft'] = tarr1[tin5, 'ItemsLeft'] - 1;",
@@ -527,6 +545,7 @@
                         "            ItemSize(cur_item, ItemSize(cur_item) + Rnd(-4, 4));",
                         "            ItemCost(cur_item, Rnd(500, 2500) * GalaxyTechLevel() + Rnd(-200, 200));",
                         "",
+                        "            if(!ArrayDim(tarr1)) break; //Незаселёнки кончились",
                         "            tin5 = Rnd(0, ArrayDim(tarr1) - 1);",
                         "            AddItemToPlanet(tarr1[tin5, 'Planet'], cur_item);",
                         "            tarr1[tin5, 'ItemsLeft'] = tarr1[tin5, 'ItemsLeft'] - 1;",
@@ -547,6 +566,7 @@
                         "            LinkItemToScript(cur_item);",
                         "            CanSellItem(cur_item, 1);",
                         "",
+                        "            if(!ArrayDim(tarr1)) break; //Незаселёнки кончились",
                         "            tin5 = Rnd(0, ArrayDim(tarr1) - 1);",
                         "            AddItemToPlanet(tarr1[tin5, 'Planet'], cur_item);",
                         "            tarr1[tin5, 'ItemsLeft'] = tarr1[tin5, 'ItemsLeft'] - 1;",
@@ -581,6 +601,7 @@
                         "            tin3 = tst;",
                         "            UselessItemData(cur_item, 3, tin3);",
                         "",
+                        "            if(!ArrayDim(tarr1)) break; //Незаселёнки кончились",
                         "            tin5 = Rnd(0, ArrayDim(tarr1) - 1);",
                         "            AddItemToPlanet(tarr1[tin5, 'Planet'], cur_item);",
                         "            tarr1[tin5, 'ItemsLeft'] = tarr1[tin5, 'ItemsLeft'] - 1;",
@@ -599,6 +620,7 @@
                         "            //Определяем модификацию, которая лежит в контейнере",
                         "            UselessItemData(cur_item, 1, Rnd(4, 14));",
                         "",
+                        "            if(!ArrayDim(tarr1)) break; //Незаселёнки кончились",
                         "            tin5 = Rnd(0, ArrayDim(tarr1) - 1);",
                         "            AddItemToPlanet(tarr1[tin5, 'Planet'], cur_item);",
                         "            tarr1[tin5, 'ItemsLeft'] = tarr1[tin5, 'ItemsLeft'] - 1;",
@@ -670,15 +692,15 @@
                         "",
                         "//Начальный таймер до появления ремонтного геля",
                         "RepairCD = GalaxyDiffLevels(4)*3 + 665;"
-                    ],
-                    "#": 19,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 60,
-                    "Pos.y": 585
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": 120,
+                    "Pos.y": 575,
+                    "Parent": -1,
+                    "#": 21,
                     "Code.Type": "Turn",
                     "Code": [
                         "if(!ShipIsTakeoff(Player())) {",
@@ -881,15 +903,15 @@
                         "      }",
                         "  }",
                         "}"
-                    ],
-                    "#": 20,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 120,
-                    "Pos.y": 585
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": 180,
+                    "Pos.y": 575,
+                    "Parent": -1,
+                    "#": 22,
                     "Code.Type": "DialogBegin",
                     "Code": [
                         "dword ship = GetTalkShip();",
@@ -900,15 +922,15 @@
                         "        }",
                         "    }",
                         "}"
-                    ],
-                    "#": 21,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": 180,
-                    "Pos.y": 585
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": -20,
+                    "Pos.y": 365,
+                    "Parent": -1,
+                    "#": 27,
                     "Code.Type": "Turn",
                     "Code": [
                         "cur_ship = GetTalkShip();",
@@ -920,20 +942,23 @@
                         "int turns = 0;",
                         "",
                         "while(!check) {",
-                        "    int type = Rnd(t_FuelTanks,t_DefGenerator);",
                         "    if(turns >= 50) break;",
+                        "    turns = turns + 1;",
+                        "    int type = Rnd(t_FuelTanks,t_DefGenerator);",
                         "    if(!ShipEqInSlot(cur_ship,type)) continue;",
-                        "    if(ItemInScript(ShipEqInSlot(cur_ship,type))) {",
-                        "        turns = turns + 1;",
-                        "        continue;",
-                        "    }",
+                        "    if(ItemInScript(ShipEqInSlot(cur_ship,type))) continue;",
                         "",
                         "    if(ShipType(cur_ship) == 'DefPlatform' || ShipType(cur_ship) == 'Crusader' || ShipType(cur_ship) == 'CrusaderLeader' || ShipType(cur_ship) == 'Captain' || ShipType(cur_ship) == 'EliteWarrior' || ShipType(cur_ship) == 'PirateGalleon' || ShipType(cur_ship) == 'PirateFrigate' || ShipType(cur_ship) == 'PirateCorvette' || ShipType(cur_ship) == 'Dreadnought' || ShipTypeN(cur_ship) == t_Warrior || ShipTypeN(cur_ship) == t_Transport || ShipTypeN(cur_ship) == t_Ranger || (ShipTypeN(cur_ship) == t_Warrior && ShipSubType(cur_ship))) {",
                         "        if(type == t_Engine) continue;",
                         "        if(type == t_FuelTanks) continue;",
                         "    }",
                         "",
-                        "    DropItem(cur_ship,ShipEqInSlot(cur_ship,type));",
+                        "    dword raDropped = ShipEqInSlot(cur_ship,type);",
+                        "    DropItem(cur_ship,raDropped);",
+                        "    if(ReduxAchHasker < 1000000) {",
+                        "        LinkItemToScript(raDropped);",
+                        "        ItemOnActCode(raDropped, 'if(IsPlayer(ScriptItemActShip())) ReduxAchHasker = min(1000000, ReduxAchHasker + ItemCost(CurItem())); ReleaseItemFromScript(CurItem());', 't_OnItemPickUp');",
+                        "    }",
                         "    check = 1;",
                         "",
                         "    for(i=0;ShipArts(Player())>i;i=i+1) {",
@@ -946,30 +971,30 @@
                         "}",
                         "DChange(0);",
                         "exit;"
-                    ],
-                    "#": 26,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": -20,
-                    "Pos.y": 375
+                    ]
                 },
                 {
+                    "Type": "Top",
                     "Name": "",
+                    "Pos.x": -20,
+                    "Pos.y": 435,
+                    "Parent": -1,
+                    "#": 28,
                     "Code.Type": "Turn",
                     "Code": [
                         "DAdd(0);"
-                    ],
-                    "#": 27,
-                    "Type": "Top",
-                    "Parent": -1,
-                    "Pos.x": -20,
-                    "Pos.y": 445
+                    ]
                 }
             ],
             "Places": [],
             "Planets": [
                 {
+                    "Type": "TPlanet",
                     "Name": "InitPlanet",
+                    "Pos.x": 0,
+                    "Pos.y": 135,
+                    "Parent": -1,
+                    "#": 17,
                     "Race": 62,
                     "Owner": 62,
                     "Economy": 14,
@@ -977,17 +1002,17 @@
                     "RangeMin": 0,
                     "RangeMax": 100,
                     "Dialog": -1,
-                    "+Star": "InitStar",
-                    "Type": "TPlanet",
-                    "Pos.x": 0,
-                    "Pos.y": 160,
-                    "Parent": -1,
-                    "#": 16
+                    "+Star": "InitStar"
                 }
             ],
             "Ships": [
                 {
+                    "Type": "TStarShip",
                     "Name": "",
+                    "Pos.x": 0,
+                    "Pos.y": 45,
+                    "Parent": -1,
+                    "#": 16,
                     "Count": 1,
                     "Owner": 62,
                     "Ship.Type": 126,
@@ -1006,47 +1031,41 @@
                     "StrengthMin": "0",
                     "StrengthMax": "0",
                     "Ruins": "",
-                    "+Star": "InitStar",
-                    "Type": "TStarShip",
-                    "Pos.x": 0,
-                    "Pos.y": 70,
-                    "Parent": -1,
-                    "#": 15
+                    "+Star": "InitStar"
                 }
             ],
             "Stars": [
                 {
+                    "Type": "TStar",
                     "Name": "InitStar",
+                    "Pos.x": 0,
+                    "Pos.y": 90,
+                    "Parent": -1,
+                    "#": 15,
+                    "Constellation": 0,
                     "Priority": 0,
                     "NoKling": false,
-                    "NoComeKling": false,
-                    "Type": "TStar",
-                    "Pos.x": 0,
-                    "Pos.y": 115,
-                    "Parent": -1,
-                    "#": 14,
-                    "Constellation": 0
+                    "NoComeKling": false
                 }
             ],
             "States": [
                 {
+                    "Type": "TState",
                     "Name": "PlayerState",
+                    "Pos.x": 0,
+                    "Pos.y": 205,
+                    "Parent": -1,
+                    "#": 23,
                     "Move": 0,
                     "MoveObj": -1,
                     "Attack.Count": 0,
-                    "Attack.Items": [],
                     "TakeItem": -1,
                     "TakeAllItem": false,
                     "OnTalk": "",
                     "OnActCode": "",
                     "EType": 0,
                     "EUnique": "",
-                    "EMsg": "",
-                    "Type": "TState",
-                    "Pos.x": 0,
-                    "Pos.y": 275,
-                    "Parent": -1,
-                    "#": 22
+                    "EMsg": ""
                 }
             ],
             "Variables": [
@@ -1064,7 +1083,7 @@
                 {
                     "Type": "TVar",
                     "Name": "tst",
-                    "Pos.x": 90,
+                    "Pos.x": 60,
                     "Pos.y": 0,
                     "Parent": -1,
                     "#": 1,
@@ -1075,7 +1094,7 @@
                 {
                     "Type": "TVar",
                     "Name": "i",
-                    "Pos.x": 180,
+                    "Pos.x": 120,
                     "Pos.y": 0,
                     "Parent": -1,
                     "#": 2,
@@ -1086,7 +1105,7 @@
                 {
                     "Type": "TVar",
                     "Name": "j",
-                    "Pos.x": 270,
+                    "Pos.x": 180,
                     "Pos.y": 0,
                     "Parent": -1,
                     "#": 3,
@@ -1097,7 +1116,7 @@
                 {
                     "Type": "TVar",
                     "Name": "tin2",
-                    "Pos.x": 360,
+                    "Pos.x": 240,
                     "Pos.y": 0,
                     "Parent": -1,
                     "#": 4,
@@ -1108,7 +1127,7 @@
                 {
                     "Type": "TVar",
                     "Name": "tin3",
-                    "Pos.x": 450,
+                    "Pos.x": 300,
                     "Pos.y": 0,
                     "Parent": -1,
                     "#": 5,
@@ -1119,7 +1138,7 @@
                 {
                     "Type": "TVar",
                     "Name": "tin4",
-                    "Pos.x": 540,
+                    "Pos.x": 360,
                     "Pos.y": 0,
                     "Parent": -1,
                     "#": 6,
@@ -1130,7 +1149,7 @@
                 {
                     "Type": "TVar",
                     "Name": "tin5",
-                    "Pos.x": 630,
+                    "Pos.x": 420,
                     "Pos.y": 0,
                     "Parent": -1,
                     "#": 7,
@@ -1141,7 +1160,7 @@
                 {
                     "Type": "TVar",
                     "Name": "CustomArtsLangNames",
-                    "Pos.x": 720,
+                    "Pos.x": 480,
                     "Pos.y": 0,
                     "Parent": -1,
                     "#": 8,
@@ -1152,7 +1171,7 @@
                 {
                     "Type": "TVar",
                     "Name": "tarr1",
-                    "Pos.x": 990,
+                    "Pos.x": 750,
                     "Pos.y": 0,
                     "Parent": -1,
                     "#": 9,
@@ -1163,7 +1182,7 @@
                 {
                     "Type": "TVar",
                     "Name": "cur_item",
-                    "Pos.x": 1080,
+                    "Pos.x": 840,
                     "Pos.y": 0,
                     "Parent": -1,
                     "#": 10,
@@ -1174,7 +1193,7 @@
                 {
                     "Type": "TVar",
                     "Name": "cur_ship",
-                    "Pos.x": 1200,
+                    "Pos.x": 960,
                     "Pos.y": 0,
                     "Parent": -1,
                     "#": 11,
@@ -1185,7 +1204,7 @@
                 {
                     "Type": "TVar",
                     "Name": "tstr1",
-                    "Pos.x": 1320,
+                    "Pos.x": 1080,
                     "Pos.y": 0,
                     "Parent": -1,
                     "#": 12,
@@ -1196,10 +1215,21 @@
                 {
                     "Type": "TVar",
                     "Name": "RepairCD",
-                    "Pos.x": 1410,
+                    "Pos.x": 1170,
                     "Pos.y": 0,
                     "Parent": -1,
                     "#": 13,
+                    "Var.Type": "Int",
+                    "Init": "0",
+                    "Global": false
+                },
+                {
+                    "Type": "TVar",
+                    "Name": "ReduxAchHasker",
+                    "Pos.x": 1290,
+                    "Pos.y": 0,
+                    "Parent": -1,
+                    "#": 14,
                     "Var.Type": "Int",
                     "Init": "0",
                     "Global": false
@@ -1210,13 +1240,6 @@
     "Visual.Links": [
         {
             "Type": "TGraphLink",
-            "Begin": 23,
-            "End": 26,
-            "Nom": 0,
-            "Arrow": true
-        },
-        {
-            "Type": "TGraphLink",
             "Begin": 24,
             "End": 27,
             "Nom": 0,
@@ -1224,33 +1247,65 @@
         },
         {
             "Type": "TGraphLink",
-            "Begin": 15,
-            "End": 14,
+            "Begin": 25,
+            "End": 28,
             "Nom": 0,
             "Arrow": true
         },
         {
             "Type": "TGraphLink",
             "Begin": 16,
-            "End": 14,
+            "End": 15,
             "Nom": 0,
             "Arrow": true
         },
         {
             "Type": "TGraphLink",
             "Begin": 17,
-            "End": 16,
+            "End": 15,
             "Nom": 0,
             "Arrow": true
         },
         {
             "Type": "TGraphLink",
-            "Begin": 17,
-            "End": 22,
+            "Begin": 18,
+            "End": 17,
+            "Nom": 0,
+            "Arrow": true
+        },
+        {
+            "Type": "TGraphLink",
+            "Begin": 18,
+            "End": 23,
             "Nom": 0,
             "Arrow": true
         }
     ],
     "BlockPar.EC.Total.Strings": 0,
-    "BlockPar.EC": []
+    "BlockPar.EC": [],
+    "Rect.Text": [
+        {
+            "Type": "TGraphRectText",
+            "Rect.Left": 632,
+            "Rect.Top": -268,
+            "Rect.Right": 1339,
+            "Rect.Bottom": -80,
+            "FStyle": 0,
+            "FColor": 10710818,
+            "BStyle": 0,
+            "BColor": 14474460,
+            "BSize": 1,
+            "BCoef": "0.300000011920929",
+            "AlignX": 0,
+            "AlignY": 0,
+            "AlignRect": false,
+            "Text": "SCR Decompiling Mod_ExpArts\r\n\r\nChangeState(...) -> Link to StateName\r\nDChange(...) -> Link to DMsg.Num\r\nDAdd(...) -> Link to AMsg.Num",
+            "Color": 16777215,
+            "Font": "Segoe UI",
+            "FontSize": 10,
+            "fsBold": true,
+            "fsItalic": false,
+            "fsUnderline": false
+        }
+    ]
 }

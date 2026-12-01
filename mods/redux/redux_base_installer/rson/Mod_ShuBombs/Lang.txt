@@ -8,7 +8,7 @@ UselessItems ^{
             03 ^{
                 01=dword ship = StarShips(ScriptItemActObject2(),i);
                 02=if(Dist(ship,CurItem()) > 450) continue;
-                03=ShipHealthFactor(ship,0,PortionInDiapason(Dist(ship,CurItem()),0,450,850,20));
+                03=if(ShipTypeN(ship) != t_Tranclucator) ShipHealthFactor(ship,0,PortionInDiapason(Dist(ship,CurItem()),0,450,850,20));
             }
         }
         OnActCodeTypes=t_OnItemHit
@@ -81,13 +81,41 @@ Items ^{
         }
     }
 }
-Script ~{
-    Mod_ShuBombs ~{
+Script ^{
+    Mod_ShuBombs ^{
         0=Выберите цель:
         1=В зоне действия не обнаружено вражеских кораблей
         2=Запуск отменен
         3=Производится запуск ракеты в <0>
         4=<0>
         5=Выход
+        6=Отмена
+    }
+}
+ShipInfo ^{
+    AddInfo ^{
+        CustomInfos ^{
+            ReduxAchNovaTarget ^{
+                Description=NoShow
+                Icon=0
+                Name=
+                OnActCode ^{
+                    01=dword raMissile = ScriptItemActObject2();
+                    02=if(ObjectType(raMissile) == 7)
+                    03 ^{
+                        01=if(CustomMissileType(raMissile) == 'nova' && MissileOwner(raMissile) == Player())
+                        02 ^{
+                            01=if(ShipFindCustomShipInfoByType(Player(), 'ReduxAchNovaKill') < 0) ShipAddCustomShipInfo(Player(), 'ReduxAchNovaKill', 'NoShow');
+                        }
+                    }
+                }
+                OnActCodeTypes=t_OnDeath
+            }
+            ReduxAchNovaKill ^{
+                Description=NoShow
+                Icon=0
+                Name=
+            }
+        }
     }
 }

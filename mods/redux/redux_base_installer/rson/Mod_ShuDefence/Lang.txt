@@ -26,7 +26,7 @@ Artefacts ^{
                 05=else str info = 'ShuNukes_NPCNuclearMissiles';
                 06=stroka = stroka + Format('<br>') + '<clr>' + Name(s) + '<clrEnd>';
                 07=stroka = stroka + Format('<br>') + 'Количество пусковых шахт: '+'<color=250,40,40>'+substr(ShipCustomShipInfoTextData(s, info, 2), 0, 1)+'</color>';
-                08=stroka = stroka + Format('<br>') + 'Количество боеголовок: '+'<color=250,10,10>'+RunFunctionFromScript('Mod_ShuNukes', 'FindShipItemById' s, substr(ShipCustomShipInfoTextData(s, info, 2), 2));
+                08=stroka = stroka + Format('<br>') + 'Количество боеголовок: '+'<color=250,10,10>'+ShipCustomShipInfoData(s, info, 1)+'</color>';
                 09=if(!first) first = s;
                 10=if(Dist(Player(),first) > Dist(Player(),s)) first = s;
             }
@@ -57,17 +57,18 @@ Artefacts ^{
                 08=for(i = 0; i < StarShips(ShipStar(Player())); i = i + 1)
                 09 ^{
                     01=s = StarShips(ShipStar(Player()), i);
-                    02=if(s) = Player() continue;
-                    03=if(ShipFindCustomShipInfoByType(s, 'ShuNukes_NPCNuclearMissiles') == -1) continue;
-                    04=else str info = 'ShuNukes_NPCNuclearMissiles';
-                    05=if(ShipFindCustomShipInfoByType(s, 'ShuNukes_NPCNuclearMissilesNoArmada') == -1) continue;
-                    06=else info = 'ShuNukes_NPCNuclearMissilesNoArmada';
-                    07=if(ShipFindCustomShipInfoByType(s, 'ShuNukes_NuclearMissiles') != -1) continue;
-                    08=stroka = stroka + Format('<br>') + '<clr>' + Name(s) + '<clrEnd>';
-                    09=stroka = stroka + Format('<br>') + 'Количество пусковых шахт: '+'<color=250,40,40>'+substr(ShipCustomShipInfoTextData(s, info, 2), 0, 1)+'</color>';
-                    10=stroka = stroka + Format('<br>') + 'Количество боеголовок: '+'<color=250,10,10>'+RunFunctionFromScript('Mod_ShuNukes', 'FindShipItemById' cur_ship, substr(ShipCustomShipInfoTextData(0, cur_info, 2), 2))
-                    11=if(!first) first = s;
-                    12=if(Dist(Player(),first) > Dist(Player(),s)) first = s;
+                    02=if(IsPlayer(s)) continue;
+                    03=if(ShipFindCustomShipInfoByType(s, 'ShuNukes_NPCNuclearMissiles') == -1)
+                    04 ^{
+                        01=if(ShipFindCustomShipInfoByType(s, 'ShuNukes_NPCNuclearMissilesNoArmada') == -1) continue;
+                        02=else info = 'ShuNukes_NPCNuclearMissilesNoArmada';
+                    }
+                    05=else str info = 'ShuNukes_NPCNuclearMissiles';
+                    06=stroka = stroka + Format('<br>') + '<clr>' + Name(s) + '<clrEnd>';
+                    07=stroka = stroka + Format('<br>') + 'Количество пусковых шахт: '+'<color=250,40,40>'+substr(ShipCustomShipInfoTextData(s, info, 2), 0, 1)+'</color>';
+                    08=stroka = stroka + Format('<br>') + 'Количество боеголовок: '+'<color=250,10,10>'+ShipCustomShipInfoData(s, info, 1)+'</color>';
+                    09=if(!first) first = s;
+                    10=if(Dist(Player(),first) > Dist(Player(),s)) first = s;
                 }
                 10=if(first) stroka = stroka + Format('<br>') + 'Системы автоматически наведут на ближайший корабль, оснащённый ядерным оружием, при открытии данного уведомления';
                 11=if(first) Ether(7, 'ArtScaner', stroka, first);
@@ -95,17 +96,18 @@ Artefacts ^{
                 08=for(i = 0; i < StarShips(ShipStar(Player())); i = i + 1)
                 09 ^{
                     01=s = StarShips(ShipStar(Player()), i);
-                    02=if(s) = Player() continue;
-                    03=if(ShipFindCustomShipInfoByType(s, 'ShuNukes_NPCNuclearMissiles') == -1) continue;
-                    04=else str info = 'ShuNukes_NPCNuclearMissiles';
-                    05=if(ShipFindCustomShipInfoByType(s, 'ShuNukes_NPCNuclearMissilesNoArmada') == -1) continue;
-                    06=else info = 'ShuNukes_NPCNuclearMissilesNoArmada';
-                    07=if(ShipFindCustomShipInfoByType(s, 'ShuNukes_NuclearMissiles') != -1) continue;
-                    08=stroka = stroka + Format('<br>') + '<clr>' + Name(s) + '<clrEnd>';
-                    09=stroka = stroka + Format('<br>') + 'Количество пусковых шахт: '+'<color=250,40,40>'+substr(ShipCustomShipInfoTextData(s, info, 2), 0, 1)+'</color>';
-                    10=stroka = stroka + Format('<br>') + 'Количество боеголовок: '+'<color=250,10,10>'+RunFunctionFromScript('Mod_ShuNukes', 'FindShipItemById' cur_ship, substr(ShipCustomShipInfoTextData(0, cur_info, 2), 2))
-                    11=if(!first) first = s;
-                    12=if(Dist(Player(),first) > Dist(Player(),s)) first = s;
+                    02=if(IsPlayer(s)) continue;
+                    03=if(ShipFindCustomShipInfoByType(s, 'ShuNukes_NPCNuclearMissiles') == -1)
+                    04 ^{
+                        01=if(ShipFindCustomShipInfoByType(s, 'ShuNukes_NPCNuclearMissilesNoArmada') == -1) continue;
+                        02=else info = 'ShuNukes_NPCNuclearMissilesNoArmada';
+                    }
+                    05=else str info = 'ShuNukes_NPCNuclearMissiles';
+                    06=stroka = stroka + Format('<br>') + '<clr>' + Name(s) + '<clrEnd>';
+                    07=stroka = stroka + Format('<br>') + 'Количество пусковых шахт: '+'<color=250,40,40>'+substr(ShipCustomShipInfoTextData(s, info, 2), 0, 1)+'</color>';
+                    08=stroka = stroka + Format('<br>') + 'Количество боеголовок: '+'<color=250,10,10>'+ShipCustomShipInfoData(s, info, 1)+'</color>';
+                    09=if(!first) first = s;
+                    10=if(Dist(Player(),first) > Dist(Player(),s)) first = s;
                 }
                 10=if(first) stroka = stroka + Format('<br>') + 'Системы автоматически наведут на ближайший корабль, оснащённый ядерным оружием, при открытии данного уведомления';
                 11=if(first) Ether(7, 'ArtScaner', stroka, first);
@@ -118,6 +120,11 @@ Artefacts ^{
     }
 }
 MicroModuls ~{
+    ShuDefence_Absorber ^{
+        NonSearchable=1
+        Special=1
+        ExText=Абсорбер установлен в этот корпус (занимает 10 единиц объёма).
+    }
     ShuNukes_Nova ^{
         CustomTag=NovaAcryn
         Equipments=W15
@@ -140,10 +147,21 @@ Script ^{
         3=Не желаете ли также приобрести абсорбер?
         4=Приобрести точечный усилитель поля
         5=Недавно мы наладили серийное производство точечных усилителей поля, не желаете взглянуть?
-        6=Итак, детище наших лучших инженеров - <clr>Абсорбер<clrEnd>.<br>Он представляет из себя систему противодействия баллистическому огню, способную нейтрализовать 80% урона от попадания ядерной боеголовки или любой другой ракеты схожей силы взрыва (откуда бы ей только взяться?), рассеивая локализованную энергию в вакууме. Не действует на обычные ракеты из-за низкого для локализации энергетического потенциала. Перезарядка после каждой локализации будет занимать приблизительно <0> дней. Такая штучка обойдётся вам в добрые <1> cr., но, ставлю на кон свою репутацию управляющего, об этом выборе вы не пожалеете - уж поверьте!
+        6=Итак, детище наших лучших инженеров - <clr>Абсорбер<clrEnd>.<br>Он представляет из себя систему противодействия баллистическому огню, способную нейтрализовать 80% урона от попадания ядерной боеголовки или любой другой ракеты схожей силы взрыва (откуда бы ей только взяться?), рассеивая локализованную энергию в вакууме. Не действует на обычные ракеты из-за низкого для локализации энергетического потенциала. Перезарядка после каждой локализации будет занимать приблизительно <0> дней. Установка займёт 10 единиц объёма корпуса. Такая штучка обойдётся вам в добрые <1> cr., но, ставлю на кон свою репутацию управляющего, об этом выборе вы не пожалеете - уж поверьте!
         7=<clr>Точечный усилитель поля<clrEnd> - устройство, изобретенное нами прежде всего для защиты от внезапных нападений со стороны доминаторов. Наша разработка взаимодействует напрямую с ГЗП, значительно усиливая защитное поле в предполагаемом месте удара на короткий срок. Это позволяет в 50% случаев поглотить весь входящий урон, до пяти раз в день. <br>Однако, усилитель способен предотвратить только малый и средний ущерб, а при получении значительного устройство перезапускается, чтобы не повредить генератор защитного поля.<br><br>Установка Точечного усилителя поля будет стоить вам <0> cr. Будем устанавливать?
         8=Нет, в данный момент меня это не интересует
         9=Пожалуй, как раз кстати - хоть иногда буду чувствовать себя в безопасности!
+        12=Установить абсорбер на 
+        13=Установить абсорбер на свой корабль
+    }
+}
+Items ^{
+    CustomCountables ^{
+        ShuDefence_AbsorberWeight ^{
+            Name=
+            Text=
+            UnitSize=1
+        }
     }
 }
 ShipInfo ^{
@@ -154,30 +172,43 @@ ShipInfo ^{
                 Icon=550
                 Name=Абсорбер
                 OnActCode ^{
-                    01=int charge=0;
-                    02=dword info=CurInfo();
-                    03=dword ship=ScriptItemActShip();
-                    04=int i=ShipCustomShipInfoData(0,info,1);
-                    05=if(ShipOwner(ship)==5 && !ShipSubType(ship)) charge=4;
-                    06=else charge=1;
-                    07=if(ScriptItemActionType(t_OnStep,11) && i<30) ShipCustomShipInfoData(0,info,1,i+charge);
-                    08=if(i<30) exit;
-                    09=if(i>30) ShipCustomShipInfoData(0,info,1,30);
-                    10=if(ScriptItemActionType(t_OnTakingDamageMi))
-                    11 ^{
-                        01=if(ScriptItemActParam()<120) exit;
-                        02=else
-                        03 ^{
-                            01=ScriptItemActParam(ScriptItemActParam()/5);
-                            02=ShipCustomShipInfoData(0,info,1,0);
-                        }
+                    01=dword ship=ScriptItemActShip();
+                    02=dword hull=ShipEqInSlot(ship,t_Hull);
+                    02a=dword next_hull=0;
+                    03=if(ScriptItemActionType(t_OnPlayerChangeHull)) next_hull=ScriptItemActObject1();
+                    03a=if(next_hull) hull=next_hull;
+                    04=int bonus=FindBonusByNameInCfg('ShuDefence_Absorber');
+                    05=int count=0;
+                    06=if(hull) count=ItemExtraSpecialsCountByType(hull,bonus);
+                    06a=if(!ScriptItemActionType(t_OnStep,11)) RunFunctionFromScript('Mod_ShuDefence','SyncAbsorberWeight',ship,next_hull);
+                    07=dword info=CurInfo();
+                    08=if(!count)
+                    08a ^{
+                        01=ShipCustomShipInfoDescription(ship,'Absorber','NoShow');
+                        02=exit;
                     }
+                    09=ShipCustomShipInfoDescription(ship,'Absorber',CT('ShipInfo.AddInfo.CustomInfos.Absorber.Description'));
+                    10=int charge=count-1;
+                    11=if(ScriptItemActionType(t_OnStep,11) && charge<30)
+                    12 ^{
+                        01=int gain=1;
+                        02=if(ShipOwner(ship)==5 && !ShipSubType(ship)) gain=4;
+                        03=if(charge+gain>30) gain=30-charge;
+                        04=ItemExtraSpecialsAddByType(hull,bonus,gain);
+                        05=charge=charge+gain;
+                    }
+                    13=ShipCustomShipInfoData(0,info,1,charge);
+                    14=if(charge<30 || !ScriptItemActionType(t_OnTakingDamageMi)) exit;
+                    15=if(ScriptItemActParam()<120) exit;
+                    16=ScriptItemActParam(ScriptItemActParam()/5);
+                    17=ItemExtraSpecialsDeleteByType(hull,bonus,charge);
+                    18=ShipCustomShipInfoData(0,info,1,0);
                 }
-                OnActCodeTypes=t_OnStep,t_OnTakingDamageMi
+                OnActCodeTypes=t_OnStep,t_OnTakingDamageMi,t_OnPlayerChangeHull,t_OnEnteringForm,t_OnReEnteringForm
                 OnActStepTypes=11
             }
             ECM ^{
-                Description=Мощное устройство, рассеивающее тепловой эффект от любого повреждения обшивке корабля с вероятностью 50%. При рассеивании теряется заряд, что довольно логично. При получении более <clr>75<clrEnd> единиц урона <clr>одномоментно<clrEnd> проводит аварийную перезагрузки во избежание поломки от перегрева, в процессе цего теряет все накопленные заряды. <br>Заряд: <Data1>/5 ед.
+                Description=Мощное устройство, рассеивающее тепловой эффект от любого повреждения обшивки корабля с вероятностью 50%. При рассеивании теряется заряд, что довольно логично. При получении более <clr>75<clrEnd> единиц урона <clr>одномоментно<clrEnd> проводит аварийную перезагрузку во избежание поломки от перегрева, в процессе чего теряет все накопленные заряды. <br>Заряд: <Data1>/5 ед.
                 Icon=552
                 Name=Точечный усилитель поля
                 OnActCode ^{

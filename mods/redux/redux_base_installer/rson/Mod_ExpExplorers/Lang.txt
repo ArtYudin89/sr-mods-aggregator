@@ -73,7 +73,7 @@ Script ^{
         PirateAgree=Замётано, босс, по части "дырок" я специалист видный, хе-хе! Буду ждать у входа.
         PirateDisagree=Не, сорян, босс, но на сканерах чё-то какая-то муть с этой "дыркой" творится. Не хочу на своей шкуре проверять, что там конкретно в ней не так.
         PirateDisagreeLowHP=Слушай, ну мне вот вообще сейчас не в мазу в эту дыру соваться, смекаешь? Корабль того и гляди пополам треснет!
-        PlayerCoalAsk=Ей, видишь вон ту "чёрную дыру"? Давай-ка бросай все свои дела и дуй в неё вместе со мной
+        PlayerCoalAsk=Эй, видишь вон ту "чёрную дыру"? Давай-ка бросай все свои дела и дуй в неё вместе со мной
         PlayerCoalDisagree=Эх ты, а ещё напарничек называется!
         PlayerPirateAsk=Браток, а подсоби-ка мне вон ту "чёрную дыру" обшмонать, а?
         PlayerPirateDisagree=Чё?! Зассал? Тоже мне пират космический, блин!
@@ -199,12 +199,12 @@ ShipInfo ^{
                                     }
                                     22=int max_arts_types = ArrayDim(GgiveArtsArray) - 1;
                                     23=dword TrndArt = 0;
-                                    24=int TrndCount = ShipFindCustomShipInfoByType(ship, 'TrancNPCOwnerInfo');
-                                    25=if(~TrndCount)
+                                    24=int TrndInfo = ShipFindCustomShipInfoByType(ship, 'TrancNPCOwnerInfo'); int TrndCount = 0;
+                                    25=if(~TrndInfo)
                                     26 ^{
                                         01=if(RndObject(1, 100, ship) <= 15)
                                         02 ^{
-                                            01=if(ShipCustomShipInfoData(ship, TrndCount, 3) < 6)
+                                            01=if(ShipCustomShipInfoData(ship, TrndInfo, 3) < 6)
                                             02 ^{
                                                 01=TrndArt = CreateArt(t_ArtefactTranclucator, 6);
                                                 02=if(ShipFreeSpace(ship) >= ItemSize(TrndArt))
@@ -231,10 +231,7 @@ ShipInfo ^{
                                         02=else TrndArt = RndObject(1, 27, ship);
                                         03=if(TrndArt <= 27)
                                         04 ^{
-                                            01=if(GgiveArtsArray[TrndArt] != ItemType(Tequip1)) break;
-                                            02=else if(GgiveArtsArray[TrndArt] != ItemType(Tequip2)) break;
-                                            03=else if(GgiveArtsArray[TrndArt] != ItemType(Tequip3)) break;
-                                            04=else if(GgiveArtsArray[TrndArt] != ItemType(Tequip4)) break;
+                                            01=if(GgiveArtsArray[TrndArt] != ItemType(Tequip1) && GgiveArtsArray[TrndArt] != ItemType(Tequip2) && GgiveArtsArray[TrndArt] != ItemType(Tequip3) && GgiveArtsArray[TrndArt] != ItemType(Tequip4)) break;
                                             05=else
                                             06 ^{
                                                 01=TrndArt = 0;
@@ -256,10 +253,7 @@ ShipInfo ^{
                                         }
                                         05=else
                                         06 ^{
-                                            01=if(GgiveArtsArray[TrndArt] != EquipmentImageName(Tequip1)) break;
-                                            02=else if(GgiveArtsArray[TrndArt] != EquipmentImageName(Tequip2)) break;
-                                            03=else if(GgiveArtsArray[TrndArt] != EquipmentImageName(Tequip3)) break;
-                                            04=else if(GgiveArtsArray[TrndArt] != EquipmentImageName(Tequip4)) break;
+                                            01=if(GgiveArtsArray[TrndArt] != EquipmentImageName(Tequip1) && GgiveArtsArray[TrndArt] != EquipmentImageName(Tequip2) && GgiveArtsArray[TrndArt] != EquipmentImageName(Tequip3) && GgiveArtsArray[TrndArt] != EquipmentImageName(Tequip4)) break;
                                             05=else
                                             06 ^{
                                                 01=TrndArt = 0;
@@ -509,7 +503,11 @@ ShipInfo ^{
                                     }
                                     03=if(ShipStar(cur_ship) == unload_target_star)
                                     03 ^{
-                                        01=OrderLanding(cur_ship, target_place);
+                                        01=if(ShipInNormalSpace(cur_ship)) OrderLanding(cur_ship, target_place);
+                                        02=else if(!ShipInHyperSpace(cur_ship))
+                                        02 ^{
+                                            01=if(GetShipPlanet(cur_ship) != target_place && GetShipRuins(cur_ship) != target_place) OrderTakeOff(cur_ship);
+                                        }
                                     }
                                     04=else if(ShipTypeN(cur_ship) != t_Tranclucator || ShipType(cur_ship) != 'Tranclucator')
                                     04 ^{
@@ -586,12 +584,13 @@ ShipInfo ^{
                         02 ^{
                             01=if(!ShipInNormalSpace(cur_ship))
                             01 ^{
-                                01=target_place = GetShipPlanet(cur_ship);
-                                02=if(!target_place) target_place = GetShipRuins(cur_ship);
-                                03=if(Id(target_place) == int(ShipCustomShipInfoTextData(0, cur_info, 1)))
-                                03 ^{
+                                01=target_place = GetShipRuins(cur_ship);
+                                02=if(!target_place) target_place = GetShipPlanet(cur_ship);
+                                03=else if(Id(target_place) != int(ShipCustomShipInfoTextData(0, cur_info, 1))) target_place = GetShipPlanet(cur_ship);
+                                04=if(Id(target_place) == int(ShipCustomShipInfoTextData(0, cur_info, 1)))
+                                04 ^{
                                     01=ShipRefuel(cur_ship);
-                                    02=ItemDurability(ShipEqInSlot(cur_ship, t_Engine), max(ItemDurability(ShipEqInSlot(cur_ship, t_Engine), 66)));
+                                    02=ItemDurability(ShipEqInSlot(cur_ship, t_Engine), max(ItemDurability(ShipEqInSlot(cur_ship, t_Engine)), 66));
                                     03=bon = FindBonusByNameInCfg('ExpExplorers_TransportedItem');
                                     04=for(i = 0; i <= t_Narcotics; i = i + 1)
                                     04 ^{
@@ -717,7 +716,7 @@ ShipInfo ^{
                                                 04 ^{
                                                     01=forNextRank = CT('RankScientific.1.BlackHolesCount');
                                                     02=forNextRank = forNextRank - countBH;
-                                                    03=ShipCustomShipInfoTextData(ship, explorer_info, 2, round(0.5 * forNextRank));
+                                                    03=ShipCustomShipInfoTextData(ship, explorer_info, 2, forNextRank);
                                                 }
                                                 05=while((countBH - CT('RankScientific.' + cur_rank + '.BlackHolesCount') >= forNextRank) && (ShipCustomShipInfoTextData(ship, explorer_info, 2) != 'NoRank'))
                                                 06 ^{
@@ -727,7 +726,7 @@ ShipInfo ^{
                                                     04 ^{
                                                         01=forNextRank = CT('RankScientific.' + (cur_rank + 1) + '.BlackHolesCount');
                                                         02=forNextRank = forNextRank - countBH;
-                                                        03=ShipCustomShipInfoTextData(ship, explorer_info, 2, forNextRank);
+                                                        03=ShipCustomShipInfoTextData(ship, explorer_info, 2, round(0.5 * forNextRank));
                                                     }
                                                     05=else ShipCustomShipInfoTextData(ship, explorer_info, 2, 'NoRank');
                                                 }

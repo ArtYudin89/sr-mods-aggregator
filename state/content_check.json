@@ -49,5 +49,16 @@
     "sha256": "1a5a07e1fc5929c3332af1a9a8dae426b6a6179f597c56b7efbbb92f9e4f3624",
     "findings": [],
     "checked_at": "2026-11-02T18:18:37Z"
+  },
+  "redux_base_installer": {
+    "sha256": "530c5b2bbd120f85f956f4d2ce5ac7f19b9a4895995aca6af62289bf4c308dc2",
+    "findings": [
+      {
+        "file": "{app}/Mods/Den/Den_DatVersion/DenDatVersion_2.1.2500/CFG/CacheData.dat",
+        "rule": "cache-wrong-kind",
+        "message": "упакован ключом Main.dat, а не CacheData: движок считает его пустым, ключи мода пропадут, новая игра не построится"
+      }
+    ],
+    "checked_at": "2026-11-28T13:25:44Z"
   }
 }
