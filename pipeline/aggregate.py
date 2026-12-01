@@ -32,6 +32,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
@@ -148,6 +149,7 @@ def unit_source(unit):
 # файла — отпечаток без скачивания, как у папки GDrive, и проверка скачанного.
 #   kind 'file'   — под маски должен подойти ровно один файл (архив или установщик);
 #   kind 'folder' — все подошедшие файлы в cache/<имя>.folder (установщик Inno с томами .bin).
+#   overlay      — по архиву на маску, первая обязательна, порядок масок задаёт слои.
 
 _GH_RELEASE_RE = re.compile(r'github\.com/([\w.-]+/[\w.-]+)/releases/tag/([^/?#\s]+)')
 _GH_RELEASES = {}            # (repo, tag) -> JSON релиза, на один прогон
@@ -203,16 +205,21 @@ def _gh_bad_name(name):
             or name.split('.')[0].upper() in _WIN_RESERVED or name.rstrip(' .') != name)
 
 
-def gh_release_assets(unit, release=None):
+def gh_release_assets(unit, release=None, *, log_missing_layers=False):
     """Файлы релиза юнита под маски `assets` (нет масок — все) минус `assets_exclude`,
-    по имени. Файлы, заливка которых не закончена, не берём. Имя с путём или имя
-    устройства Windows, два имени, различающиеся только регистром, — ошибка."""
+    по имени или в порядке слоёв для `overlay`. Файлы с незаконченной заливкой
+    не берём. Имя с путём или имя устройства Windows, два имени, различающиеся
+    только регистром, — ошибка."""
     ref = gh_release_ref(unit.get('github_release'))
     if not ref:
         raise ValueError(f'не распознан релиз: {unit.get("github_release")!r} '
                          f'(нужно https://github.com/<owner>/<repo>/releases/tag/<tag>)')
     rel = release if release is not None else _gh_release_json(*ref)
-    inc = unit.get('assets') or ['*']
+    overlay = unit.get('overlay')
+    inc = unit.get('assets')
+    if overlay and (not isinstance(inc, list) or not inc):
+        raise ValueError(f'{unit.get("name")}: overlay требует непустой список assets')
+    inc = inc or ['*']
     exc = unit.get('assets_exclude') or []
     if not all(isinstance(p, str) for p in list(inc) + list(exc)):
         raise ValueError(f'{unit.get("name")}: маски assets / assets_exclude — строки')
@@ -227,13 +234,39 @@ def gh_release_assets(unit, release=None):
             raise ValueError(f'имя файла релиза не годится для cache/: {name!r}')
         seen.add(name.lower())
         out.append(a)
-    return sorted(out, key=lambda a: a['name'])
+    if not overlay:
+        return sorted(out, key=lambda a: a['name'])
+    layers = []
+    for index, mask in enumerate(inc):
+        matches = [a for a in out if _gh_match(a['name'], [mask])]
+        if len(matches) > 1 or (index == 0 and not matches):
+            expected = 'ровно один файл' if index == 0 else 'не более одного файла'
+            names = ', '.join(a['name'] for a in matches) or 'нет файлов'
+            raise RuntimeError(f'{unit["name"]}: слой {mask!r}: {names}; нужен {expected}')
+        if not matches and log_missing_layers:
+            print(f'    релиз: слой {mask!r} отсутствует, пропускаю')
+        layers.extend(matches)
+    return layers
 
 
 def _gh_asset_sig(assets):
     parts = [f"{a['name']}|{a.get('size')}|{a.get('digest') or a.get('updated_at') or ''}"
              for a in assets]
     return hashlib.sha256('\n'.join(parts).encode('utf-8')).hexdigest()
+
+
+def _gh_cached_overlay(unit, folder, *, log_missing_layers=False):
+    """Применить те же правила выбора к файлам кэша без запроса к GitHub."""
+    cached = {'assets': [{'name': p.name} for p in folder.iterdir() if p.is_file()]}
+    return gh_release_assets(unit, cached, log_missing_layers=log_missing_layers)
+
+
+def _gh_overlay_digest(folder, assets):
+    """Отпечаток байтов архивов в порядке наложения, в том числе при --no-download."""
+    paths = (folder / a['name'] for a in assets)
+    return _gh_asset_sig([{'name': p.name, 'size': p.stat().st_size,
+                           'digest': 'sha256:' + sha256_file(p)}
+                          for p in paths])
 
 
 def _gh_asset_ok(path, asset, fresh=False):
@@ -267,19 +300,23 @@ def _gh_fetch_asset(asset, dest):
 def download_gh_release(unit, no_download):
     """Скачать файлы релиза юнита в cache/. Возвращает (path, digest), как download()."""
     name = unit['name']
-    folder = unit.get('kind') == 'folder'
+    overlay = unit.get('overlay')
+    folder = overlay or unit.get('kind') == 'folder'
     if no_download:
         if folder:
             d = CACHE / f'{name}.folder'
             if not d.exists():
                 raise FileNotFoundError(f'--no-download, нет cache/{name}.folder')
+            if overlay:
+                assets = _gh_cached_overlay(unit, d, log_missing_layers=True)
+                return d, _gh_overlay_digest(d, assets)
             return d, dir_hash(d)
         cached = [p for p in CACHE.glob(f'{name}.*')
                   if p.suffix not in ('.part', '.folder')]
         if not cached:
             raise FileNotFoundError(f'--no-download, нет cache/{name}.*')
         return cached[0], sha256_file(cached[0])
-    assets = gh_release_assets(unit)
+    assets = gh_release_assets(unit, log_missing_layers=True)
     masks = unit.get('assets') or ['*']
     if not assets:
         raise RuntimeError(f'в релизе {unit["github_release"]} нет файлов под маски {masks}')
@@ -307,6 +344,8 @@ def download_gh_release(unit, no_download):
             continue
         print(f'    релиз: {a["name"]} ({human(a.get("size") or 0)})')
         _gh_fetch_asset(a, target)
+    if overlay:
+        return out, _gh_overlay_digest(out, assets)
     return out, dir_hash(out)
 
 
@@ -566,6 +605,8 @@ def download(unit, no_download, rclone_remote='gdrive'):
     is_folder = unit.get('kind') == 'folder'
     if unit.get('github_release'):
         return download_gh_release(unit, no_download)
+    if unit.get('overlay'):
+        raise ValueError(f'{name}: overlay требует github_release')
     if is_folder or unit.get('access') == 'shared':
         return download_rclone(unit, rclone_remote, no_download)
 
@@ -852,6 +893,33 @@ def extract(archive, dest, include=None, exclude=None):
                 print(f'    [warn] вложенный архив не распакован: {arc.name} ({e})')
                 arc.unlink(missing_ok=True)
     return dest
+
+
+def extract_overlay(archives, dest, include=None, exclude=None):
+    """Распаковать архивы по очереди в одно дерево, сохраняя даты файлов из архивов."""
+    if dest.exists():
+        shutil.rmtree(dest)
+    dest.mkdir(parents=True)
+    with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
+        layer = Path(tmp) / 'layer'
+        for archive in archives:
+            extract(archive, layer, include, exclude)
+            for entry in layer.rglob('*'):
+                target = dest / entry.relative_to(layer)
+                # Путь мог сменить тип между слоями.
+                if entry.is_file() and target.is_dir():
+                    shutil.rmtree(target)
+                elif entry.is_dir() and target.is_file():
+                    target.unlink()
+            shutil.copytree(layer, dest, dirs_exist_ok=True)
+    return dest
+
+
+def _extract_unit(unit, archive, dest, include=None, exclude=None):
+    if unit.get('overlay'):
+        assets = _gh_cached_overlay(unit, archive)
+        return extract_overlay([archive / a['name'] for a in assets], dest, include, exclude)
+    return extract(archive, dest, include, exclude)
 
 
 def _safe_zip_target(dest, name):
@@ -1169,7 +1237,7 @@ def build_asset_track(cfg, units, do_upload, repo_slug, fetch=False, lean=False,
             total_new += len(need); total_bytes += nbytes
             continue
 
-        arc = _cached_archive(name, unit.get('kind'))
+        arc = _cached_archive(name, 'folder' if unit.get('overlay') else unit.get('kind'))
         if not arc:
             if not unit_source(unit):
                 print(f'  {name}: разовая выкладка — архива нет в cache/, скачать его '
@@ -1191,7 +1259,7 @@ def build_asset_track(cfg, units, do_upload, repo_slug, fetch=False, lean=False,
                 record_failure(name, 'ассеты: скачивание', e)
                 continue
         try:
-            ext = extract(arc, ex_tmp)
+            ext = _extract_unit(unit, arc, ex_tmp)
         except Exception as e:
             record_failure(name, 'ассеты: распаковка', e)
             if lean:
@@ -2749,8 +2817,8 @@ def main():
 
         # Изоляция: сбой/таймаут на одном юните не должен ронять весь прогон.
         try:
-            extracted = extract(archive, EXTRACT / name, unit.get('include'),
-                                unit.get('exclude'))
+            extracted = _extract_unit(unit, archive, EXTRACT / name, unit.get('include'),
+                                      unit.get('exclude'))
             _remove_excluded_mod_files(extracted, _excluded_mod_ids(cfg))
             _inject_notices(extracted)
             # По живой распаковке: здесь все файлы, и крупные, что уйдут только на HF.

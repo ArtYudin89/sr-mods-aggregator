@@ -57,8 +57,7 @@
   ],
   "github_release_ignore": {
     "cheniska/Space-Rangers-Mods@redux": ["Universe_Redux_1.6_Fixes_*"],
-    "cheniska/Space-Rangers-Mods@reflection": ["Reflection_1.8*_Fixes*"],
-    "cheniska/Space-Rangers-Mods@solar": ["Solar_Fixes*"]
+    "cheniska/Space-Rangers-Mods@reflection": ["Reflection_1.8*_Fixes*"]
   },
   "units": [
     {
@@ -447,11 +446,12 @@
       "load_order": 20,
       "known_version": "2026-11-27",
       "github_release": "https://github.com/cheniska/Space-Rangers-Mods/releases/tag/solar",
-      "assets": ["Solar_Release_*.zip"],
+      "assets": ["Solar_Release_*.zip", "Solar_Fixes*.zip"],
+      "overlay": true,
       "kind": "file",
       "enabled": true,
       "addon": true,
-      "note": "С 27.11.2026 — релиз GitHub @Chenis_ka (тег solar), до этого папка на GDrive. Пак везёт свой Rangers.exe и загрузчик XenoNative (dsound.dll, XenoCore.dll, XenoNative/) — addon: в установку сборки не входит, его файлы игры лаунчер кладёт поверх сборки. Накопительные фиксы Solar_Fixes.zip (с 30.11.2026: Rangers.exe, SolEngine, правки 4 модов; распаковываются поверх релиза) пока в github_release_ignore: отдельный юнит fixes к addon лаунчер ставит без связи с Solar, а корневые файлы при свёртке отсекаются — нужно наложение архивов в одном юните (проверка Codex 01.12, Пульт SR-114)."
+      "note": "С 27.11.2026 — релиз GitHub @Chenis_ka (тег solar), до этого папка на GDrive. Пак везёт загрузчик XenoNative (dsound.dll, XenoCore.dll, XenoNative/) — addon: в установку сборки не входит, его файлы игры лаунчер кладёт поверх сборки. С 01.12.2026 накопительные фиксы Solar_Fixes.zip накладываются поверх релиза режимом overlay; свой Rangers.exe с 27.11 приходит только в фиксах."
     },
     {
       "name": "yartmods_redux",
