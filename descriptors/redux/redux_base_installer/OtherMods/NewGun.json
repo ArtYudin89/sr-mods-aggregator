@@ -8,8 +8,8 @@
   "section": "Прочие моды",
   "priority": "1",
   "description": "Добавляет в игру новое орудие\n(Мод можно подключать/отключать в течение партии)",
-  "full_description": "-Новое орудие - меонный плазмомёт - мощное оружие ближнего боя, выпускающее волну плазмы вокруг корабля",
-  "version": "5d8f212bffae2e90",
+  "full_description": "-Новое орудие - меонный плазмомёт - мощное оружие ближнего боя, выпускающее волну плазмы вокруг корабля\n-Изменён Атомный визион: помимо энергетического урона ионизирует и корродирует обшивку, усиленно разрушает оборудование и блокирует дроида цели\nУрон растёт с уровнем сильнее (до x2.05 вместо x1.40), дальность 300 вместо 320, цена выше (коэффициент 35 вместо 25), эффективность добычи 15 вместо 6",
+  "version": "0e5554e65226426f",
   "depends": [],
   "conflicts": [
     "ExpGuns",
@@ -17,21 +17,25 @@
   ],
   "chunk_index_url": "https://huggingface.co/datasets/Artyudin/sr-mods-assets/resolve/main/asset_index.json",
   "cosmetic": [
-    "OtherMods/NewGun/CFG/CacheData.dat",
-    "OtherMods/NewGun/CFG/Rus/Lang.dat"
+    "OtherMods/NewGun/CFG/CacheData.dat"
   ],
-  "mtime": 1792111090,
+  "mtime": 1795275344,
   "files": {
     "code": {
+      "{app}/Mods/OtherMods/NewGun/INSTALL.TXT": {
+        "sha256": "0195e2b381931482178b9638e96598db7c15c1fdeec84ef0bd39093b7b4d6665",
+        "size": 144,
+        "mtime": 1795275344
+      },
       "{app}/Mods/OtherMods/NewGun/ModuleInfo.txt": {
         "sha256": "4339cad5f0bf5fa07d32fa515ad6687bc9b315f626efa1f8d1099a9c43c6d1f5",
         "size": 2294,
-        "mtime": 1790545104
+        "mtime": 1769887776
       },
       "{app}/Mods/OtherMods/NewGun/CFG/CacheData.dat": {
         "sha256": "6fb45594a1c4b760c1bc7d60c07f431a460289efbfada8065f637d152185f843",
         "size": 402,
-        "mtime": 1790543636
+        "mtime": 1769887728
       },
       "{app}/Mods/OtherMods/NewGun/CFG/Main.dat": {
         "sha256": "3c62ee8913c20a37978847e64e9597b530b85338bc827378e040cffe1836e14f",
@@ -41,124 +45,24 @@
       "{app}/Mods/OtherMods/NewGun/CFG/Eng/Lang.dat": {
         "sha256": "deaa07c23b3983fd7704d0acec554329aee8c2b6a1bb7ade4c5d2bfc34d5ffea",
         "size": 4462,
-        "mtime": 1792111090
+        "mtime": 1724722452
       },
       "{app}/Mods/OtherMods/NewGun/CFG/Rus/Lang.dat": {
         "sha256": "f7541b50db2f35177a4b166ba661e8493aabdfa823a32f963c4298e5f67b1894",
         "size": 4905,
-        "mtime": 1790703366
-      },
-      "{app}/Mods/OtherMods/NewGun/CFG/Rus/Lang.txt": {
-        "sha256": "28a6055f2060995b0c9e311dde81314a799ccb4c02ca7393c04b5a6fb180053e",
-        "size": 13865,
-        "mtime": 1775664432
+        "mtime": 1775664896
       },
       "{app}/Mods/OtherMods/NewGun/DATA/Script/Mod_NewGun.scr": {
         "sha256": "12744acd729ed01db9d808e8c7cdd884d16d65e2e2f84910e73680e728db86fe",
         "size": 6643,
-        "mtime": 1791386196
+        "mtime": 1731101122
       }
     },
     "assets": {
-      "{app}/Mods/OtherMods/NewGun/DATA/Effects/MeonPlasmathrower_Colada_Shot.gai": {
-        "sha256": "b283b5f3c9f06c6ce65545962944cc9bc5a33fd02f1e6fad582c9069f896f790",
-        "size": 1408739,
-        "mtime": 1768409124
-      },
-      "{app}/Mods/OtherMods/NewGun/DATA/Effects/MeonPlasmathrower_Corruptor_Shot.gai": {
-        "sha256": "08f489a654890d85549d0dddfb7a2ebe1f6d2c9f2299a30dc177cc6baa7a7f3f",
-        "size": 1408739,
-        "mtime": 1768409124
-      },
-      "{app}/Mods/OtherMods/NewGun/DATA/Effects/MeonPlasmathrower_Difrod_Shot.gai": {
-        "sha256": "4f80157afd19a8b73e9adc5a17c67a20cacf961d6ef247e4a081abe86a89e6aa",
-        "size": 1408739,
-        "mtime": 1768409032
-      },
-      "{app}/Mods/OtherMods/NewGun/DATA/Effects/MeonPlasmathrower_Electro_Shot.gai": {
-        "sha256": "1ccc97fed2b28cc1a6da7a89f464bc4dedd90ed34da0f937479f392ca7f3f42e",
-        "size": 1408739,
-        "mtime": 1768409124
-      },
-      "{app}/Mods/OtherMods/NewGun/DATA/Effects/MeonPlasmathrower_Grinch_Shot.gai": {
-        "sha256": "d105a65feddd3bb18877fb1d11e92e22846a22791a6cfff8c609278b1e13f183",
-        "size": 2217194,
-        "mtime": 1650803652
-      },
-      "{app}/Mods/OtherMods/NewGun/DATA/Effects/MeonPlasmathrower_Plasmaroll_Shot.gai": {
-        "sha256": "a503b918ac6744964eb956c74a784187d50497c11cb8522193fa6d014b061dc2",
-        "size": 1408739,
-        "mtime": 1768409124
-      },
-      "{app}/Mods/OtherMods/NewGun/DATA/Effects/MeonPlasmathrower_Shot.gai": {
-        "sha256": "5226ede0e2917317bce9ffaf841326ead8ed5822c3841dc79c5a3a7ffa6bc0ee",
-        "size": 2217194,
-        "mtime": 1650800968
-      },
-      "{app}/Mods/OtherMods/NewGun/DATA/Effects/MeonPlasmathrower_Stealermein_Shot.gai": {
-        "sha256": "68f4163e272304be7c1a5b312a6065ef51ea94dbf5545614ed38072c580f83a3",
-        "size": 1136646,
-        "mtime": 1768409476
-      },
-      "{app}/Mods/OtherMods/NewGun/DATA/Items/MeonPlasmathrower_anim.gai": {
-        "sha256": "b116b2298e65a8e323693eb1da70cde32b0b8cf27b354f82ce47f1fda9ec7396",
-        "size": 687300,
-        "mtime": 1650161842
-      },
-      "{app}/Mods/OtherMods/NewGun/DATA/Items/MeonPlasmathrower_Grinch_anim.gai": {
-        "sha256": "c866c375d619b8c6527a887b3d3d43c49a857e6d20b261b6c2ca751a29630c7a",
-        "size": 746303,
-        "mtime": 1650799672
-      },
-      "{app}/Mods/OtherMods/NewGun/DATA/Items/MeonPlasmathrower_Grinch_pic.gi": {
-        "sha256": "451f4916fce798bc8be92dcb9feb7562b4b6b8b567983f1582ab25e07eba10d9",
-        "size": 6268,
-        "mtime": 1650799648
-      },
-      "{app}/Mods/OtherMods/NewGun/DATA/Items/MeonPlasmathrower_Grinch_pic_small.gi": {
-        "sha256": "0ed2b0d9397b4e4f9e2c17bff9d062560ea0943fba4633f89079c453872e176b",
-        "size": 2242,
-        "mtime": 1650799716
-      },
-      "{app}/Mods/OtherMods/NewGun/DATA/Items/MeonPlasmathrower_pic.gi": {
-        "sha256": "2e88f42c47b076579b17c922abe1d811913c4207e28a41fe5c7ccd9456105e7d",
-        "size": 5781,
-        "mtime": 1650703288
-      },
-      "{app}/Mods/OtherMods/NewGun/DATA/Items/MeonPlasmathrower_pic_small.gi": {
-        "sha256": "816d3fe17f53123e1ae882d204a1c80fb844343d82cfa6c28d1247b8007713d7",
-        "size": 2005,
-        "mtime": 1650703288
-      },
-      "{app}/Mods/OtherMods/NewGun/DATA/Items/MeonPlasmathrower_Plasmaroll_anim.gai": {
-        "sha256": "4c7c1e254a666fe9b297eb69af3b86eb11972e25cb41ad544f322541e3102784",
-        "size": 800078,
-        "mtime": 1650187894
-      },
-      "{app}/Mods/OtherMods/NewGun/DATA/Items/MeonPlasmathrower_Plasmaroll_pic.gi": {
-        "sha256": "7488c3bb89177ed5b4dee9fe0f7894a56fab4e0e64c1e3233c5a49288c27df8d",
-        "size": 6345,
-        "mtime": 1650702998
-      },
-      "{app}/Mods/OtherMods/NewGun/DATA/Items/MeonPlasmathrower_Plasmaroll_pic_small.gi": {
-        "sha256": "c0317f9a8474300366d7b747e43114d718331673a0c30f76087947c5e06b9424",
-        "size": 2138,
-        "mtime": 1650703098
-      },
-      "{app}/Mods/OtherMods/NewGun/DATA/Sound/MeonPlasmathrower Original.wav": {
-        "sha256": "35452f3310e519edb5726063db8dfe005ddc093662e30bfb798fc0ec830d4e2a",
-        "size": 189164,
-        "mtime": 1650801648
-      },
-      "{app}/Mods/OtherMods/NewGun/DATA/Sound/MeonPlasmathrower.wav": {
-        "sha256": "94a7b119ac299f7abde372843273621457f4bf2b0c165aa94873f4be81e9e78f",
-        "size": 189164,
-        "mtime": 1650803268
-      },
-      "{app}/Mods/OtherMods/NewGun/DATA/Sound/MeonPlasmathrower_Grinch.wav": {
-        "sha256": "c3c84910c0af18c650d4a4a41cb5998d7e902541a5aa6bb8fe01493583167a20",
-        "size": 189164,
-        "mtime": 1650805846
+      "{app}/Mods/OtherMods/NewGun/NewGun_Resources.pkg": {
+        "sha256": "70746c8d65b339c2b0d7d3725a0344ec4599bb4f95ffdaeda8c1380843eeb062",
+        "size": 8772206,
+        "mtime": 1795275344
       }
     }
   },
