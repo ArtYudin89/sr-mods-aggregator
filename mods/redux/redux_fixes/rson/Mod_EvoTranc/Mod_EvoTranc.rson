@@ -449,14 +449,14 @@
                 },
                 {
                     "Type": "TDialogAnswer",
-                    "Name": "restart",
+                    "Name": "",
                     "Pos.x": 1080,
                     "Pos.y": 855,
                     "Parent": -1,
                     "#": 195,
                     "Msg": "",
                     "AMsg.Num": "39",
-                    "_orig_danswer": "DAnswer('restart~'+CT(\"Script.Mod_EvoTranc.937\"))"
+                    "_orig_danswer": "DAnswer(CT(\"Script.Mod_EvoTranc.937\"))"
                 },
                 {
                     "Type": "TDialogAnswer",
@@ -5564,7 +5564,7 @@
                     "#": 234,
                     "Code.Type": "Turn",
                     "Code": [
-                        "temp_int = GalaxyMoney(4);",
+                        "temp_int = GalaxyMoney(4) * 2;",
                         "DChange(38);",
                         "exit;"
                     ]
@@ -6367,10 +6367,22 @@
                 {
                     "Type": "Top",
                     "Name": "",
+                    "Pos.x": 430,
+                    "Pos.y": 735,
+                    "Parent": -1,
+                    "#": 274,
+                    "Code.Type": "Turn",
+                    "Code": [
+                        "DAdd(39);"
+                    ]
+                },
+                {
+                    "Type": "Top",
+                    "Name": "",
                     "Pos.x": -20,
                     "Pos.y": 805,
                     "Parent": -1,
-                    "#": 274,
+                    "#": 275,
                     "Code.Type": "Turn",
                     "Code": [
                         "Chameleon(cur_Tranc, 'Ship.TranclucatorRed');",
@@ -6388,7 +6400,7 @@
                     "Pos.x": 100,
                     "Pos.y": 805,
                     "Parent": -1,
-                    "#": 275,
+                    "#": 276,
                     "Code.Type": "Turn",
                     "Code": [
                         "Chameleon(cur_Tranc);",
@@ -6406,7 +6418,7 @@
                     "Pos.x": 220,
                     "Pos.y": 805,
                     "Parent": -1,
-                    "#": 276,
+                    "#": 277,
                     "Code.Type": "Turn",
                     "Code": [
                         "Chameleon(cur_Tranc, 'Ship.TranclucatorGreen');",
@@ -6424,7 +6436,7 @@
                     "Pos.x": 340,
                     "Pos.y": 805,
                     "Parent": -1,
-                    "#": 277,
+                    "#": 278,
                     "Code.Type": "Turn",
                     "Code": [
                         "Chameleon(cur_Tranc, 'Ship.TranclucatorBlue');",
@@ -6442,7 +6454,7 @@
                     "Pos.x": 460,
                     "Pos.y": 805,
                     "Parent": -1,
-                    "#": 278,
+                    "#": 279,
                     "Code.Type": "Turn",
                     "Code": [
                         "Chameleon(cur_Tranc, 'Ship.TranclucatorViolet');",
@@ -6460,7 +6472,7 @@
                     "Pos.x": 820,
                     "Pos.y": 805,
                     "Parent": -1,
-                    "#": 279,
+                    "#": 280,
                     "Code.Type": "Turn",
                     "Code": [
                         "Chameleon(cur_Tranc, 'Ship.TranclucatorWhite');",
@@ -6478,7 +6490,7 @@
                     "Pos.x": 940,
                     "Pos.y": 805,
                     "Parent": -1,
-                    "#": 280,
+                    "#": 281,
                     "Code.Type": "Turn",
                     "Code": [
                         "Chameleon(cur_Tranc, 'Ship.TranclucatorYellow');",
@@ -6496,7 +6508,7 @@
                     "Pos.x": 340,
                     "Pos.y": 830,
                     "Parent": -1,
-                    "#": 281,
+                    "#": 282,
                     "Code.Type": "Turn",
                     "Code": [
                         "for(i = 0; i < PlayerTranclucators(); i = i + 1)",
@@ -6521,7 +6533,7 @@
                     "Pos.x": 1180,
                     "Pos.y": 830,
                     "Parent": -1,
-                    "#": 282,
+                    "#": 283,
                     "Code.Type": "Turn",
                     "Code": [
                         "//Игрок решил раздать общий приказ на форсаж всем доступным транклюкаторам",
@@ -6546,7 +6558,7 @@
                     "Pos.x": 1300,
                     "Pos.y": 830,
                     "Parent": -1,
-                    "#": 283,
+                    "#": 284,
                     "Code.Type": "Turn",
                     "Code": [
                         "//Игрок решил раздать общий приказ на отключение форсажа всем доступным транклюкаторам",
@@ -6569,7 +6581,7 @@
                     "Pos.x": 1420,
                     "Pos.y": 830,
                     "Parent": -1,
-                    "#": 284,
+                    "#": 285,
                     "Code.Type": "Turn",
                     "Code": [
                         "Chameleon(cur_Tranc, 'Ship.TranclucatorOrange');",
@@ -6587,7 +6599,7 @@
                     "Pos.x": 1540,
                     "Pos.y": 830,
                     "Parent": -1,
-                    "#": 285,
+                    "#": 286,
                     "Code.Type": "Turn",
                     "Code": [
                         "Chameleon(cur_Tranc, 'Ship.TranclucatorBlack');",
@@ -6605,7 +6617,7 @@
                     "Pos.x": 1660,
                     "Pos.y": 830,
                     "Parent": -1,
-                    "#": 286,
+                    "#": 287,
                     "Code.Type": "Turn",
                     "Code": [
                         "Chameleon(cur_Tranc, 'Ship.TranclucatorBlack2');",
@@ -6623,7 +6635,7 @@
                     "Pos.x": -20,
                     "Pos.y": 855,
                     "Parent": -1,
-                    "#": 287,
+                    "#": 288,
                     "Code.Type": "Turn",
                     "Code": [
                         "Chameleon(cur_Tranc, 'Ship.TranclucatorCyan');",
@@ -6641,7 +6653,7 @@
                     "Pos.x": 100,
                     "Pos.y": 855,
                     "Parent": -1,
-                    "#": 288,
+                    "#": 289,
                     "Code.Type": "Turn",
                     "Code": [
                         "Chameleon(cur_Tranc, 'Ship.TranclucatorCyan2');",
@@ -6659,7 +6671,7 @@
                     "Pos.x": 220,
                     "Pos.y": 855,
                     "Parent": -1,
-                    "#": 289,
+                    "#": 290,
                     "Code.Type": "Turn",
                     "Code": [
                         "Chameleon(cur_Tranc, 'Ship.TranclucatorGray');",
@@ -6677,7 +6689,7 @@
                     "Pos.x": 340,
                     "Pos.y": 855,
                     "Parent": -1,
-                    "#": 290,
+                    "#": 291,
                     "Code.Type": "Turn",
                     "Code": [
                         "Chameleon(cur_Tranc, 'Ship.TranclucatorLightGreen');",
@@ -6695,7 +6707,7 @@
                     "Pos.x": 460,
                     "Pos.y": 855,
                     "Parent": -1,
-                    "#": 291,
+                    "#": 292,
                     "Code.Type": "Turn",
                     "Code": [
                         "Chameleon(cur_Tranc, 'Ship.TranclucatorPink');",
@@ -6713,7 +6725,7 @@
                     "Pos.x": 580,
                     "Pos.y": 855,
                     "Parent": -1,
-                    "#": 292,
+                    "#": 293,
                     "Code.Type": "Turn",
                     "Code": [
                         "Chameleon(cur_Tranc, 'Ship.TranclucatorPurple');",
@@ -6731,7 +6743,7 @@
                     "Pos.x": 940,
                     "Pos.y": 855,
                     "Parent": -1,
-                    "#": 293,
+                    "#": 294,
                     "Code.Type": "Turn",
                     "Code": [
                         "//Игрок решил раздать общий приказ на следование всем доступным транклюкаторам",
@@ -6747,10 +6759,23 @@
                 {
                     "Type": "Top",
                     "Name": "",
+                    "Pos.x": 1060,
+                    "Pos.y": 855,
+                    "Parent": -1,
+                    "#": 295,
+                    "Code.Type": "Turn",
+                    "Code": [
+                        "DChange(6);",
+                        "exit;"
+                    ]
+                },
+                {
+                    "Type": "Top",
+                    "Name": "",
                     "Pos.x": 1180,
                     "Pos.y": 855,
                     "Parent": -1,
-                    "#": 294,
+                    "#": 296,
                     "Code.Type": "Turn",
                     "Code": [
                         "ShipMoney(Player(),ShipMoney(Player())-temp_int);",
@@ -6758,7 +6783,7 @@
                         "if(ShipSkill(cur_Tranc,1) < 3) ShipSkill(cur_Tranc,1,3);",
                         "if(ShipSkill(cur_Tranc,2) < 6) ShipSkill(cur_Tranc,2,6);",
                         "",
-                        "Sound('Sound.Buy');",
+                        "Sound('Sound.Repair');",
                         "DChange(39);",
                         "exit;"
                     ]
@@ -8151,148 +8176,162 @@
         },
         {
             "Type": "TGraphLink",
-            "Begin": 156,
+            "Begin": 155,
             "End": 274,
             "Nom": 0,
             "Arrow": true
         },
         {
             "Type": "TGraphLink",
-            "Begin": 157,
+            "Begin": 156,
             "End": 275,
             "Nom": 0,
             "Arrow": true
         },
         {
             "Type": "TGraphLink",
-            "Begin": 158,
+            "Begin": 157,
             "End": 276,
             "Nom": 0,
             "Arrow": true
         },
         {
             "Type": "TGraphLink",
-            "Begin": 159,
+            "Begin": 158,
             "End": 277,
             "Nom": 0,
             "Arrow": true
         },
         {
             "Type": "TGraphLink",
-            "Begin": 160,
+            "Begin": 159,
             "End": 278,
             "Nom": 0,
             "Arrow": true
         },
         {
             "Type": "TGraphLink",
-            "Begin": 163,
+            "Begin": 160,
             "End": 279,
             "Nom": 0,
             "Arrow": true
         },
         {
             "Type": "TGraphLink",
-            "Begin": 164,
+            "Begin": 163,
             "End": 280,
             "Nom": 0,
             "Arrow": true
         },
         {
             "Type": "TGraphLink",
-            "Begin": 174,
+            "Begin": 164,
             "End": 281,
             "Nom": 0,
             "Arrow": true
         },
         {
             "Type": "TGraphLink",
-            "Begin": 181,
+            "Begin": 174,
             "End": 282,
             "Nom": 0,
             "Arrow": true
         },
         {
             "Type": "TGraphLink",
-            "Begin": 182,
+            "Begin": 181,
             "End": 283,
             "Nom": 0,
             "Arrow": true
         },
         {
             "Type": "TGraphLink",
-            "Begin": 183,
+            "Begin": 182,
             "End": 284,
             "Nom": 0,
             "Arrow": true
         },
         {
             "Type": "TGraphLink",
-            "Begin": 184,
+            "Begin": 183,
             "End": 285,
             "Nom": 0,
             "Arrow": true
         },
         {
             "Type": "TGraphLink",
-            "Begin": 185,
+            "Begin": 184,
             "End": 286,
             "Nom": 0,
             "Arrow": true
         },
         {
             "Type": "TGraphLink",
-            "Begin": 186,
+            "Begin": 185,
             "End": 287,
             "Nom": 0,
             "Arrow": true
         },
         {
             "Type": "TGraphLink",
-            "Begin": 187,
+            "Begin": 186,
             "End": 288,
             "Nom": 0,
             "Arrow": true
         },
         {
             "Type": "TGraphLink",
-            "Begin": 188,
+            "Begin": 187,
             "End": 289,
             "Nom": 0,
             "Arrow": true
         },
         {
             "Type": "TGraphLink",
-            "Begin": 189,
+            "Begin": 188,
             "End": 290,
             "Nom": 0,
             "Arrow": true
         },
         {
             "Type": "TGraphLink",
-            "Begin": 190,
+            "Begin": 189,
             "End": 291,
             "Nom": 0,
             "Arrow": true
         },
         {
             "Type": "TGraphLink",
-            "Begin": 191,
+            "Begin": 190,
             "End": 292,
             "Nom": 0,
             "Arrow": true
         },
         {
             "Type": "TGraphLink",
-            "Begin": 194,
+            "Begin": 191,
             "End": 293,
             "Nom": 0,
             "Arrow": true
         },
         {
             "Type": "TGraphLink",
-            "Begin": 196,
+            "Begin": 194,
             "End": 294,
+            "Nom": 0,
+            "Arrow": true
+        },
+        {
+            "Type": "TGraphLink",
+            "Begin": 195,
+            "End": 295,
+            "Nom": 0,
+            "Arrow": true
+        },
+        {
+            "Type": "TGraphLink",
+            "Begin": 196,
+            "End": 296,
             "Nom": 0,
             "Arrow": true
         },
