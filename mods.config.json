@@ -56,8 +56,10 @@
     "Reflection/RefGalamapUpgrade"
   ],
   "github_release_ignore": {
-    "cheniska/Space-Rangers-Mods@redux": ["Universe_Redux_1.6_Fixes_*"],
-    "cheniska/Space-Rangers-Mods@reflection": ["Reflection_1.8*_Fixes*"]
+    "cheniska/Space-Rangers-Mods@redux": ["Universe_Redux_1.6_Fixes_*", "Redux_Changelog_*.txt"],
+    "cheniska/Space-Rangers-Mods@reflection": ["Reflection_1.8*_Fixes*", "Reflection_Changelog_*.txt"],
+    "cheniska/Space-Rangers-Mods@community": ["Community_Changelog_*.txt"],
+    "cheniska/Space-Rangers-Mods@solar": ["Solar_Changelog_*.txt"]
   },
   "units": [
     {
@@ -82,10 +84,10 @@
       "load_order": 20,
       "known_version": "1.7.0",
       "github_release": "https://github.com/cheniska/Space-Rangers-Mods/releases/tag/redux",
-      "assets": ["Redux_Fixes_1.7.0_*.zip"],
+      "assets": ["Redux.1.7.*.fixes.zip"],
       "kind": "file",
       "enabled": true,
-      "note": "Накопительные фиксы под Redux 1.7.0 (с 30.11.2026, имя с хэшем меняется с каждым выпуском). Фиксы старой 1.6 лежат в том же релизе — в github_release_ignore."
+      "note": "Накопительные фиксы под Redux 1.7.x (с декабря 2026 имя файла Redux.1.7.x.fixes.zip; ранее было Redux_Fixes_1.7.0_<sha12>.zip). Фиксы старой 1.6 лежат в том же релизе — в github_release_ignore."
     },
     {
       "name": "original_installer",
@@ -127,9 +129,10 @@
       "role": "mod",
       "load_order": 60,
       "known_version": "",
-      "gdrive": "https://drive.google.com/drive/folders/1YWXkmJAjrEleI3GwCeafasnLB2-8AYJm",
+      "gdrive": "",
       "kind": "folder",
-      "enabled": true
+      "enabled": true,
+      "note": "Разовая выкладка с 08.12.2026: прежняя папка GDrive (1YWXkmJAjrEleI3GwCeafasnLB2-8AYJm) пуста — облако пропускает, моды сохранены в каталоге."
     },
     {
       "name": "solyanka_graphpak",
@@ -219,10 +222,10 @@
       "load_order": 140,
       "known_version": "1.9.0",
       "github_release": "https://github.com/cheniska/Space-Rangers-Mods/releases/tag/reflection",
-      "assets": ["Reflection_Fixes_1.9.0_*.zip"],
+      "assets": ["Reflection_Fixes.zip"],
       "kind": "file",
       "enabled": true,
-      "note": "Накопительные фиксы под Reflection 1.9.0 (с 30.11.2026, имя с хэшем меняется с каждым выпуском). Фиксы старой 1.8.19 — в github_release_ignore."
+      "note": "Накопительные фиксы под Reflection 1.9.0 (с декабря 2026 имя файла Reflection_Fixes.zip; ранее было Reflection_Fixes_1.9.0_<sha12>.zip). Фиксы старой 1.8.19 — в github_release_ignore."
     },
     {
       "name": "refmusic",
@@ -263,6 +266,20 @@
       "enabled": true
     },
     {
+      "name": "community_fixes",
+      "camp": "redux",
+      "display_name": "Community Mods — фиксы",
+      "role": "fixes",
+      "fix_parent": "community_mods",
+      "load_order": 155,
+      "known_version": "",
+      "github_release": "https://github.com/cheniska/Space-Rangers-Mods/releases/tag/community",
+      "assets": ["Community_Fixes.zip"],
+      "kind": "file",
+      "enabled": true,
+      "note": "Накопительные фиксы к Community Mods из релиза GitHub @Chenis_ka (с 03.12.2026)."
+    },
+    {
       "name": "northsouth_mods",
       "camp": "redux",
       "display_name": "NorthSouth Mods",
@@ -280,9 +297,10 @@
       "role": "pack",
       "load_order": 170,
       "known_version": "",
-      "gdrive": "https://drive.google.com/drive/folders/1Ghxigif_6Nu-xU8Oke-eDApQmvjpRfPF",
+      "gdrive": "",
       "kind": "folder",
-      "enabled": true
+      "enabled": true,
+      "note": "Разовая выкладка с 08.12.2026: прежняя папка GDrive (1Ghxigif_6Nu-xU8Oke-eDApQmvjpRfPF) пуста; 4 из 6 модов перенесены в community_mods, но MorphyGaalGovHD и SR1Faces остаются только здесь."
     },
     {
       "name": "universe_community",
@@ -421,10 +439,10 @@
       "role": "mod",
       "load_order": 80,
       "known_version": "",
-      "gdrive": "https://drive.google.com/file/d/1dw-ieUjzh6LGWj3ebqvXPRQGuE4XJV-N",
+      "gdrive": "",
       "kind": "file",
       "enabled": true,
-      "note": "FHD_PrologDe.rar — по умолчанию в сборках Redux и Universe (тот же файл продублирован юнитом fhd_prologde_universe)."
+      "note": "FHD_PrologDe.rar — разовая выкладка с 08.12.2026: прежний файл GDrive (1dw-ieUjzh6LGWj3ebqvXPRQGuE4XJV-N) удалён (404), моды сохранены в каталоге (тот же набор продублирован юнитом fhd_prologde_universe)."
     },
     {
       "name": "fhd_prologde_universe",
@@ -433,10 +451,10 @@
       "role": "mod",
       "load_order": 110,
       "known_version": "",
-      "gdrive": "https://drive.google.com/file/d/1dw-ieUjzh6LGWj3ebqvXPRQGuE4XJV-N",
+      "gdrive": "",
       "kind": "file",
       "enabled": true,
-      "note": "FHD_PrologDe.rar — по умолчанию в сборках Redux и Universe (тот же файл, что fhd_prologde_redux)."
+      "note": "FHD_PrologDe.rar — разовая выкладка с 08.12.2026: прежний файл GDrive (1dw-ieUjzh6LGWj3ebqvXPRQGuE4XJV-N) удалён (404), моды сохранены в каталоге (тот же набор, что fhd_prologde_redux)."
     },
     {
       "name": "solar",
@@ -444,14 +462,14 @@
       "display_name": "Solar (FC_Fan)",
       "role": "mod",
       "load_order": 20,
-      "known_version": "2026-11-27",
+      "known_version": "0.5",
       "github_release": "https://github.com/cheniska/Space-Rangers-Mods/releases/tag/solar",
-      "assets": ["Solar_Release_*.zip", "Solar_Fixes*.zip"],
-      "overlay": true,
+      "assets": ["Solar_Release_0.5_*.zip", "Solar_Fixes_0.5.*.zip"],
+      "overlay": "latest",
       "kind": "file",
       "enabled": true,
       "addon": true,
-      "note": "С 27.11.2026 — релиз GitHub @Chenis_ka (тег solar), до этого папка на GDrive. Пак везёт загрузчик XenoNative (dsound.dll, XenoCore.dll, XenoNative/) — addon: в установку сборки не входит, его файлы игры лаунчер кладёт поверх сборки. С 01.12.2026 накопительные фиксы Solar_Fixes.zip накладываются поверх релиза режимом overlay; свой Rangers.exe с 27.11 приходит только в фиксах."
+      "note": "С 27.11.2026 — релиз GitHub @Chenis_ka (тег solar), до этого папка на GDrive. Пак везёт загрузчик XenoNative (dsound.dll, XenoCore.dll, XenoNative/) — addon: в установку сборки не входит, его файлы игры лаунчер кладёт поверх сборки. Накопительные фиксы Solar_Fixes_0.5.x_*.zip накладываются поверх релиза 0.5 режимом overlay='latest' (берётся последний выпуск, прошлые версии в релизе не считаются «ничьими»); свой Rangers.exe приходит в фиксах."
     },
     {
       "name": "yartmods_redux",

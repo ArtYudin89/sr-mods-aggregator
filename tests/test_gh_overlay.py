@@ -127,3 +127,37 @@ class GithubOverlayTests(unittest.TestCase):
     def test_overlay_requires_github_release(self):
         with self.assertRaisesRegex(ValueError, 'overlay требует github_release'):
             aggregate.download(dict(self.unit, github_release=None), False)
+
+    def test_overlay_latest_picks_newest_version_and_claims_older(self):
+        unit = dict(self.unit, assets=['Solar_Release_0.5_*.zip', 'Solar_Fixes_0.5.*.zip'],
+                    overlay='latest')
+        self.release['assets'].clear()
+        self.add_archive('Solar_Release_0.5_2026-12-02.zip',
+                         {'Rangers.exe': b'base', 'Mods/Solar/keep.txt': b'keep'})
+        self.add_archive('Solar_Fixes_0.5.2_2026-12-02.zip',
+                         {'Rangers.exe': b'fix2', 'Mods/Solar/old.txt': b'old'})
+        self.add_archive('Solar_Fixes_0.5.10_2026-12-10.zip',
+                         {'Rangers.exe': b'fix10', 'Mods/Solar/new.txt': b'new'})
+        self.add_archive('Solar_Fixes_0.5.9_2026-12-09.zip',
+                         {'Rangers.exe': b'fix9'})
+        self.add_archive('Solar_Release_0.6_2026-12-20.zip', {})
+
+        archive, digest = aggregate.download(unit, False)
+        dest = aggregate._extract_unit(unit, archive, self.root / 'extracted_latest')
+        self.assertEqual(['Solar_Release_0.5_2026-12-02.zip', 'Solar_Fixes_0.5.10_2026-12-10.zip'],
+                         self.fetched)
+        self.assertEqual({'Rangers.exe': b'fix10', 'Mods/Solar/keep.txt': b'keep',
+                          'Mods/Solar/new.txt': b'new'},
+                         {p.relative_to(dest).as_posix(): p.read_bytes()
+                          for p in dest.rglob('*') if p.is_file()})
+        with patch.object(aggregate, '_gh_release_json', side_effect=AssertionError('offline')):
+            self.assertEqual((archive, digest), aggregate.download(unit, True))
+
+        unclaimed, errors = aggregate.gh_release_unclaimed({'units': [unit]})
+        self.assertEqual({'cheniska/Space-Rangers-Mods@solar': ['Solar_Release_0.6_2026-12-20.zip']},
+                         unclaimed)
+        self.assertEqual({}, errors)
+
+    def test_overlay_unknown_mode_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, 'неизвестный режим overlay'):
+            aggregate.gh_release_assets(dict(self.unit, overlay='invalid'))

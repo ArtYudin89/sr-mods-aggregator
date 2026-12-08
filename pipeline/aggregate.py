@@ -73,6 +73,7 @@ FIX_PARENT = {
     'redux_fixes': 'redux_base_installer',
     'original_fixes': 'original_installer',
     'reflection_fixes': 'reflection_installer',
+    'community_fixes': 'community_mods',
     'universe_fixes_130325': 'universe_community',
     'denmods_fix': 'denmods',
 }
@@ -149,7 +150,8 @@ def unit_source(unit):
 # файла — отпечаток без скачивания, как у папки GDrive, и проверка скачанного.
 #   kind 'file'   — под маски должен подойти ровно один файл (архив или установщик);
 #   kind 'folder' — все подошедшие файлы в cache/<имя>.folder (установщик Inno с томами .bin).
-#   overlay      — по архиву на маску, первая обязательна, порядок масок задаёт слои.
+#   overlay      — по архиву на маску, первая обязательна, порядок масок задаёт слои
+#                  (true — не более одного файла на слой; "latest" — последний по имени).
 
 _GH_RELEASE_RE = re.compile(r'github\.com/([\w.-]+/[\w.-]+)/releases/tag/([^/?#\s]+)')
 _GH_RELEASES = {}            # (repo, tag) -> JSON релиза, на один прогон
@@ -195,6 +197,11 @@ def _gh_match(name, pats):
     return any(fnmatch.fnmatch(name.lower(), p.lower()) for p in pats)
 
 
+def _gh_natural_key(name):
+    """Ключ естественной сортировки имён файлов (0.5.10 > 0.5.9)."""
+    return [(1, int(p)) if p.isdigit() else (0, p) for p in re.split(r'(\d+)', name.lower())]
+
+
 _WIN_RESERVED = {'CON', 'PRN', 'AUX', 'NUL', *(f'COM{i}' for i in range(1, 10)),
                  *(f'LPT{i}' for i in range(1, 10))}
 
@@ -216,6 +223,8 @@ def gh_release_assets(unit, release=None, *, log_missing_layers=False):
                          f'(нужно https://github.com/<owner>/<repo>/releases/tag/<tag>)')
     rel = release if release is not None else _gh_release_json(*ref)
     overlay = unit.get('overlay')
+    if overlay not in (None, False, True, 'latest'):
+        raise ValueError(f'{unit.get("name")}: неизвестный режим overlay: {overlay!r}')
     inc = unit.get('assets')
     if overlay and (not isinstance(inc, list) or not inc):
         raise ValueError(f'{unit.get("name")}: overlay требует непустой список assets')
@@ -239,14 +248,32 @@ def gh_release_assets(unit, release=None, *, log_missing_layers=False):
     layers = []
     for index, mask in enumerate(inc):
         matches = [a for a in out if _gh_match(a['name'], [mask])]
-        if len(matches) > 1 or (index == 0 and not matches):
-            expected = 'ровно один файл' if index == 0 else 'не более одного файла'
-            names = ', '.join(a['name'] for a in matches) or 'нет файлов'
-            raise RuntimeError(f'{unit["name"]}: слой {mask!r}: {names}; нужен {expected}')
+        if index == 0 and not matches:
+            raise RuntimeError(f'{unit["name"]}: слой {mask!r}: нет файлов; нужен ровно один файл')
+        if len(matches) > 1:
+            if overlay == 'latest':
+                matches = [max(matches, key=lambda a: _gh_natural_key(a['name']))]
+            else:
+                expected = 'ровно один файл' if index == 0 else 'не более одного файла'
+                names = ', '.join(a['name'] for a in matches)
+                raise RuntimeError(f'{unit["name"]}: слой {mask!r}: {names}; нужен {expected}')
         if not matches and log_missing_layers:
             print(f'    релиз: слой {mask!r} отсутствует, пропускаю')
         layers.extend(matches)
     return layers
+
+
+def _gh_release_claimed(unit, release):
+    """Имена файлов релиза, покрытых юнитом (для overlay='latest' — все версии под маски)."""
+    picked = gh_release_assets(unit, release)
+    if unit.get('overlay') != 'latest':
+        return {a['name'] for a in picked}
+    inc = unit.get('assets') or ['*']
+    exc = unit.get('assets_exclude') or []
+    return {a.get('name', '') for a in release.get('assets', [])
+            if a.get('state', 'uploaded') == 'uploaded'
+            and _gh_match(a.get('name', ''), inc)
+            and not _gh_match(a.get('name', ''), exc)}
 
 
 def _gh_asset_sig(assets):
@@ -369,7 +396,7 @@ def gh_release_unclaimed(cfg):
             rel = _gh_release_json(repo, tag)
             claimed = set()
             for u in units:
-                claimed |= {a['name'] for a in gh_release_assets(u, rel)}
+                claimed |= _gh_release_claimed(u, rel)
             rest = [a.get('name', '') for a in rel.get('assets', [])
                     if a.get('state', 'uploaded') == 'uploaded'
                     and a.get('name') not in claimed
