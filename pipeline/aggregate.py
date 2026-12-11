@@ -202,6 +202,12 @@ def _gh_natural_key(name):
     return [(1, int(p)) if p.isdigit() else (0, p) for p in re.split(r'(\d+)', name.lower())]
 
 
+def _gh_latest_key(asset):
+    """Ключ выбора самого свежего файла слоя: сначала дата выкладки из API, при равенстве — имя."""
+    ts = asset.get('updated_at') or asset.get('created_at') or ''
+    return (ts, _gh_natural_key(asset['name']))
+
+
 _WIN_RESERVED = {'CON', 'PRN', 'AUX', 'NUL', *(f'COM{i}' for i in range(1, 10)),
                  *(f'LPT{i}' for i in range(1, 10))}
 
@@ -251,8 +257,8 @@ def gh_release_assets(unit, release=None, *, log_missing_layers=False):
         if index == 0 and not matches:
             raise RuntimeError(f'{unit["name"]}: слой {mask!r}: нет файлов; нужен ровно один файл')
         if len(matches) > 1:
-            if overlay == 'latest':
-                matches = [max(matches, key=lambda a: _gh_natural_key(a['name']))]
+            if overlay == 'latest' and index > 0:
+                matches = [max(matches, key=_gh_latest_key)]
             else:
                 expected = 'ровно один файл' if index == 0 else 'не более одного файла'
                 names = ', '.join(a['name'] for a in matches)
@@ -264,16 +270,20 @@ def gh_release_assets(unit, release=None, *, log_missing_layers=False):
 
 
 def _gh_release_claimed(unit, release):
-    """Имена файлов релиза, покрытых юнитом (для overlay='latest' — все версии под маски)."""
+    """Имена файлов релиза, покрытых юнитом (для overlay='latest' — выбранная база + все версии
+    дополнительных слоёв под маски inc[1:]; лишняя база первого слоя остаётся ошибкой)."""
     picked = gh_release_assets(unit, release)
+    claimed = {a['name'] for a in picked}
     if unit.get('overlay') != 'latest':
-        return {a['name'] for a in picked}
-    inc = unit.get('assets') or ['*']
+        return claimed
+    extra_masks = (unit.get('assets') or [])[1:]
+    if not extra_masks:
+        return claimed
     exc = unit.get('assets_exclude') or []
-    return {a.get('name', '') for a in release.get('assets', [])
-            if a.get('state', 'uploaded') == 'uploaded'
-            and _gh_match(a.get('name', ''), inc)
-            and not _gh_match(a.get('name', ''), exc)}
+    return claimed | {a.get('name', '') for a in release.get('assets', [])
+                      if a.get('state', 'uploaded') == 'uploaded'
+                      and _gh_match(a.get('name', ''), extra_masks)
+                      and not _gh_match(a.get('name', ''), exc)}
 
 
 def _gh_asset_sig(assets):

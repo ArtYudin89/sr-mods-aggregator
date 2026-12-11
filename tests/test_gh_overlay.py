@@ -48,11 +48,11 @@ class GithubOverlayTests(unittest.TestCase):
                         redirect_stdout(self.output)):
             contexts.enter_context(context)
 
-    def add_archive(self, name, contents):
+    def add_archive(self, name, contents, **kw):
         self.files[name] = _zip(contents)
         assets = self.release['assets']
         assets[:] = [asset for asset in assets if asset['name'] != name]
-        assets.append(_asset(name, self.files[name], browser_download_url=DL + name))
+        assets.append(_asset(name, self.files[name], browser_download_url=DL + name, **kw))
 
     def serve(self, url, dest):
         self.assertTrue(url.startswith(DL), url)
@@ -157,6 +157,32 @@ class GithubOverlayTests(unittest.TestCase):
         self.assertEqual({'cheniska/Space-Rangers-Mods@solar': ['Solar_Release_0.6_2026-12-20.zip']},
                          unclaimed)
         self.assertEqual({}, errors)
+
+    def test_overlay_latest_prefers_updated_at_over_name_and_guards_base_layer(self):
+        unit = dict(self.unit, assets=['Solar_Release_0.5_*.zip', 'Solar_Fixes_0.5.*.zip'],
+                    overlay='latest')
+        self.release['assets'].clear()
+        self.add_archive('Solar_Release_0.5_2026-12-02.zip',
+                         {'Rangers.exe': b'base', 'Mods/Solar/keep.txt': b'keep'},
+                         updated_at='2026-12-02T10:00:00Z')
+        self.add_archive('Solar_Fixes_0.5.1_zzz.zip',
+                         {'Rangers.exe': b'old-fix'},
+                         updated_at='2026-12-01T10:00:00Z')
+        self.add_archive('Solar_Fixes_0.5.1_aaa.zip',
+                         {'Rangers.exe': b'new-fix'},
+                         updated_at='2026-12-08T10:00:00Z')
+
+        picked = [a['name'] for a in aggregate.gh_release_assets(unit)]
+        self.assertEqual(['Solar_Release_0.5_2026-12-02.zip', 'Solar_Fixes_0.5.1_aaa.zip'], picked)
+
+        # Две базы под маску первого слоя в overlay='latest' — по-прежнему громкий отказ, не скрывается.
+        self.add_archive('Solar_Release_0.5_zzz.zip', {'Rangers.exe': b'base2'},
+                         updated_at='2026-12-01T10:00:00Z')
+        with self.assertRaisesRegex(RuntimeError, r'Solar_Release_0\.5_\*\.zip.*ровно один'):
+            aggregate.gh_release_assets(unit)
+        unclaimed, errors = aggregate.gh_release_unclaimed({'units': [unit]})
+        self.assertEqual({}, unclaimed)
+        self.assertIn('cheniska/Space-Rangers-Mods@solar', errors)
 
     def test_overlay_unknown_mode_is_rejected(self):
         with self.assertRaisesRegex(ValueError, 'неизвестный режим overlay'):
