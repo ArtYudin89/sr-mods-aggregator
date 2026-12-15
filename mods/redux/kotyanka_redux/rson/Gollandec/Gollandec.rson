@@ -27,7 +27,7 @@
                     "#": 35,
                     "Msg": "",
                     "AMsg.Num": "0",
-                    "_orig_danswer": "DAnswer('restart')"
+                    "_orig_danswer": "DAnswer('restart~'+CT(\"Script.Gollandec.6\"))"
                 },
                 {
                     "Type": "TDialogAnswer",
@@ -38,7 +38,7 @@
                     "#": 36,
                     "Msg": "",
                     "AMsg.Num": "1",
-                    "_orig_danswer": "DAnswer('restart')"
+                    "_orig_danswer": "DAnswer('restart~'+CT(\"Script.Gollandec.7\"))"
                 },
                 {
                     "Type": "TDialogAnswer",
@@ -49,7 +49,7 @@
                     "#": 37,
                     "Msg": "",
                     "AMsg.Num": "2",
-                    "_orig_danswer": "DAnswer('restart')"
+                    "_orig_danswer": "DAnswer('restart~'+CT(\"Script.Gollandec.8\"))"
                 },
                 {
                     "Type": "TDialogAnswer",
@@ -60,7 +60,7 @@
                     "#": 38,
                     "Msg": "",
                     "AMsg.Num": "3",
-                    "_orig_danswer": "DAnswer('restart')"
+                    "_orig_danswer": "DAnswer('restart~'+CT(\"Script.Gollandec.9\"))"
                 },
                 {
                     "Type": "TDialogAnswer",
@@ -71,7 +71,7 @@
                     "#": 39,
                     "Msg": "",
                     "AMsg.Num": "4",
-                    "_orig_danswer": "DAnswer('restart')"
+                    "_orig_danswer": "DAnswer('restart~'+CT(\"Script.Gollandec.7\"))"
                 },
                 {
                     "Type": "TDialogAnswer",
@@ -82,7 +82,7 @@
                     "#": 40,
                     "Msg": "",
                     "AMsg.Num": "5",
-                    "_orig_danswer": "DAnswer('')"
+                    "_orig_danswer": "DAnswer(CT(\"Script.Gollandec.10\"))"
                 },
                 {
                     "Type": "TDialogAnswer",
@@ -93,7 +93,7 @@
                     "#": 41,
                     "Msg": "",
                     "AMsg.Num": "6",
-                    "_orig_danswer": "DAnswer('')"
+                    "_orig_danswer": "DAnswer(CT(\"Script.Gollandec.11\"))"
                 },
                 {
                     "Type": "TDialogAnswer",
@@ -104,7 +104,7 @@
                     "#": 42,
                     "Msg": "",
                     "AMsg.Num": "7",
-                    "_orig_danswer": "DAnswer('restart')"
+                    "_orig_danswer": "DAnswer('restart~'+CT(\"Script.Gollandec.12\"))"
                 }
             ],
             "DialogMessages": [
@@ -128,7 +128,7 @@
                     "#": 29,
                     "Msg": "",
                     "DMsg.Num": "1",
-                    "_orig_dtext": "DText(CT(\"Script.Gollandec.0\"))"
+                    "_orig_dtext": "DText(CT(\"Script.Gollandec.1\"))"
                 },
                 {
                     "Type": "TDialogMsg",
@@ -139,7 +139,7 @@
                     "#": 30,
                     "Msg": "",
                     "DMsg.Num": "2",
-                    "_orig_dtext": "DText(CT(\"Script.Gollandec.0\"))"
+                    "_orig_dtext": "DText(CT(\"Script.Gollandec.2\"))"
                 },
                 {
                     "Type": "TDialogMsg",
@@ -150,7 +150,7 @@
                     "#": 31,
                     "Msg": "",
                     "DMsg.Num": "3",
-                    "_orig_dtext": "DText(CT(\"Script.Gollandec.0\"))"
+                    "_orig_dtext": "DText(CT(\"Script.Gollandec.3\"))"
                 },
                 {
                     "Type": "TDialogMsg",
@@ -161,7 +161,7 @@
                     "#": 32,
                     "Msg": "",
                     "DMsg.Num": "4",
-                    "_orig_dtext": "DText(CT(\"Script.Gollandec.0\"))"
+                    "_orig_dtext": "DText(CT(\"Script.Gollandec.2\"))"
                 },
                 {
                     "Type": "TDialogMsg",
@@ -172,7 +172,7 @@
                     "#": 33,
                     "Msg": "",
                     "DMsg.Num": "5",
-                    "_orig_dtext": "DText(CT(\"Script.Gollandec.0\"))"
+                    "_orig_dtext": "DText(Format(CT(\"Script.Gollandec.4\"),\"<0>\",0,\"<1>\",1))"
                 },
                 {
                     "Type": "TDialogMsg",
@@ -183,7 +183,7 @@
                     "#": 34,
                     "Msg": "",
                     "DMsg.Num": "6",
-                    "_orig_dtext": "DText(CT(\"Script.Gollandec.0\"))"
+                    "_orig_dtext": "DText(CT(\"Script.Gollandec.5\"))"
                 }
             ],
             "Dialogs": [
@@ -535,6 +535,7 @@
                     "#": 53,
                     "Code.Type": "Turn",
                     "Code": [
+                        "DText(Format(CT('Script.Gollandec.Str223'), '<' + '0>', cost_sponsor, '<' + '1>', cost_sponsor_node));",
                         "if(ShipMoney(Player()) >= cost_sponsor && (GetNodesFromStorage(GetShipRuins(Player())) >= cost_sponsor_node || GetNodesFromShip(Player()) >= cost_sponsor_node)) {",
                         "  DAdd(6);",
                         "}",

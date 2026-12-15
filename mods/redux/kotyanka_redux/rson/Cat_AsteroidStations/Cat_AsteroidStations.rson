@@ -25,7 +25,7 @@
                     "Pos.y": 530,
                     "Parent": -1,
                     "#": 30,
-                    "Msg": "",
+                    "Msg": "Нет, мне это не интересно",
                     "AMsg.Num": "0",
                     "_orig_danswer": "DAnswer('restart~'+CT(\"Script.Cat_AsteroidStations.15\"))"
                 },
@@ -36,7 +36,7 @@
                     "Pos.y": 530,
                     "Parent": -1,
                     "#": 31,
-                    "Msg": "",
+                    "Msg": "Да, я согласен!",
                     "AMsg.Num": "1",
                     "_orig_danswer": "DAnswer('restart~'+CT(\"Script.Cat_AsteroidStations.12\"))"
                 },
@@ -47,7 +47,7 @@
                     "Pos.y": 530,
                     "Parent": -1,
                     "#": 32,
-                    "Msg": "",
+                    "Msg": "Нет, пожалуй, нет",
                     "AMsg.Num": "2",
                     "_orig_danswer": "DAnswer('restart~'+CT(\"Script.Cat_AsteroidStations.13\"))"
                 },
@@ -58,7 +58,7 @@
                     "Pos.y": 530,
                     "Parent": -1,
                     "#": 33,
-                    "Msg": "",
+                    "Msg": "Да, абсолютно точно",
                     "AMsg.Num": "3",
                     "_orig_danswer": "DAnswer('restart~'+CT(\"Script.Cat_AsteroidStations.14\"))"
                 }
@@ -71,7 +71,7 @@
                     "Pos.y": 460,
                     "Parent": -1,
                     "#": 28,
-                    "Msg": "",
+                    "Msg": "О, да, конечно. Специально для рейнджеров мы предлагаем возможность легко подзаработать! Смотрите сами:\r\n\r\n1) За каждый день, когда в нашей системе будет меньше определённого количества мусора, вы будете получать некоторую небольшую сумму:\r\n- Меньше 50 тонн: 25 cr./сутки\r\n- Меньше 20 тонн: 70 cr./сутки\r\n- 0 - 5 тонн: 150 cr./сутки\r\n\r\n2) Пока вы работаете на нас, для вас действуют особые условия в нашем магазине: мы\r\nскупаем минералы по особо выгодным ценам\r\n\r\n\r\nНо учтите: <clr>как только вы покинете систему, контракт будет автоматически расторгнут<clrEnd>.\r\nА во избежание мошеннических схем <clr>покупка минералов<clrEnd> на всех планетах и станциях системы приравнивается к контрабандным сделкам.\r\n\r\nНу что, идёт?",
                     "DMsg.Num": "0",
                     "_orig_dtext": "DText(CT(\"Script.Cat_AsteroidStations.10\"))"
                 },
@@ -82,7 +82,7 @@
                     "Pos.y": 460,
                     "Parent": -1,
                     "#": 29,
-                    "Msg": "",
+                    "Msg": "Уверены, что хотите разорвать контракт?",
                     "DMsg.Num": "1",
                     "_orig_dtext": "DText(CT(\"Script.Cat_AsteroidStations.11\"))"
                 }
@@ -403,7 +403,7 @@
                     "Code": [
                         "if(GetShipRuins(Player())) {",
                         "    if(ShipType(GetShipRuins(Player())) == 'AS') {",
-                        "        AddDialogInject('DialogAS',CT(\"Script.Cat_AsteroidStations.1\"),'CatAS_Blocker_NoClick',1);",
+                        "        AddDialogInject('DialogAS',CT(\"Script.Cat_AsteroidStations.1\"),'CatAS_Blocker_NoClick',1,1);",
                         "        AddDialogBlock('CatAS_Blocker_NoClick',2);",
                         "",
                         "        //Диалог о очистке систем",
