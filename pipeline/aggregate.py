@@ -2389,7 +2389,11 @@ def build_descriptors(cfg):
         for n, group in by_norm.items():
             mid = root if n == keep else f"{root}@{group[0]['name']}"
             _emit(mid, group)
-    save_json(out_root / 'catalog.json', {'schema': 'srmod-catalog/2', 'mods': catalog})
+    # Direct author downloads stay separate from mirrored mods and camp installs.
+    result = {'schema': 'srmod-catalog/2'}
+    if cfg.get('author_packs'):
+        result['author_packs'] = cfg['author_packs']
+    save_json(out_root / 'catalog.json', {**result, 'mods': catalog})
 
     # packs.json: тир каждого юнита для проверки совместимости в лаунчере (Фаза 2).
     #   base   — полноценная игра (содержит Rangers.exe); сейвы привязаны к базе.
