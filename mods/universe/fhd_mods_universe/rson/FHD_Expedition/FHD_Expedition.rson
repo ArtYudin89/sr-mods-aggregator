@@ -1,0 +1,109 @@
+{
+    "FileID": 573785173,
+    "FileVersion": 8,
+    "ViewPos.x": -75,
+    "ViewPos.y": -186,
+    "ScriptName": "FHD_Expedition",
+    "ScriptFileOut": "D:\\FHD_Expedition.scr",
+    "ScriptTextOut": "D:\\FHD_Expedition.txt",
+    "LangDatIn": "",
+    "LangDatOut": "",
+    "MainDatIn": "",
+    "MainDatOut": "",
+    "CacheDatIn": "",
+    "CacheDatOut": "",
+    "ExportLangTxt": false,
+    "ExportLangDat": false,
+    "Visual.Objects": [
+        {
+            "ConstellationCount": 0,
+            "DialogAnswers": [],
+            "DialogMessages": [],
+            "Dialogs": [
+                {
+                    "Type": "TDialog",
+                    "Name": "FHDExpeditionAction",
+                    "Pos.x": 0,
+                    "Pos.y": 250,
+                    "Parent": -1,
+                    "#": 3
+                }
+            ],
+            "Groups": [],
+            "Items": [],
+            "Operations": [
+                {
+                    "Type": "Top",
+                    "Name": "",
+                    "Pos.x": 0,
+                    "Pos.y": 320,
+                    "Parent": -1,
+                    "#": 1,
+                    "Code.Type": "Global",
+                    "Code": [
+                        "GRun();"
+                    ]
+                },
+                {
+                    "Type": "Top",
+                    "Name": "",
+                    "Pos.x": 180,
+                    "Pos.y": 320,
+                    "Parent": -1,
+                    "#": 2,
+                    "Code.Type": "DialogBegin",
+                    "Code": [
+                        "ExecuteCodeFromString(GenerateCodeStringFromBlock('Script.FHDExpedition.EnsureController'));                                                                                                                                                                                                                                                                                                                                                           "
+                    ]
+                }
+            ],
+            "Places": [],
+            "Planets": [],
+            "Ships": [],
+            "Stars": [
+                {
+                    "Type": "TStar",
+                    "Name": "FHDExpAnchor",
+                    "Pos.x": 0,
+                    "Pos.y": 20,
+                    "Parent": -1,
+                    "#": 0,
+                    "Constellation": 0,
+                    "Priority": 0,
+                    "NoKling": false,
+                    "NoComeKling": false
+                }
+            ],
+            "States": [],
+            "Variables": []
+        }
+    ],
+    "Visual.Links": [],
+    "BlockPar.EC.Total.Strings": 0,
+    "BlockPar.EC": [],
+    "Rect.Text": [
+        {
+            "Type": "TGraphRectText",
+            "Rect.Left": 632,
+            "Rect.Top": -268,
+            "Rect.Right": 1339,
+            "Rect.Bottom": -80,
+            "FStyle": 0,
+            "FColor": 10710818,
+            "BStyle": 0,
+            "BColor": 14474460,
+            "BSize": 1,
+            "BCoef": "0.300000011920929",
+            "AlignX": 0,
+            "AlignY": 0,
+            "AlignRect": false,
+            "Text": "SCR Decompiling FHD_Expedition\r\n\r\nChangeState(...) -> Link to StateName\r\nDChange(...) -> Link to DMsg.Num\r\nDAdd(...) -> Link to AMsg.Num",
+            "Color": 16777215,
+            "Font": "Segoe UI",
+            "FontSize": 10,
+            "fsBold": true,
+            "fsItalic": false,
+            "fsUnderline": false
+        }
+    ]
+}
