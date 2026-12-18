@@ -505,9 +505,12 @@ def remote_signature(unit, rclone_exe, remote):
             items = json.loads(res.stdout)
         except Exception:
             return None
+        inc, exc = unit.get('include'), unit.get('exclude')
         parts = []
         for it in sorted((x for x in items if not x.get('IsDir')),
                          key=lambda x: x['Path']):
+            if (inc or exc) and not _folder_archive_allowed(os.path.basename(it['Path']), inc, exc):
+                continue
             hh = it.get('Hashes') or {}
             h = hh.get('sha256') or hh.get('md5') or ''
             parts.append(f"{it['Path']}|{it.get('Size')}|{h}")
@@ -592,8 +595,10 @@ def download_rclone(unit, remote, no_download):
         exe = _find_rclone()
         if not exe:
             raise RuntimeError('rclone не найден (winget install Rclone.Rclone)')
-        res = subprocess.run([exe, 'copy', f'{remote}:', str(out),
-                              '--drive-root-folder-id', gid, '--ignore-errors'],
+        cmd = [exe, 'copy', f'{remote}:', str(out),
+               '--drive-root-folder-id', gid, '--ignore-errors']
+        cmd.extend(_rclone_folder_filters(unit.get('include'), unit.get('exclude')))
+        res = subprocess.run(cmd,
                              capture_output=True, text=True, encoding='utf-8',
                              errors='replace', timeout=RCLONE_TIMEOUT)
         if not any(out.rglob('*')):
@@ -740,6 +745,40 @@ def _settle_download(name, tmp):
 # ---------------------------------------------------------------------------
 
 ARCHIVE_EXT = ('.zip', '.rar', '.7z')
+
+
+def _folder_archive_allowed(filename, include=None, exclude=None):
+    """Фильтр архивов раздачи-папки по имени файла (exclude сильнее include).
+    Неархивные файлы пропускаются без фильтрации — как в extract()."""
+    if os.path.splitext(filename)[1].lower() not in ARCHIVE_EXT:
+        return True
+    low = filename.lower()
+    if include and not any(fnmatch.fnmatch(low, pat.lower()) for pat in include):
+        return False
+    if exclude and any(fnmatch.fnmatch(low, pat.lower()) for pat in exclude):
+        return False
+    return True
+
+
+def _rclone_folder_filters(include=None, exclude=None):
+    """Аргументы rclone copy для фильтрации архивов папки на уровне скачивания.
+    Оба списка (include и exclude) действуют только на архивы ARCHIVE_EXT,
+    чтобы совпадать с remote_signature() и extract() и не отрезать README/тексты."""
+    if not include and not exclude:
+        return []
+    args = ['--ignore-case']
+    for pat in (exclude or []):
+        if os.path.splitext(pat)[1].lower() in ARCHIVE_EXT:
+            args.extend(['--filter', f'- {pat}'])
+        else:
+            for ext in ARCHIVE_EXT:
+                args.extend(['--filter', f'- {pat}{ext}'])
+    if include:
+        for pat in include:
+            args.extend(['--filter', f'+ {pat}'])
+        for ext in ARCHIVE_EXT:
+            args.extend(['--filter', f'- *{ext}'])
+    return args
 
 
 # innounp (J. Rathlev, MIT) в репозитории не храним — чужой бинарник в публичном репо:
@@ -1706,13 +1745,16 @@ def print_findings(name, findings):
 # каталогизирует не те папки, что лаунчер кладёт на диск.
 # xenonative / xenonative.ini — загрузчик нативных плагинов XenoNative (Xenomorphchyma):
 # лежит рядом с Rangers.exe вместе с dsound.dll и XenoCore.dll.
+# fhdnative / fhdnative.ini — загрузчик нативных плагинов FHDNative (Prolog_D):
+# лежит рядом с Rangers.exe вместе с version.dll и FHDCore.dll.
 _ROOT_DIRS = {'cfg', 'data', 'matrix', 'soundtrack', 'help', 'man', 'build', 'dist',
-              'xenonative'}
+              'xenonative', 'fhdnative'}
 _ROOT_FILES = {
     'rangers.exe', 'cassandra.exe', 'manualrus.exe', 'matrixgame.dll',
     'build version.txt', 'cachedata.txt', 'cfg.txt', 'cfg.dat', 'lang.txt',
     'main.txt', 'changelog_rus.txt', 'generatemergedcfg.bat',
     'install.txt', 'install_russian.txt', 'readme_ru_ru.txt', 'xenonative.ini',
+    'fhdnative.ini',
 }
 _ROOT_EXTS = {'.dll'}
 
@@ -1800,6 +1842,30 @@ def _remove_excluded_mod_files(root, excluded):
     removed = 0
     for path in root.rglob('*'):
         if path.is_file() and _is_excluded_mod_file(path.relative_to(root).as_posix(), excluded):
+            path.resolve().relative_to(root)
+            path.unlink()
+            removed += 1
+    return removed
+
+
+def _remove_excluded_paths(root, patterns):
+    """Удалить посторонние файлы после распаковки (напр. SOURCE/ или SDK/) по glob-маскам
+    относительно корня архива (после снятия обёрток *_unpacked и {app})."""
+    if not patterns:
+        return 0
+    pats = [p.replace('\\', '/').lstrip('/').lower() for p in patterns]
+    root = Path(root).resolve()
+    removed = 0
+    for path in list(root.rglob('*')):
+        if not path.is_file():
+            continue
+        parts = [p for p in path.relative_to(root).as_posix().split('/') if p]
+        while parts and parts[0].lower().endswith('_unpacked'):
+            parts = parts[1:]
+        if parts and parts[0] == '{app}':
+            parts = parts[1:]
+        rel = '/'.join(parts).lower()
+        if any(fnmatch.fnmatch(rel, pat) for pat in pats):
             path.resolve().relative_to(root)
             path.unlink()
             removed += 1
@@ -2857,6 +2923,7 @@ def main():
             extracted = _extract_unit(unit, archive, EXTRACT / name, unit.get('include'),
                                       unit.get('exclude'))
             _remove_excluded_mod_files(extracted, _excluded_mod_ids(cfg))
+            _remove_excluded_paths(extracted, unit.get('exclude_paths'))
             _inject_notices(extracted)
             # По живой распаковке: здесь все файлы, и крупные, что уйдут только на HF.
             findings = check_content(extracted, datfile) if datfile else []

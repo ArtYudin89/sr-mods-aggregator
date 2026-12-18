@@ -117,5 +117,64 @@ class VariantDefaultOrderTests(unittest.TestCase):
         self.assertEqual(aggregate._variant_default_key(v)[0], 0)
 
 
+class FolderFilterAndFhdNativeRouteTests(unittest.TestCase):
+    """Фильтрация папок GDrive (rclone + remote_signature) и маршрутизация FHDNative."""
+
+    def test_folder_archive_allowed_matches_extract_semantics(self):
+        # Архивы фильтруются регистронезависимо, exclude сильнее include
+        self.assertTrue(aggregate._folder_archive_allowed('FHD_OnlineChat_0.31(exe).zip', include=['*(exe)*']))
+        self.assertFalse(aggregate._folder_archive_allowed('FHD_Trade-v6.5.4.rar', include=['*(exe)*']))
+        self.assertFalse(aggregate._folder_archive_allowed('FHD_OnlineChat_0.31(exe).zip', exclude=['*(exe)*']))
+        self.assertTrue(aggregate._folder_archive_allowed('FHD_Trade-v6.5.4.rar', exclude=['*(exe)*', 'FHD_FON*']))
+        # Неархивный файл не режется фильтрами архивов
+        self.assertTrue(aggregate._folder_archive_allowed('README.txt', include=['*(exe)*']))
+
+    def test_rclone_folder_filters_order_and_archive_fallback(self):
+        self.assertEqual(aggregate._rclone_folder_filters(), [])
+        self.assertEqual(
+            aggregate._rclone_folder_filters(include=['*(exe)*']),
+            ['--ignore-case', '--filter', '+ *(exe)*',
+             '--filter', '- *.zip', '--filter', '- *.rar', '--filter', '- *.7z'],
+        )
+        self.assertEqual(
+            aggregate._rclone_folder_filters(exclude=['*(exe)*', 'FHD_FON*']),
+            ['--ignore-case',
+             '--filter', '- *(exe)*.zip', '--filter', '- *(exe)*.rar', '--filter', '- *(exe)*.7z',
+             '--filter', '- FHD_FON*.zip', '--filter', '- FHD_FON*.rar', '--filter', '- FHD_FON*.7z'],
+        )
+
+    def test_remove_excluded_paths_strips_unpacked_wrapper(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            keep = root / 'FHD_FindQuest_unpacked' / 'FHDNative' / 'symbols.ini'
+            drop1 = root / 'FHD_FindQuest_unpacked' / 'FHDNative' / 'SDK' / 'fhd_core.c'
+            drop2 = root / 'FHD_Wormhole_unpacked' / 'SOURCE' / 'build.py'
+            for p in (keep, drop1, drop2):
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text('x', encoding='utf-8')
+            n = aggregate._remove_excluded_paths(root, ['FHDNative/SDK/*', 'SOURCE/*'])
+            self.assertEqual(n, 2)
+            self.assertTrue(keep.exists())
+            self.assertFalse(drop1.exists())
+            self.assertFalse(drop2.exists())
+
+    def test_fhdnative_files_route_to_game_root(self):
+        for rel in (
+            'version.dll',
+            'FHDCore.dll',
+            'FHDNative.ini',
+            'FHDNative/symbols.ini',
+            'FHDNative/Plugins/FHDResolverProbe/FHDResolverProbe.FHDPlugin.dll',
+            'FHD_Artifacts_0.9(exe)_unpacked/FHDNative/overrides.ini',
+            'FHD_Artifacts_0.9(exe)_unpacked/FHDNative.ini',
+        ):
+            self.assertTrue(aggregate._is_game_root_file(rel), rel)
+            self.assertIsNone(aggregate._after_mods(rel), rel)
+        self.assertEqual(
+            aggregate._after_mods('FHD_Artifacts_0.9(exe)_unpacked/Mods/FHD_MODS/FHD_Artifacts/ModuleInfo.txt'),
+            'FHD_MODS/FHD_Artifacts/ModuleInfo.txt',
+        )
+
+
 if __name__ == '__main__':
     unittest.main()
