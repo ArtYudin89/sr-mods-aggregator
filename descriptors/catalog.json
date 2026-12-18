@@ -10885,19 +10885,745 @@
         }
       ]
     },
-    "FHD_FON/FHDBG": {
+    "FHD_MODS/FHD_Animation": {
+      "name": "FHD_Animation",
+      "author": "PrologDE",
+      "default_source": "redux/fhd_animation_redux",
+      "description": "В Моде переработанная анимация HD правительств и работяг на станциях.\nver.1 готовая но возможны доработки в будущем\n(Мод можно подключать/отключать в любое время игры)\n------------------------------------  ENG  ----------------------------------------\nThe Mod features reworked HD government animations.\nver.1 is complete, but further improvements are possible\n(The Mod can be enabled/disabled at any time during the game)",
+      "full_description": "Меняет анимации правительств и Работяг на станциях всех 5 рас — Малоков, Пеленгов, Людей, Фэян и Гаальцев — на совершенно новые, улучшенные и переработанные HD-версии.\n(Легален)\nЗамена анимаций военной базы и правительства Малоков:\nПо умолчанию установлена версия Maloc V1.\nЧтобы заменить анимации, откройте папку Maloc V1,V2, выберите нужный вариант и скопируйте всё содержимое выбранной папки в корневую папку мода FHD_Animation с заменой файлов.\n------------------------------------  ENG  ----------------------------------------\nReplaces the government animations of all 5 races — Maloks, Pelengs, Humans, Feyans, and Gaalians — with completely new, improved, and reworked HD versions.\n(Legal)\nReplacing the Malok military base and government animations:\nBy default, the Maloc V1 version is installed.\nTo replace the animations, open the Maloc V1,V2 folder, choose the version you want, and copy all contents of the selected folder into the root FHD_Animation mod folder, replacing the existing files.",
+      "section": "FHD_MODS",
+      "versions_differ": false,
+      "mtime": 1794942070,
+      "variants": [
+        {
+          "source": "redux/fhd_animation_redux",
+          "version": "970bc508090b460b",
+          "name": "FHD_Animation",
+          "depends": [],
+          "conflicts": [
+            "MorphyGaalGovHD"
+          ],
+          "code_files": 7,
+          "asset_files": 91,
+          "path": "descriptors/redux/fhd_animation_redux/FHD_MODS/FHD_Animation.json",
+          "mtime": 1794942070
+        },
+        {
+          "source": "universe/fhd_animation_universe",
+          "version": "970bc508090b460b",
+          "name": "FHD_Animation",
+          "depends": [],
+          "conflicts": [
+            "MorphyGaalGovHD"
+          ],
+          "code_files": 7,
+          "asset_files": 91,
+          "path": "descriptors/universe/fhd_animation_universe/FHD_MODS/FHD_Animation.json",
+          "mtime": 1794942070
+        }
+      ]
+    },
+    "FHD_MODS/FHD_Autopilot": {
+      "name": "FHD_Autopilot",
+      "author": "Prolog_D",
+      "default_source": "redux/fhd_mods_redux",
+      "description": "Автопилот для межсистемных перелётов\nver.2.16.10 - UNIVERSAL MAP FIX\nМаршрут только через системы Коалиции и пиратов, безопасные остановки, ванильные цены.\nАВТО отменяет маршрут (ПКМ — настройка починки); ПАУЗА сохраняет назначение.\n(Мод можно подключать/отключать в любое время игры)\n------------------------------------  ENG  ----------------------------------------\nAutopilot for Inter-System Flights\nver.2.16.10 - UNIVERSAL MAP FIX\nRoutes only through Coalition and Pirate systems, safe layovers, vanilla pricing.\nAUTO cancels the route (RMB — repair toggle); PAUSE keeps the destination.\n(The mod can be enabled/disabled at any time during the game)",
+      "full_description": "Прокладывает кратчайший маршрут исключительно через открытые системы Коалиции и пиратов с учётом дальности двигателя и вместимости топливного бака. Доставляет корабль к выбранной безопасной планете или невраждебной станции.\nНа техническую остановку для ремонта и дозаправки заходит только на безопасные заселённые планеты (Коалиция и пираты, хорошее или нормальное отношение) и невраждебные станции. Во время активного полёта подавляет входящие вызовы кораблей.\nВсе цены на топливо, ремонт корпуса, оборудования, артефактов и пополнение ракет привязаны к формулам оригинальной игры (с учётом расы планеты, удачи, ГТУ, звания и скидок станций).\n------------------------------------  ENG  ----------------------------------------\nPlots the shortest route strictly through explored Coalition and Pirate systems, factoring in engine jump range and fuel tank capacity. Guides the ship to the selected safe planet or non-hostile station.\nLands for refueling and repairs only on safe inhabited planets and non-hostile stations. Mutes incoming ship hails while actively cruising and lifts the block upon pause or arrival.\nAll fuel, hull, equipment, artifact repair, and missile rearm prices follow authentic Space Rangers HD game formulas (including planet race, luck difficulty, GTU, military rank, and station discounts).",
+      "section": "FHD_MODS",
+      "versions_differ": false,
+      "mtime": 1797430816,
+      "variants": [
+        {
+          "source": "redux/fhd_mods_redux",
+          "version": "f33dc740a6fb3409",
+          "name": "FHD_Autopilot",
+          "depends": [],
+          "conflicts": [],
+          "code_files": 5,
+          "asset_files": 32,
+          "path": "descriptors/redux/fhd_mods_redux/FHD_MODS/FHD_Autopilot.json",
+          "mtime": 1797430816
+        },
+        {
+          "source": "universe/fhd_mods_universe",
+          "version": "f33dc740a6fb3409",
+          "name": "FHD_Autopilot",
+          "depends": [],
+          "conflicts": [],
+          "code_files": 5,
+          "asset_files": 32,
+          "path": "descriptors/universe/fhd_mods_universe/FHD_MODS/FHD_Autopilot.json",
+          "mtime": 1797430816
+        }
+      ]
+    },
+    "FHD_MODS/FHD_BaseBuilder_Paid": {
+      "name": "FHD_BaseBuilder_Paid",
+      "author": "Prolog_D",
+      "default_source": "redux/fhd_mods_redux",
+      "description": "Инвестиционное строительство космических станций\nver.2.5.2\nСтоимость строительства растёт от 1 500 000 до 4 000 000 кредитов: каждая следующая станция дороже на 500 000.\n------------------------------------  ENG  ----------------------------------------\nInvestment Construction of Space Stations\nver.2.5.2\nConstruction cost rises from 1,500,000 to 4,000,000 credits: each next station costs 500,000 more.",
+      "full_description": "Добавляет на галактическую карту кнопку ИНВЕСТИЦИЯ. Заказанная станция строится ровно 30 игровых дней, после чего становится полноценным объектом галактики. Каждая действующая станция приносит фиксированные дивиденды 200 000 кредитов один раз за игровой год. Действует лимит трёх станций в системе и запрет дублирования типов; при захвате системы дивиденды приостанавливаются.\n(Легален)\n------------------------------------  ENG  ----------------------------------------\nAdds an INVESTMENT button to the galaxy map. The ordered station takes exactly 30 in-game days to build, after which it becomes a fully functional galactic object. Each active station yields fixed dividends of 200,000 credits once per in-game year. There is a limit of three stations per system and a ban on duplicate types; upon system capture, dividends are suspended.\n(Legal)",
+      "section": "FHD_MODS",
+      "versions_differ": false,
+      "mtime": 1790157286,
+      "variants": [
+        {
+          "source": "redux/fhd_mods_redux",
+          "version": "529ea18fe89477e7",
+          "name": "FHD_BaseBuilder_Paid",
+          "depends": [],
+          "conflicts": [
+            "FHD_BaseBuilder_Free"
+          ],
+          "code_files": 4,
+          "asset_files": 10,
+          "path": "descriptors/redux/fhd_mods_redux/FHD_MODS/FHD_BaseBuilder_Paid.json",
+          "mtime": 1790157286
+        },
+        {
+          "source": "universe/fhd_mods_universe",
+          "version": "529ea18fe89477e7",
+          "name": "FHD_BaseBuilder_Paid",
+          "depends": [],
+          "conflicts": [
+            "FHD_BaseBuilder_Free"
+          ],
+          "code_files": 4,
+          "asset_files": 10,
+          "path": "descriptors/universe/fhd_mods_universe/FHD_MODS/FHD_BaseBuilder_Paid.json",
+          "mtime": 1790157286
+        }
+      ]
+    },
+    "FHD_MODS/FHD_Expedition": {
+      "name": "FHD_Expedition",
+      "author": "Prolog_D",
+      "default_source": "redux/fhd_mods_redux",
+      "description": "Научные экспедиции: отправка зондов.\nver.0.3.22.1\n------------------------------------  ENG  ----------------------------------------\nScientific Expeditions: launching probes.\nver.0.3.22.1",
+      "full_description": "Добавляет в игру возможность отправить экспедицию на необитаемую планету для исследования. Стоимость экспедиций меняется со временем и ростом цен в галактике.\n------------------------------------  ENG  ----------------------------------------\nAdds the ability to launch an expedition to an uninhabited planet for exploration. The cost of expeditions scales over time and with galaxy-wide price inflation.",
+      "section": "FHD_MODS",
+      "versions_differ": false,
+      "mtime": 1791906404,
+      "variants": [
+        {
+          "source": "redux/fhd_mods_redux",
+          "version": "62e69d5a4552cca0",
+          "name": "FHD_Expedition",
+          "depends": [],
+          "conflicts": [
+            "EvoFreeInflation",
+            "EvoNoInflation"
+          ],
+          "code_files": 6,
+          "asset_files": 10,
+          "path": "descriptors/redux/fhd_mods_redux/FHD_MODS/FHD_Expedition.json",
+          "mtime": 1791906404
+        },
+        {
+          "source": "universe/fhd_mods_universe",
+          "version": "62e69d5a4552cca0",
+          "name": "FHD_Expedition",
+          "depends": [],
+          "conflicts": [
+            "EvoFreeInflation",
+            "EvoNoInflation"
+          ],
+          "code_files": 6,
+          "asset_files": 10,
+          "path": "descriptors/universe/fhd_mods_universe/FHD_MODS/FHD_Expedition.json",
+          "mtime": 1791906404
+        }
+      ]
+    },
+    "FHD_MODS/FHD_GalaxySearch": {
+      "name": "FHD_GalaxySearch",
+      "author": "Prolog_D",
+      "default_source": "redux/fhd_mods_redux",
+      "description": "Удобный поиск систем\n------------------------------------  ENG  ----------------------------------------\nConvenient system search",
+      "full_description": "Поисковик позволяет сразу видеть имеющиеся системы по напечатанным буквам: чем больше букв, тем точнее поиск!\n------------------------------------  ENG  ----------------------------------------\nThe search engine instantly displays available systems as you type—the more letters you enter, the more accurate the search!",
+      "section": "FHD_MODS",
+      "versions_differ": false,
+      "mtime": 1796476608,
+      "variants": [
+        {
+          "source": "redux/fhd_mods_redux",
+          "version": "b431f12224820231",
+          "name": "FHD_GalaxySearch",
+          "depends": [],
+          "conflicts": [
+            "AMod_MapMarker"
+          ],
+          "code_files": 4,
+          "asset_files": 17,
+          "path": "descriptors/redux/fhd_mods_redux/FHD_MODS/FHD_GalaxySearch.json",
+          "mtime": 1796476608
+        },
+        {
+          "source": "universe/fhd_mods_universe",
+          "version": "b431f12224820231",
+          "name": "FHD_GalaxySearch",
+          "depends": [],
+          "conflicts": [
+            "AMod_MapMarker"
+          ],
+          "code_files": 4,
+          "asset_files": 17,
+          "path": "descriptors/universe/fhd_mods_universe/FHD_MODS/FHD_GalaxySearch.json",
+          "mtime": 1796476608
+        }
+      ]
+    },
+    "FHD_MODS/FHD_Hangar2K": {
+      "name": "FHD_Hangar2K",
+      "author": "Prolog_D;",
+      "default_source": "redux/fhd_mods_redux",
+      "description": "Мод добавляет отдельные фоны ангара, базара и магазина оборудования\nver.2\nМод добавляет фоны ангара, базара и магазина оборудования вместо стандартного фона планеты\n(Мод можно подключать/отключать в любое время игры)\nThe mod adds separate backgrounds for the hangar, bazaar and equipment shop\nver.2\nThe mod adds hangar, bazaar and equipment shop backgrounds instead of the standard planet background\n(The mod can be enabled/disabled at any time during the game)",
+      "full_description": "Мод добавляет отдельные фоны ангара, базара и магазина оборудования вместо стандартного фона планеты\n(Легален)\nThe mod adds separate hangar, bazaar and equipment shop backgrounds instead of the standard planet background\n(Legal)",
+      "section": "FHD_MODS",
+      "versions_differ": false,
+      "mtime": 1790617205,
+      "variants": [
+        {
+          "source": "redux/fhd_mods_redux",
+          "version": "ae18c4adc5082c5a",
+          "name": "FHD_Hangar2K",
+          "depends": [],
+          "conflicts": [
+            "FHD_Hangar",
+            "FHD_Hangar4K",
+            "FHD_HangarFHD",
+            "FHD_HangarHD"
+          ],
+          "code_files": 3,
+          "asset_files": 3,
+          "path": "descriptors/redux/fhd_mods_redux/FHD_MODS/FHD_Hangar2K.json",
+          "mtime": 1790617205
+        },
+        {
+          "source": "universe/fhd_mods_universe",
+          "version": "ae18c4adc5082c5a",
+          "name": "FHD_Hangar2K",
+          "depends": [],
+          "conflicts": [
+            "FHD_Hangar",
+            "FHD_Hangar4K",
+            "FHD_HangarFHD",
+            "FHD_HangarHD"
+          ],
+          "code_files": 3,
+          "asset_files": 3,
+          "path": "descriptors/universe/fhd_mods_universe/FHD_MODS/FHD_Hangar2K.json",
+          "mtime": 1790617205
+        }
+      ]
+    },
+    "FHD_MODS/FHD_Hangar4K": {
+      "name": "FHD_Hangar4K",
+      "author": "Prolog_D;",
+      "default_source": "redux/fhd_mods_redux",
+      "description": "Мод добавляет отдельные фоны ангара, базара и магазина оборудования\nver.2\nМод добавляет фоны ангара, базара и магазина оборудования вместо стандартного фона планеты\n(Мод можно подключать/отключать в любое время игры)\nThe mod adds separate backgrounds for the hangar, bazaar and equipment shop\nver.2\nThe mod adds hangar, bazaar and equipment shop backgrounds instead of the standard planet background\n(The mod can be enabled/disabled at any time during the game)",
+      "full_description": "Мод добавляет отдельные фоны ангара, базара и магазина оборудования вместо стандартного фона планеты\n(Легален)\nThe mod adds separate hangar, bazaar and equipment shop backgrounds instead of the standard planet background\n(Legal)",
+      "section": "FHD_MODS",
+      "versions_differ": false,
+      "mtime": 1790617213,
+      "variants": [
+        {
+          "source": "redux/fhd_mods_redux",
+          "version": "837285337ebe77fd",
+          "name": "FHD_Hangar4K",
+          "depends": [],
+          "conflicts": [
+            "FHD_Hangar",
+            "FHD_Hangar2K",
+            "FHD_HangarFHD",
+            "FHD_HangarHD"
+          ],
+          "code_files": 3,
+          "asset_files": 3,
+          "path": "descriptors/redux/fhd_mods_redux/FHD_MODS/FHD_Hangar4K.json",
+          "mtime": 1790617213
+        },
+        {
+          "source": "universe/fhd_mods_universe",
+          "version": "837285337ebe77fd",
+          "name": "FHD_Hangar4K",
+          "depends": [],
+          "conflicts": [
+            "FHD_Hangar",
+            "FHD_Hangar2K",
+            "FHD_HangarFHD",
+            "FHD_HangarHD"
+          ],
+          "code_files": 3,
+          "asset_files": 3,
+          "path": "descriptors/universe/fhd_mods_universe/FHD_MODS/FHD_Hangar4K.json",
+          "mtime": 1790617213
+        }
+      ]
+    },
+    "FHD_MODS/FHD_HangarFHD": {
+      "name": "FHD_HangarFHD",
+      "author": "Prolog_D;",
+      "default_source": "redux/fhd_mods_redux",
+      "description": "Мод добавляет отдельные фоны ангара, базара и магазина оборудования\nver.2\nМод добавляет фоны ангара, базара и магазина оборудования вместо стандартного фона планеты\n(Мод можно подключать/отключать в любое время игры)\nThe mod adds separate backgrounds for the hangar, bazaar and equipment shop\nver.2\nThe mod adds hangar, bazaar and equipment shop backgrounds instead of the standard planet background\n(The mod can be enabled/disabled at any time during the game)",
+      "full_description": "Мод добавляет отдельные фоны ангара, базара и магазина оборудования вместо стандартного фона планеты\n(Легален)\nThe mod adds separate hangar, bazaar and equipment shop backgrounds instead of the standard planet background\n(Legal)",
+      "section": "FHD_MODS",
+      "versions_differ": false,
+      "mtime": 1790617221,
+      "variants": [
+        {
+          "source": "redux/fhd_mods_redux",
+          "version": "9d7fbbf0c153365d",
+          "name": "FHD_HangarFHD",
+          "depends": [],
+          "conflicts": [
+            "FHD_Hangar",
+            "FHD_Hangar4K",
+            "FHD_Hangar2K",
+            "FHD_HangarHD"
+          ],
+          "code_files": 3,
+          "asset_files": 3,
+          "path": "descriptors/redux/fhd_mods_redux/FHD_MODS/FHD_HangarFHD.json",
+          "mtime": 1790617221
+        },
+        {
+          "source": "universe/fhd_mods_universe",
+          "version": "9d7fbbf0c153365d",
+          "name": "FHD_HangarFHD",
+          "depends": [],
+          "conflicts": [
+            "FHD_Hangar",
+            "FHD_Hangar4K",
+            "FHD_Hangar2K",
+            "FHD_HangarHD"
+          ],
+          "code_files": 3,
+          "asset_files": 3,
+          "path": "descriptors/universe/fhd_mods_universe/FHD_MODS/FHD_HangarFHD.json",
+          "mtime": 1790617221
+        }
+      ]
+    },
+    "FHD_MODS/FHD_HangarHD": {
+      "name": "FHD_HangarHD",
+      "author": "Prolog_D;",
+      "default_source": "redux/fhd_mods_redux",
+      "description": "Мод добавляет отдельные фоны ангара, базара и магазина оборудования\nver.2\nМод добавляет фоны ангара, базара и магазина оборудования вместо стандартного фона планеты\n(Мод можно подключать/отключать в любое время игры)\nThe mod adds separate backgrounds for the hangar, bazaar and equipment shop\nver.2\nThe mod adds hangar, bazaar and equipment shop backgrounds instead of the standard planet background\n(The mod can be enabled/disabled at any time during the game)",
+      "full_description": "Мод добавляет отдельные фоны ангара, базара и магазина оборудования вместо стандартного фона планеты\n(Легален)\nThe mod adds separate hangar, bazaar and equipment shop backgrounds instead of the standard planet background\n(Legal)",
+      "section": "FHD_MODS",
+      "versions_differ": false,
+      "mtime": 1790617229,
+      "variants": [
+        {
+          "source": "redux/fhd_mods_redux",
+          "version": "bd5142a5251f556a",
+          "name": "FHD_HangarHD",
+          "depends": [],
+          "conflicts": [
+            "FHD_Hangar",
+            "FHD_Hangar4K",
+            "FHD_HangarFHD",
+            "FHD_Hangar2K"
+          ],
+          "code_files": 3,
+          "asset_files": 3,
+          "path": "descriptors/redux/fhd_mods_redux/FHD_MODS/FHD_HangarHD.json",
+          "mtime": 1790617229
+        },
+        {
+          "source": "universe/fhd_mods_universe",
+          "version": "bd5142a5251f556a",
+          "name": "FHD_HangarHD",
+          "depends": [],
+          "conflicts": [
+            "FHD_Hangar",
+            "FHD_Hangar4K",
+            "FHD_HangarFHD",
+            "FHD_Hangar2K"
+          ],
+          "code_files": 3,
+          "asset_files": 3,
+          "path": "descriptors/universe/fhd_mods_universe/FHD_MODS/FHD_HangarHD.json",
+          "mtime": 1790617229
+        }
+      ]
+    },
+    "FHD_MODS/FHD_LeftStats": {
+      "name": "FHD_LeftStats",
+      "author": "Prolog_D (Отдельное спасибо за тесты \"Алексей Уткин\")",
+      "default_source": "redux/fhd_mods_redux",
+      "description": "одновременное открытие и трюма и информаций пилота\n------------------------------------  ENG  ----------------------------------------\nAllows the cargo hold and pilot information panels to be opened simultaneously.",
+      "full_description": "одновременное открытие и трюма и информаций пилота трюм справа, статистика слева. не коректное отображение с модом FHD_Nanotech\n------------------------------------  ENG  ----------------------------------------\nAllows the cargo hold and pilot information panels to be displayed simultaneously, with the cargo hold on the right and pilot statistics on the left.",
+      "section": "FHD_MODS",
+      "versions_differ": false,
+      "mtime": 1795376518,
+      "variants": [
+        {
+          "source": "redux/fhd_mods_redux",
+          "version": "a75f0c8f6d981314",
+          "name": "FHD_LeftStats",
+          "depends": [],
+          "conflicts": [],
+          "code_files": 5,
+          "asset_files": 11,
+          "path": "descriptors/redux/fhd_mods_redux/FHD_MODS/FHD_LeftStats.json",
+          "mtime": 1795376518
+        },
+        {
+          "source": "universe/fhd_mods_universe",
+          "version": "a75f0c8f6d981314",
+          "name": "FHD_LeftStats",
+          "depends": [],
+          "conflicts": [],
+          "code_files": 5,
+          "asset_files": 11,
+          "path": "descriptors/universe/fhd_mods_universe/FHD_MODS/FHD_LeftStats.json",
+          "mtime": 1795376518
+        }
+      ]
+    },
+    "FHD_MODS/FHD_LOTOStations": {
+      "name": "FHD_LOTOStations",
+      "author": "Prolog_D",
+      "default_source": "redux/fhd_mods_redux",
+      "description": "Поиск Космических Станций + Лотерея\nver.4.8 FINAL\nПоиск станций во всех открытых секторах и полугодовая галактическая лотерея.\n(Установка: Mods\\FHD_MODS\\FHD_LOTOStations)\n------------------------------------  ENG  ----------------------------------------\nSpace Station Search + Lottery\nver.4.8 FINAL\nSearch for stations in all discovered sectors and a semi-annual galactic lottery.\n(Installation: Mods\\FHD_MODS\\FHD_LOTOStations)",
+      "full_description": "Позволяет найти станции выбранного типа с указанием системы, сектора, станции и расы владельца. Для пиратских станций дополнительно указывается раса экипажа.\nЛотерея: раз в 182 игровых дня на 60 дней выбирается одна случайная станция. Участие бесплатное и разрешена только одна попытка за розыгрыш.\nЗащита: результат фиксируется во внешнем журнале до выдачи приза; загрузка старого SAV не позволяет переиграть число и восстанавливает уже выигранный приз.\nНаграды: отдельные таблицы по стороне и фактическому званию. Точное совпадение даёт деньги и на высших званиях дополнительный шанс корпуса; + - 1 — оборудование; + - 2 — микромодуль или артефакт согласно званию.\nБаланс: обычное оборудование имеет случайную расу и тип, ЧД-оборудование остаётся ЧД; вес базового/обычного/среднего от 10 до 100 т., хорошего и выше от 10 до 40 т. Оборудование и микромодули ограничены текущим ГТУ; артефакты от ГТУ не зависят.\n(Легален)\n------------------------------------  ENG  ----------------------------------------\nAllows you to find stations of the selected type, indicating the system, sector, station name, and the owner's race. For pirate stations, the crew's race is additionally specified.\nLottery: once every 182 game days, one random station is selected for 60 days. Participation is free and only one attempt is allowed per draw.\nProtection: the result is recorded in an external log before the prize is issued; loading an old SAV does not allow you to reroll the number and will restore the already won prize.\nRewards: separate tables based on faction and actual rank. An exact match grants money and, at higher ranks, an additional chance for a hull; + - 1 grants equipment; + - 2 grants a micromodule or artifact according to rank.\nBalance: standard equipment has a random race and type, BH (Black Hole) equipment remains BH; the weight of basic/common/average is from 10 to 100 t., good and higher is from 10 to 40 t. Equipment and micromodules are limited by the current GTL (Galactic Tech Level); artifacts do not depend on the GTL.\n(Legal)",
+      "section": "FHD_MODS",
+      "versions_differ": false,
+      "mtime": 1790158719,
+      "variants": [
+        {
+          "source": "redux/fhd_mods_redux",
+          "version": "8cb57658dd848a23",
+          "name": "FHD_LOTOStations",
+          "depends": [],
+          "conflicts": [],
+          "code_files": 5,
+          "asset_files": 11,
+          "path": "descriptors/redux/fhd_mods_redux/FHD_MODS/FHD_LOTOStations.json",
+          "mtime": 1790158719
+        },
+        {
+          "source": "universe/fhd_mods_universe",
+          "version": "8cb57658dd848a23",
+          "name": "FHD_LOTOStations",
+          "depends": [],
+          "conflicts": [],
+          "code_files": 5,
+          "asset_files": 11,
+          "path": "descriptors/universe/fhd_mods_universe/FHD_MODS/FHD_LOTOStations.json",
+          "mtime": 1790158719
+        }
+      ]
+    },
+    "FHD_MODS/FHD_MasterTools": {
+      "name": "FHD_MasterTools",
+      "author": "Prolog_D",
+      "default_source": "redux/fhd_mods_redux",
+      "description": "инструмент для разработчиков и тестирования функций\nВерсия 3.53\n------------------------------------  ENG  ----------------------------------------\nDeveloper and Function Testing Tools\nVersion 3.53",
+      "full_description": "FHD_MasterTools предназначен для тестирования различных механик. Создание планет,телепортация,оборудование,манипуляция с характеристиками пилота и многие другие полезные функций. Этот мод можно безопасно отключить в настройках игры в разделе «FHD ОТКЛЮЧИТЬ», следуя инструкции в разделе.\n------------------------------------  ENG  ----------------------------------------\nFHD_MasterTools is designed for testing various game mechanics. Planet creation, teleportation, equipment management, manipulation of pilot attributes, and many other useful features. This mod can be safely uninstalled in the game Settings under the \"FHD Uninstall\" section by following the instructions there.",
+      "section": "FHD_MODS",
+      "versions_differ": false,
+      "mtime": 1796821476,
+      "variants": [
+        {
+          "source": "redux/fhd_mods_redux",
+          "version": "6743404012925d34",
+          "name": "FHD_MasterTools",
+          "depends": [],
+          "conflicts": [
+            "DevKit"
+          ],
+          "code_files": 7,
+          "asset_files": 146,
+          "path": "descriptors/redux/fhd_mods_redux/FHD_MODS/FHD_MasterTools.json",
+          "mtime": 1796821476
+        },
+        {
+          "source": "universe/fhd_mods_universe",
+          "version": "6743404012925d34",
+          "name": "FHD_MasterTools",
+          "depends": [],
+          "conflicts": [
+            "DevKit"
+          ],
+          "code_files": 7,
+          "asset_files": 146,
+          "path": "descriptors/universe/fhd_mods_universe/FHD_MODS/FHD_MasterTools.json",
+          "mtime": 1796821476
+        }
+      ]
+    },
+    "FHD_MODS/FHD_Nanogenesis": {
+      "name": "FHD_Nanogenesis",
+      "author": "Prolog_D",
+      "default_source": "redux/fhd_mods_redux",
+      "description": "Наногенезис (FHD_Nanogenesis)\nver.2.0\n8 уникальных обликов корпуса для FHD_Nanotech.\n------------------------------------  ENG  ----------------------------------------\nNanogenesis (FHD_Nanogenesis)\nver.2.0\n8 unique hull skins for FHD_Nanotech.",
+      "full_description": "Добавляет 8 уникальных обликов корпуса (Наногенез, Симбионт, Эон, Конструкт, Атлас, Аврора, Гелиос, Ирида) для мода FHD_Nanotech v2.0 Этот мод можно безопасно отключить вместе с FHD_Nanotech в настройках игры в разделе «FHD ОТКЛЮЧИТЬ», следуя инструкции в разделе.\nУстановка: Mods\\FHD_MODS\\FHD_Nanogenesis\n------------------------------------  ENG  ----------------------------------------\nAdds 8 unique hull appearances (Nanogenesis, Symbiont, Aeon, Construct, Atlas, Aurora, Helios, Irida) for FHD_Nanotech v2.0 This mod can be safely uninstalled alongside FHD_Nanotech in the game Settings under the \"FHD Uninstall\" section by following the instructions there.\nInstallation: Mods\\FHD_MODS\\FHD_Nanogenesis",
+      "section": "FHD_MODS",
+      "versions_differ": false,
+      "mtime": 1797208810,
+      "variants": [
+        {
+          "source": "redux/fhd_mods_redux",
+          "version": "e29a0f242c3bbcba",
+          "name": "FHD_Nanogenesis",
+          "depends": [
+            "FHD_Nanotech"
+          ],
+          "conflicts": [],
+          "code_files": 6,
+          "asset_files": 1,
+          "path": "descriptors/redux/fhd_mods_redux/FHD_MODS/FHD_Nanogenesis.json",
+          "mtime": 1797208810
+        },
+        {
+          "source": "universe/fhd_mods_universe",
+          "version": "e29a0f242c3bbcba",
+          "name": "FHD_Nanogenesis",
+          "depends": [
+            "FHD_Nanotech"
+          ],
+          "conflicts": [],
+          "code_files": 6,
+          "asset_files": 1,
+          "path": "descriptors/universe/fhd_mods_universe/FHD_MODS/FHD_Nanogenesis.json",
+          "mtime": 1797208810
+        }
+      ]
+    },
+    "FHD_MODS/FHD_Nanotech": {
+      "name": "FHD_Nanotech",
+      "author": "Prolog_D",
+      "default_source": "redux/fhd_mods_redux",
+      "description": "Нанотехник (FHD_Nanotech)\nver.2.0.5\nПрокачиваемый корпус 0-40 ур., 20 талантов, 3 Бога, шкала сложности 50-200%, без DLL.\n------------------------------------  ENG  ----------------------------------------\nNanotech Hull (FHD_Nanotech)\nver.2.0.5\nUpgradeable Lv.0-40 hull, 20 talents, 3 Gods, 50-200% difficulty scaling, zero DLL.",
+      "full_description": "Добавляет прокачиваемый корпус Нанотехника (0-40 ур., 20 ребалансированных талантов, выбор Бога на 20 ур. — Блазер/Келлер/Террон, динамический масштаб опыта и размера корпуса по сложности 50/100/150/200%, обмен нодов и протоплазмы 10:1). До ГТУ 5 корпус продаётся на Научных и Военных станциях через штатный диалог «Купить нанокорпус» (всегда 0 ур. по расчётной цене от ГТУ; там же доступен сброс любого таланта за 500 нодов и 100000 cr), а с ГТУ 5 появляется и в обычных магазинах. Без FHD_Nanogenesis смена облика продолжается на 20, 22, 25, 27, 31, 34, 37 и 39 ур.; при подключённом FHD_Nanogenesis 8 уникальных обликов выпадают на 20, 23, 26, 29, 32, 35, 38 и 40 ур., а обычные/модовые корпуса чередуются на 22, 25, 27, 31, 34, 37 и 39 ур. Поддерживает нативное масштабирование FHD_GameScale2 (100%-200%), авто-адаптацию с FHD_LeftStats, совместимость с FHD_Artifacts и «Трансформацию генов» на 40 ур.\nУстановка: Mods\\FHD_MODS\\FHD_Nanotech\n------------------------------------  ENG  ----------------------------------------\nAdds an upgradeable Nanotech hull (Lv.0-40, 20 rebalanced talents, Lv.20 God choice — Blazer/Keller/Terron, dynamic 50/100/150/200% difficulty scaling for XP and hull size, 10:1 nodes and protoplasm exchange). Before GTU 5 the hull is sold via a native dialog at Science/Military stations (always Lv.0 at GTU-calculated price; also offers resetting any talent for 500 nodes + 100000 cr), and spawns in regular shops from GTU 5+. Without FHD_Nanogenesis hull evolution continues at Lv.20, 22, 25, 27, 31, 34, 37 and 39; with FHD_Nanogenesis installed, all 8 unique skins appear at Lv.20, 23, 26, 29, 32, 35, 38 and 40 while standard/mod hulls interleave at Lv.22, 25, 27, 31, 34, 37 and 39. Features native FHD_GameScale2 (100%-200%) scaling, automatic FHD_LeftStats mirroring, FHD_Artifacts integration, and Lv.40 Gene Transformation.\nInstallation: Mods\\FHD_MODS\\FHD_Nanotech",
+      "section": "FHD_MODS",
+      "versions_differ": false,
+      "mtime": 1797497862,
+      "variants": [
+        {
+          "source": "redux/fhd_mods_redux",
+          "version": "266bc376de979ec7",
+          "name": "FHD_Nanotech",
+          "depends": [],
+          "conflicts": [],
+          "code_files": 6,
+          "asset_files": 1,
+          "path": "descriptors/redux/fhd_mods_redux/FHD_MODS/FHD_Nanotech.json",
+          "mtime": 1797497862
+        },
+        {
+          "source": "universe/fhd_mods_universe",
+          "version": "266bc376de979ec7",
+          "name": "FHD_Nanotech",
+          "depends": [],
+          "conflicts": [],
+          "code_files": 6,
+          "asset_files": 1,
+          "path": "descriptors/universe/fhd_mods_universe/FHD_MODS/FHD_Nanotech.json",
+          "mtime": 1797497862
+        }
+      ]
+    },
+    "FHD_MODS/FHD_Navigator": {
+      "name": "FHD_Navigator",
+      "author": "Prolog_D",
+      "default_source": "redux/fhd_mods_redux",
+      "description": "Навигатор: время полёта по маршруту\n0.2.9 UNIVERSAL\n------------------------------------  ENG  ----------------------------------------\nNavigator: route flight time\n0.2.9 UNIVERSAL",
+      "full_description": "Скриптовый расчёт примерных дней полёта по ручному маршруту. Без собственной DLL, фиксированных адресов и проверки хеша EXE. Точки отслеживаются через штатные элементы галактической карты. Учитывает остаток топлива, необходимые дозаправки с посадкой/взлётом и начальный взлёт. Гиперперелёт считается отдельно для каждого участка; полёт внутри систем приблизительный, по прямой.\nНавигатор запускает установленный FHD_Autopilot 2.04/2.05 по выбранному маршруту. Кнопка появляется после открытия штатной анимации.\n------------------------------------  ENG  ----------------------------------\nScript-based estimation of travel days along a manual route. Uses no custom DLL, hardcoded memory addresses, or EXE hash checks. Waypoints are tracked via native galaxy map UI elements. Accounts for remaining fuel, required refueling stops (including landing/takeoff), and initial takeoff. Hyperjumps are calculated separately for each leg; in-system flight is estimated along a straight line.\nNavigator launches the installed FHD_Autopilot 2.04/2.05 along the selected route. The button appears after the default animation opens.",
+      "section": "FHD_MODS",
+      "versions_differ": false,
+      "mtime": 1796474548,
+      "variants": [
+        {
+          "source": "redux/fhd_mods_redux",
+          "version": "b7e58ebbd07560c3",
+          "name": "FHD_Navigator",
+          "depends": [],
+          "conflicts": [],
+          "code_files": 4,
+          "asset_files": 1,
+          "path": "descriptors/redux/fhd_mods_redux/FHD_MODS/FHD_Navigator.json",
+          "mtime": 1796474548
+        },
+        {
+          "source": "universe/fhd_mods_universe",
+          "version": "b7e58ebbd07560c3",
+          "name": "FHD_Navigator",
+          "depends": [],
+          "conflicts": [],
+          "code_files": 4,
+          "asset_files": 1,
+          "path": "descriptors/universe/fhd_mods_universe/FHD_MODS/FHD_Navigator.json",
+          "mtime": 1796474548
+        }
+      ]
+    },
+    "FHD_MODS/FHD_QuickQuest": {
+      "name": "FHD_QuickQuest",
+      "author": "Prolog_D",
+      "default_source": "redux/fhd_mods_redux",
+      "description": "Добавляет в игру наёмника Джона Доу, который за плату выполнит за вас любое задание.\nver.1.2.5.\n(Мод можно подключать/отключать в любое время игры)\n------------------------------------  ENG  ----------------------------------------\nAdds mercenary John Doe to the game, who will complete any mission for a fee.\n(The mod can be enabled/disabled at any time during the game)",
+      "full_description": "Добавляет в игру наёмника Джона Доу, который за определённый процент от награды пройдёт текстовый квест вместо вас. Включает 11 случайных диалогов, ставку от 10 до 25% и мгновенное списание средств.\n------------------------------------  ENG  ----------------------------------------\nAdds mercenary John Doe to the game, who will complete text quests for you in exchange for a percentage of the reward. Features 11 random dialogues, a 10 - 25% fee rate, and instant payment deduction.",
+      "section": "FHD_MODS",
+      "versions_differ": false,
+      "mtime": 1795019826,
+      "variants": [
+        {
+          "source": "redux/fhd_mods_redux",
+          "version": "6aa9ca4f324c362a",
+          "name": "FHD_QuickQuest",
+          "depends": [],
+          "conflicts": [],
+          "code_files": 5,
+          "asset_files": 163,
+          "path": "descriptors/redux/fhd_mods_redux/FHD_MODS/FHD_QuickQuest.json",
+          "mtime": 1795019826
+        },
+        {
+          "source": "universe/fhd_mods_universe",
+          "version": "6aa9ca4f324c362a",
+          "name": "FHD_QuickQuest",
+          "depends": [],
+          "conflicts": [],
+          "code_files": 5,
+          "asset_files": 163,
+          "path": "descriptors/universe/fhd_mods_universe/FHD_MODS/FHD_QuickQuest.json",
+          "mtime": 1795019826
+        }
+      ]
+    },
+    "FHD_MODS/FHD_SET": {
+      "name": "FHD_SET",
+      "author": "Prolog_D",
+      "default_source": "redux/fhd_mods_redux",
+      "description": "FHD_SET - 22 комплекта снаряжения\nver.2.6.7\n15 базовых + 4 скрытых реликта + 3 аномальных комплекта со случайными эффектами.\n------------------------------------  ENG  ----------------------------------------\nFHD_SET - 22 Equipment Sets\nver.2.6.7\n15 standard + 4 hidden relics + 3 unknown sets with random-roll effects.",
+      "full_description": "В игру добавлено 22 комплекта (110 предметов): 15 базовых (ГТУ 1 - 8), 4 скрытых тёмно-коричневых реликта (ГТУ 8, не отображаются в поиске) и 3 неизвестных аномальных комплекта («Аномалия», «Мираж», «Хаос» - ГТУ 3, 4 и 6), эффекты которых случайно раскрываются и закрепляются при первой активации 3/5, 4/5 и 5/5. Каждый предмет создаётся гаальским и фиксируется на уровне ГТУ своего комплекта. Универсальный баланс под оригинал и FairanBalance. Поисковый модуль нельзя выбросить или продать до появления финальных SET (ГТУ 8), но можно хранить на складе; после ГТУ 8 его можно выбросить. Этот мод можно безопасно отключить в настройках игры в разделе «FHD ОТКЛЮЧИТЬ», следуя инструкции в разделе.\nУстановка: Mods\\FHD_MODS\\FHD_SET\n------------------------------------  ENG  ----------------------------------------\n22 sets (110 items) have been added to the game: 15 standard sets (GTL 1 - 8), 4 hidden dark-brown relic sets (GTL 8, excluded from the search module), and 3 unknown anomaly sets (Anomaly, Mirage, Chaos - GTL 3, 4, and 6) whose bonuses roll randomly and lock permanently upon first 3/5, 4/5, and 5/5 activation. Every item is generated as Gaalian and locked to its set's GTL level. Universally balanced for vanilla and FairanBalance. The search module cannot be dropped or sold until the final GTL 8 sets appear (can be stored in warehouse); after GTL 8 it can be dropped. This mod can be safely uninstalled in the game Settings under the \"FHD Uninstall\" section by following the instructions there.\nInstallation: Mods\\FHD_MODS\\FHD_SET",
+      "section": "FHD_MODS",
+      "versions_differ": false,
+      "mtime": 1797203762,
+      "variants": [
+        {
+          "source": "redux/fhd_mods_redux",
+          "version": "305467ba5af433be",
+          "name": "FHD_SET",
+          "depends": [],
+          "conflicts": [
+            "EvoFreeInflation",
+            "EvoNoInflation",
+            "FHD_Ultra0"
+          ],
+          "code_files": 4,
+          "asset_files": 0,
+          "path": "descriptors/redux/fhd_mods_redux/FHD_MODS/FHD_SET.json",
+          "mtime": 1797203762
+        },
+        {
+          "source": "universe/fhd_mods_universe",
+          "version": "305467ba5af433be",
+          "name": "FHD_SET",
+          "depends": [],
+          "conflicts": [
+            "EvoFreeInflation",
+            "EvoNoInflation",
+            "FHD_Ultra0"
+          ],
+          "code_files": 4,
+          "asset_files": 0,
+          "path": "descriptors/universe/fhd_mods_universe/FHD_MODS/FHD_SET.json",
+          "mtime": 1797203762
+        }
+      ]
+    },
+    "FHD_MODS/FHD_Trade": {
+      "name": "FHD_Trade",
+      "author": "Prolog_D",
+      "default_source": "redux/fhd_mods_redux",
+      "description": "Системный Торговый Монитор\nver.6.5.4\nПоиск торговых маршрутов, наличие товара, сортировка и графические метки покупки и продажи.\n(Мод можно подключать/отключать в любой момент игры)\n------------------------------------  ENG  ----------------------------------------\nSystem Trade Monitor\nver.6.5.4\nSearch for trade routes, item availability, sorting, and graphical buy and sell markers.\n(The mod can be enabled/disabled at any time during the game)",
+      "full_description": "Ищет роскошь, технику, оружие, наркотики, алкоголь, медикаменты, еду и минералы в открытых секторах, показывает цены и наличие. Поиск в выбранной системе сравнивает покупку на населенных планетах текущей системы с продажей на населенных планетах выбранной системы и в начале партии стоит 15 кредитов. Глобальный поиск трех самых выгодных маршрутов в начале стоит 100 кредитов. Стоимость обеих услуг автоматически растет со временем игры и достигает максимума примерно к 3327 году. Зеленая метка показывает место покупки, розовая - место продажи. Маршрут записывается в информационный трей.\n(Легален)\n------------------------------------  ENG  ----------------------------------------\nSearches for luxury goods, machinery, weapons, narcotics, alcohol, medicine, food, and minerals in open sectors, displaying prices and availability. Searching in a selected system compares buying on populated planets in the current system with selling on populated planets in the selected system, and costs 15 credits at the start of the game. A global search for the three most profitable routes initially costs 100 credits. The cost of both services automatically increases over time, reaching its maximum around the year 3327. A green marker indicates the purchase location, and a pink marker indicates the sale location. The route is recorded in the information log.\n(Legal)",
+      "section": "FHD_MODS",
+      "versions_differ": false,
+      "mtime": 1796476888,
+      "variants": [
+        {
+          "source": "redux/fhd_mods_redux",
+          "version": "fbddaaf4113ac1c9",
+          "name": "FHD_Trade",
+          "depends": [],
+          "conflicts": [
+            "EvoFreeInflation",
+            "EvoNoInflation"
+          ],
+          "code_files": 5,
+          "asset_files": 56,
+          "path": "descriptors/redux/fhd_mods_redux/FHD_MODS/FHD_Trade.json",
+          "mtime": 1796476888
+        },
+        {
+          "source": "universe/fhd_mods_universe",
+          "version": "fbddaaf4113ac1c9",
+          "name": "FHD_Trade",
+          "depends": [],
+          "conflicts": [
+            "EvoFreeInflation",
+            "EvoNoInflation"
+          ],
+          "code_files": 5,
+          "asset_files": 56,
+          "path": "descriptors/universe/fhd_mods_universe/FHD_MODS/FHD_Trade.json",
+          "mtime": 1796476888
+        }
+      ]
+    },
+    "FHD_MODS/FHD_Wormhole": {
+      "name": "FHD_Wormhole",
+      "author": "Prolog_D",
+      "default_source": "redux/fhd_mods_redux",
+      "description": "ver.0.7.4 NATIVE NODLL TEST\nver.0.7.4 NATIVE NODLL TEST",
+      "full_description": "Серия обычных корпусов и штатные WH-двигатели на разных уровнях технологии. Без DLL и фоновых обходов. Нативная редкость; квоты на сектор нет.\nПоиск: WH, wh, Wh, ЧВ, чв, Чв. Проверка в игре обязательна. Не отключать мод посреди прохождения.\nNormal-hull series and native WH engine offers across technology levels. No DLL or background shop scans. Native rarity; no sector quota.\nSearch: WH/ЧВ, case-insensitive. Requires in-game testing. Do not disable mid-playthrough.",
+      "section": "FHD_MODS",
+      "versions_differ": false,
+      "mtime": 1792800000,
+      "variants": [
+        {
+          "source": "redux/fhd_mods_redux",
+          "version": "74e801e02e1df32e",
+          "name": "FHD_Wormhole",
+          "depends": [],
+          "conflicts": [],
+          "code_files": 5,
+          "asset_files": 7,
+          "path": "descriptors/redux/fhd_mods_redux/FHD_MODS/FHD_Wormhole.json",
+          "mtime": 1792800000
+        },
+        {
+          "source": "universe/fhd_mods_universe",
+          "version": "74e801e02e1df32e",
+          "name": "FHD_Wormhole",
+          "depends": [],
+          "conflicts": [],
+          "code_files": 5,
+          "asset_files": 7,
+          "path": "descriptors/universe/fhd_mods_universe/FHD_MODS/FHD_Wormhole.json",
+          "mtime": 1792800000
+        }
+      ]
+    },
+    "FHD_MODS/FHD_FON/FHDBG": {
       "name": "FHDBG",
       "author": "Prolog_D",
       "default_source": "redux/fhd_prologde_redux",
-      "description": "Пак c Full HD фонами для мода на разнообразные фоны",
-      "full_description": "В игру добавлено более 300 различных фонов для населённых планет, правительств и станций. Каждый фон соответствует своей расе и уникальному стилю, что делает прохождение более разнообразным и избавляет игру от однообразия.\n(можно подключать/отключать в течение партии)\n(легален)",
-      "section": "FHD_FON",
+      "description": "Пак c Full HD фонами для мода на разнообразные фоны\n(Мод можно подключать/отключать в любое время игры)\n------------------------------------  ENG  ----------------------------------------\nFull HD Background Pack for the Diverse Backgrounds Mod\n(The mod can be enabled/disabled at any time during the game)",
+      "full_description": "В игру добавлено более 300 различных фонов для населённых планет, правительств и станций. Каждый фон соответствует своей расе и уникальному стилю, что делает прохождение более разнообразным и избавляет игру от однообразия.\n(Легален)\n------------------------------------  ENG  ----------------------------------------\nAround 300 unique backgrounds for inhabited planets, governments, and stations have been added to the game. Each background is tailored to its respective race and visual style, adding more variety to your playthrough and eliminating the game's repetitive atmosphere.\n(Legal)",
+      "section": "FHD_MODS",
       "versions_differ": false,
-      "mtime": 1783263287,
+      "mtime": 1788604907,
       "variants": [
         {
           "source": "redux/fhd_prologde_redux",
-          "version": "e77755335cde2220",
+          "version": "fc41070d130b3780",
           "name": "FHDBG",
           "depends": [
             "FHDDynamicBG"
@@ -10908,12 +11634,12 @@
           ],
           "code_files": 4,
           "asset_files": 1,
-          "path": "descriptors/redux/fhd_prologde_redux/FHD_FON/FHDBG.json",
-          "mtime": 1783263287
+          "path": "descriptors/redux/fhd_prologde_redux/FHD_MODS/FHD_FON/FHDBG.json",
+          "mtime": 1788604907
         },
         {
           "source": "universe/fhd_prologde_universe",
-          "version": "e77755335cde2220",
+          "version": "fc41070d130b3780",
           "name": "FHDBG",
           "depends": [
             "FHDDynamicBG"
@@ -10924,24 +11650,24 @@
           ],
           "code_files": 4,
           "asset_files": 1,
-          "path": "descriptors/universe/fhd_prologde_universe/FHD_FON/FHDBG.json",
-          "mtime": 1783263287
+          "path": "descriptors/universe/fhd_prologde_universe/FHD_MODS/FHD_FON/FHDBG.json",
+          "mtime": 1788604907
         }
       ]
     },
-    "FHD_FON/FHDDynamicBG": {
+    "FHD_MODS/FHD_FON/FHDDynamicBG": {
       "name": "FHDDynamicBG",
       "author": "Prolog_D",
       "default_source": "redux/fhd_prologde_redux",
-      "description": "Добавлено 300+ Full HD фонов для планет и станций",
-      "full_description": "В игру добавлено более 300 различных фонов для населённых планет, правительств и станций. Каждый фон соответствует своей расе и уникальному стилю, что делает прохождение более разнообразным и избавляет игру от однообразия.\nПодключение этих модов добавит фонов в общий набор фонов:\n- FHDBG (куча фонов планет и станций)\n- KlaxonsCoalitionBG (фоны планет из КР2)\n- KlaxonsStationsBG (фоны станций из КР2)\n- FairanBG (фоны планет)\n- PolarCoalitionBG (фоны планет)\n- PolarStationsBG (фоны станций)\n- PolarPirateBG (фоны пиратских планет)\n<clr></clr>\nЧтобы отключить мод во время партии, нужно:\n- ввести этот код в консоль девкита или чита SUDO:\nShipDeleteCustomShipInfo(Player(),'Player_FHDDynamicBG');\n- сохраниться\n- отключить мод\n- загрузить сейв и играть дальше, все фоны сбросятся на обычные\n<clr></clr>\n(легален)\n(мод сам по себе контента не добавляет)",
-      "section": "FHD_FON",
+      "description": "Добавлено 300+ Full HD фонов для планет и станций\n(Мод можно подключать/отключать в любое время игры)\n------------------------------------  ENG  ----------------------------------------\nAdded 300+ Full HD backgrounds for planets and stations.\n(The mod can be enabled/disabled at any time during the game)",
+      "full_description": "В игру добавлено более 300 различных фонов для населённых планет, правительств и станций. Каждый фон соответствует своей расе и уникальному стилю, что делает прохождение более разнообразным и избавляет игру от однообразия.\nПодключение этих модов добавит фонов в общий набор фонов:\n- FHDBG (куча фонов планет и станций)\n- KlaxonsCoalitionBG (фоны планет из КР2)\n- KlaxonsStationsBG (фоны станций из КР2)\n- FairanBG (фоны планет)\n- PolarCoalitionBG (фоны планет)\n- PolarStationsBG (фоны станций)\n- PolarPirateBG (фоны пиратских планет)\nЧтобы отключить мод во время партии, нужно:- ввести этот код в консоль девкита или чита SUDO:ShipDeleteCustomShipInfo(Player(),'Player_FHDDynamicBG');- сохраниться- отключить мод- загрузить сейв и играть дальше, все фоны сбросятся на обычные\n(легален)\n(мод сам по себе контента не добавляет)\n--------------------------------------------------------------------------------------- ENG -------------------------------------------------------------------------------------\nAround 300 unique backgrounds for inhabited planets, governments, and stations have been added to the game. Each background is tailored to its respective race and visual style, adding more variety to your playthrough and eliminating the game's repetitive atmosphere.\nEnabling of this mods will add backgrounds in total set of backgrounds:\n- FHDBG (a lot of backgrounds for planets and stations)\n- KlaxonsCoalitionBG (backgrounds of planets from SR2)\n- KlaxonsStationsBG (backgrounds of stations from SR2)\n- FairanBG (backgrounds of planets)\n- PolarCoalitionBG (backgrounds of planets)\n- PolarStationsBG (backgrounds of stations)\n- PolarPirateBG (backgrounds of pirate planets)\nFor disabling this mod during the game you need:- enter this code in DevKit or SUDO-cheat console:ShipDeleteCustomShipInfo(Player(),'Player_FHDDynamicBG');- make a save- disable mod- load save and play. All backgrounds will change on default ones.\n(legal)\n(mod for delelopers)",
+      "section": "FHD_MODS",
       "versions_differ": false,
-      "mtime": 1783263271,
+      "mtime": 1788604915,
       "variants": [
         {
           "source": "redux/fhd_prologde_redux",
-          "version": "29c8e648563359b5",
+          "version": "0706c089f26fbdcb",
           "name": "FHDDynamicBG",
           "depends": [
             "FHDBG"
@@ -10952,13 +11678,13 @@
             "DenNightBG"
           ],
           "code_files": 5,
-          "asset_files": 0,
-          "path": "descriptors/redux/fhd_prologde_redux/FHD_FON/FHDDynamicBG.json",
-          "mtime": 1783263271
+          "asset_files": 27,
+          "path": "descriptors/redux/fhd_prologde_redux/FHD_MODS/FHD_FON/FHDDynamicBG.json",
+          "mtime": 1788604915
         },
         {
           "source": "universe/fhd_prologde_universe",
-          "version": "29c8e648563359b5",
+          "version": "0706c089f26fbdcb",
           "name": "FHDDynamicBG",
           "depends": [
             "FHDBG"
@@ -10969,25 +11695,25 @@
             "DenNightBG"
           ],
           "code_files": 5,
-          "asset_files": 0,
-          "path": "descriptors/universe/fhd_prologde_universe/FHD_FON/FHDDynamicBG.json",
-          "mtime": 1783263271
+          "asset_files": 27,
+          "path": "descriptors/universe/fhd_prologde_universe/FHD_MODS/FHD_FON/FHDDynamicBG.json",
+          "mtime": 1788604915
         }
       ]
     },
-    "FHD_FON/FHDNightBG": {
+    "FHD_MODS/FHD_FON/FHDNightBG": {
       "name": "FHDNightBG",
       "author": "Prolog_D",
       "default_source": "redux/fhd_prologde_redux",
-      "description": "Добавляет 10 ночных фонов планет и 10 ночных фонов правительств",
-      "full_description": "Добавляет 10 ночных фонов планет и 10 ночных фонов правительств.\n(можно подключать/отключать в течение партии)\n(легален)",
-      "section": "FHD_FON",
+      "description": "Добавляет 10 ночных фонов планет и 10 ночных фонов правительств\n------------------------------------  ENG  ----------------------------------------\nAdd 20 night planet backgrounds",
+      "full_description": "Добавляет 10 ночных фонов планет и 10 ночных фонов правительств.\n(можно подключать/отключать в течение партии)\n(легален)\n------------------------------------  ENG  ----------------------------------------\nAdd 20 night planet backgrounds.\n(can be enabled/disabled during the game)\n(legal)",
+      "section": "FHD_MODS",
       "versions_differ": false,
-      "mtime": 1783263257,
+      "mtime": 1788604923,
       "variants": [
         {
           "source": "redux/fhd_prologde_redux",
-          "version": "561848142355f090",
+          "version": "18871fa6f79d5621",
           "name": "FHDNightBG",
           "depends": [
             "FHDDynamicBG"
@@ -10998,12 +11724,12 @@
           ],
           "code_files": 4,
           "asset_files": 1,
-          "path": "descriptors/redux/fhd_prologde_redux/FHD_FON/FHDNightBG.json",
-          "mtime": 1783263257
+          "path": "descriptors/redux/fhd_prologde_redux/FHD_MODS/FHD_FON/FHDNightBG.json",
+          "mtime": 1788604923
         },
         {
           "source": "universe/fhd_prologde_universe",
-          "version": "561848142355f090",
+          "version": "18871fa6f79d5621",
           "name": "FHDNightBG",
           "depends": [
             "FHDDynamicBG"
@@ -11014,48 +11740,48 @@
           ],
           "code_files": 4,
           "asset_files": 1,
-          "path": "descriptors/universe/fhd_prologde_universe/FHD_FON/FHDNightBG.json",
-          "mtime": 1783263257
+          "path": "descriptors/universe/fhd_prologde_universe/FHD_MODS/FHD_FON/FHDNightBG.json",
+          "mtime": 1788604923
         }
       ]
     },
-    "FHD_SpaceBG": {
+    "FHD_MODS/FHD_SpaceBG": {
       "name": "FHD_SpaceBG",
       "author": "Prolog_D",
       "default_source": "redux/fhd_prologde_redux",
-      "description": "25 Новых фонов систем c разрешением 3000х2048 + папка с 74 фонами",
-      "full_description": "Все звездные системы получили новые обновленные фоны, которые значительно улучшают общее восприятие игровой атмосферы. Также добавлена папка с 74 дополнительными фонами, чтобы каждый мог выбрать оформление по своему вкусу. Как установить: Откройте папку: mods -> FHD_SpaceBG -> DATA -> FON. Выберите понравившийся фон. Переименуйте его в то же название, что и у фона, который хотите заменить. Скопируйте файл с заменой в папку BGObj.",
-      "section": "FHD_FON",
+      "description": "25 Новых фонов систем c разрешением 3000х2048 + папка с 74 фонами\n(Мод можно подключать/отключать в любое время игры)\n------------------------------------  ENG  ----------------------------------------\n25 New System Backgrounds 3000х2048 + Folder with 74 backgrounds\n(The mod can be enabled/disabled at any time during the game)",
+      "full_description": "Все звездные системы получили новые обновленные фоны, которые значительно улучшают общее восприятие игровой атмосферы. Также добавлена папка с 74 дополнительными фонами, чтобы каждый мог выбрать оформление по своему вкусу. Как установить: Откройте папку: mods -> FHD_MODS -> FHD_SpaceBG -> DATA -> FON. Выберите понравившийся фон. Переименуйте его в то же название, что и у фона, который хотите заменить. Скопируйте файл с заменой в папку BGObj.\n------------------------------------  ENG  ----------------------------------------\nAll star systems have received new updated backgrounds that significantly improve the overall atmosphere of the game. A folder with 74 additional backgrounds has also been added, so everyone can choose the look they prefer. How to install: Open the folder: mods -> FHD_MODS -> FHD_SpaceBG -> DATA -> FON. Choose the background you like. Rename it to the same name as the background you want to replace. Copy the file with replacement into the BGObj. folder.",
+      "section": "FHD_MODS",
       "versions_differ": false,
-      "mtime": 1787474754,
+      "mtime": 1788598490,
       "variants": [
         {
           "source": "redux/fhd_prologde_redux",
-          "version": "f138f0b914dffc7f",
+          "version": "330b388271fcd48f",
           "name": "FHD_SpaceBG",
           "depends": [],
           "conflicts": [
             "SkyBG",
             "PolarLights"
           ],
-          "code_files": 3,
-          "asset_files": 264,
-          "path": "descriptors/redux/fhd_prologde_redux/FHD_SpaceBG.json",
-          "mtime": 1787474754
+          "code_files": 2,
+          "asset_files": 216,
+          "path": "descriptors/redux/fhd_prologde_redux/FHD_MODS/FHD_SpaceBG.json",
+          "mtime": 1788598490
         },
         {
           "source": "universe/fhd_prologde_universe",
-          "version": "f138f0b914dffc7f",
+          "version": "330b388271fcd48f",
           "name": "FHD_SpaceBG",
           "depends": [],
           "conflicts": [
             "SkyBG",
             "PolarLights"
           ],
-          "code_files": 3,
-          "asset_files": 264,
-          "path": "descriptors/universe/fhd_prologde_universe/FHD_SpaceBG.json",
-          "mtime": 1787474754
+          "code_files": 2,
+          "asset_files": 216,
+          "path": "descriptors/universe/fhd_prologde_universe/FHD_MODS/FHD_SpaceBG.json",
+          "mtime": 1788598490
         }
       ]
     },
