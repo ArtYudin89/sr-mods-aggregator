@@ -1186,11 +1186,16 @@ def _find_gh():
     return None
 
 
+def _open_output_zip(path, compression=zipfile.ZIP_STORED):
+    # Clamp out-of-range dates only in ZIP headers. Manifests keep the source mtime.
+    return zipfile.ZipFile(path, 'w', compression, allowZip64=True, strict_timestamps=False)
+
+
 def build_code_bundle(camp, units_done):
     """Собрать код-трек лагеря: zip из mods/<camp>/*/{rson,code,meta.json}."""
     DIST.mkdir(parents=True, exist_ok=True)
     zip_path = DIST / f'{camp}-code-{stamp()}.zip'
-    with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as z:
+    with _open_output_zip(zip_path, zipfile.ZIP_DEFLATED) as z:
         for name in units_done:
             ud = MODS / camp / name
             for f in ud.rglob('*'):
@@ -1373,7 +1378,7 @@ def build_asset_track(cfg, units, do_upload, repo_slug, fetch=False, lean=False,
             san = _sanitize_group(grp)
             cn = f'assets-{san}-{base}-{seq:03d}.zip'
             seq += 1
-            with zipfile.ZipFile(uchunks / cn, 'w', zipfile.ZIP_STORED, allowZip64=True) as z:
+            with _open_output_zip(uchunks / cn) as z:
                 for sh in cur:
                     z.write(ext / need[sh][0], sh)
             pending.append((cn, list(cur), grp))
@@ -1535,7 +1540,7 @@ def code_track(cfg):
                 return
             cn = f'code-{usan}-{_sanitize_group(grp)}-{base}-{seq:03d}.zip'
             seq += 1
-            with zipfile.ZipFile(uchunks / cn, 'w', zipfile.ZIP_STORED, allowZip64=True) as z:
+            with _open_output_zip(uchunks / cn) as z:
                 for sh in cur:
                     z.write(code_dir / need[sh], sh)
             pending.append((cn, list(cur), grp))
@@ -1642,7 +1647,7 @@ def fill_missing(cfg, dry=False):
             return
         cn = f'code-fill-{_sanitize_group(grp)}-{base}-{seq:03d}.zip'
         seq += 1
-        with zipfile.ZipFile(uchunks / cn, 'w', zipfile.ZIP_STORED, allowZip64=True) as z:
+        with _open_output_zip(uchunks / cn) as z:
             for sh in cur:
                 z.write(need[sh][1], sh)
         pending.append((cn, list(cur), grp))
@@ -2532,7 +2537,7 @@ def regroup_assets(cfg):
         san = _sanitize_group(grp)
         name = f'assets-{san}-{base}-{counter["seq"]:03d}.zip'
         counter['seq'] += 1
-        with zipfile.ZipFile(out / name, 'w', zipfile.ZIP_STORED, allowZip64=True) as z:
+        with _open_output_zip(out / name) as z:
             for sh in shas:
                 z.write(store / sh, sh)
         new_index['chunks'][name] = {

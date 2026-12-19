@@ -68,10 +68,10 @@
     "Reflection/RefGalamapUpgrade"
   ],
   "github_release_ignore": {
-    "cheniska/Space-Rangers-Mods@redux": ["Universe_Redux_1.6_Fixes_*", "Redux_Changelog_*.txt"],
-    "cheniska/Space-Rangers-Mods@reflection": ["Reflection_1.8*_Fixes*", "Reflection_Changelog_*.txt"],
-    "cheniska/Space-Rangers-Mods@community": ["Community_Changelog_*.txt"],
-    "cheniska/Space-Rangers-Mods@solar": ["Solar_Changelog_*.txt"]
+    "cheniska/Space-Rangers-Mods@redux": ["Universe_Redux_1.6_Fixes_*", "Redux_Changelog_*.txt", "Redux_Sources.zip"],
+    "cheniska/Space-Rangers-Mods@reflection": ["Reflection_1.8*_Fixes*", "Reflection_Changelog_*.txt", "Reflection_Sources.zip"],
+    "cheniska/Space-Rangers-Mods@community": ["Community_Changelog_*.txt", "Community_Sources.zip"],
+    "cheniska/Space-Rangers-Mods@solar": ["Solar_Changelog_*.txt", "Solar_Sources_*.zip", "Solar_Fixes_0.5.[1-6]_*.zip"]
   },
   "units": [
     {
@@ -96,10 +96,10 @@
       "load_order": 20,
       "known_version": "1.7.0",
       "github_release": "https://github.com/cheniska/Space-Rangers-Mods/releases/tag/redux",
-      "assets": ["Redux.1.7.*.fixes.zip"],
+      "assets": ["Redux_fixes.zip"],
       "kind": "file",
       "enabled": true,
-      "note": "Накопительные фиксы под Redux 1.7.x (с декабря 2026 имя файла Redux.1.7.x.fixes.zip; ранее было Redux_Fixes_1.7.0_<sha12>.zip). Фиксы старой 1.6 лежат в том же релизе — в github_release_ignore."
+      "note": "Накопительные фиксы под Redux 1.7.x (с 19.12.2026 постоянное имя Redux_fixes.zip; ранее было Redux.1.7.x.fixes.zip и Redux_Fixes_1.7.0_<sha12>.zip). Фиксы старой 1.6 лежат в том же релизе — в github_release_ignore."
     },
     {
       "name": "original_installer",
@@ -478,12 +478,12 @@
       "load_order": 20,
       "known_version": "0.5",
       "github_release": "https://github.com/cheniska/Space-Rangers-Mods/releases/tag/solar",
-      "assets": ["Solar_Release_0.5_*.zip", "Solar_Fixes_0.5.*.zip"],
-      "overlay": "latest",
+      "assets": ["Solar_Release_0.5_*.zip", "Solar_fixes.zip"],
+      "overlay": true,
       "kind": "file",
       "enabled": true,
       "addon": true,
-      "note": "С 27.11.2026 — релиз GitHub @Chenis_ka (тег solar), до этого папка на GDrive. Пак везёт загрузчик XenoNative (dsound.dll, XenoCore.dll, XenoNative/) — addon: в установку сборки не входит, его файлы игры лаунчер кладёт поверх сборки. Накопительные фиксы Solar_Fixes_0.5.x_*.zip накладываются поверх релиза 0.5 режимом overlay='latest' (берётся последний выпуск, прошлые версии в релизе не считаются «ничьими»); свой Rangers.exe приходит в фиксах."
+      "note": "С 27.11.2026 — релиз GitHub @Chenis_ka (тег solar), до этого папка на GDrive. Пак везёт загрузчик XenoNative (dsound.dll, XenoCore.dll, XenoNative/) — addon: в установку сборки не входит, его файлы игры лаунчер кладёт поверх сборки. Накопительные фиксы Solar_fixes.zip накладываются поверх релиза 0.5 режимом overlay=true (с 19.12.2026 постоянное имя Solar_fixes.zip; прежние Solar_Fixes_0.5.1–0.5.6 — в github_release_ignore); свой Rangers.exe приходит в фиксах."
     },
     {
       "name": "yartmods_redux",
@@ -522,11 +522,11 @@
       "known_version": "",
       "gdrive": "https://drive.google.com/drive/folders/16iY_DzJk7X7NxmegMbqYURLl5C6Q8qTd",
       "kind": "folder",
-      "exclude": ["*(exe)*", "FHD_Animation*", "FHD_FON*", "FHD_SpaceBG*"],
+      "exclude": ["*(exe)*", "FHD_Animation*", "FHD_FON*", "FHD_SpaceBG*", "FHD_Launcher_Setup*"],
       "exclude_paths": ["SOURCE/*"],
       "enabled": true,
       "addon": true,
-      "note": "Обычные моды Prolog_D из общей папки FHD (без загрузчика FHDNative и тяжёлых графических паков). exclude вместо include, чтобы новые обычные моды автора попадали в каталог автоматически; exclude_paths отсекает исходники SOURCE/ из архива FHD_Wormhole."
+      "note": "Обычные моды Prolog_D из общей папки FHD (без загрузчика FHDNative, установщика лаунчера FHD_Launcher_Setup и тяжёлых графических паков). exclude вместо include, чтобы новые обычные моды автора попадали в каталог автоматически; exclude_paths отсекает исходники SOURCE/ из архива FHD_Wormhole."
     },
     {
       "name": "fhd_mods_universe",
@@ -537,7 +537,7 @@
       "known_version": "",
       "gdrive": "https://drive.google.com/drive/folders/16iY_DzJk7X7NxmegMbqYURLl5C6Q8qTd",
       "kind": "folder",
-      "exclude": ["*(exe)*", "FHD_Animation*", "FHD_FON*", "FHD_SpaceBG*"],
+      "exclude": ["*(exe)*", "FHD_Animation*", "FHD_FON*", "FHD_SpaceBG*", "FHD_Launcher_Setup*"],
       "exclude_paths": ["SOURCE/*"],
       "enabled": true,
       "addon": true,
