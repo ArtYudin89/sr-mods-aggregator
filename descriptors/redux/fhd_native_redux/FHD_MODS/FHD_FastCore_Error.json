@@ -4,12 +4,12 @@
   "source": "redux/fhd_native_redux",
   "name": "FHD_FastCore_Error",
   "title": "FHD_FastCore_Error",
-  "author": "FHD",
+  "author": "Prolog_D",
   "section": "FHD_MODS",
   "priority": "10",
-  "description": "FHD FastCore Error 0.2.21 FHDNative — восстановление хода после отключения модов",
-  "full_description": "Защита от пропавших иконок уведомлений, графических шаблонов, скриптов и артефактов при загрузке сохранения. Очистка сейва от осиротевших снарядов, медалей и замен изображений. Защита мостиков и фонов. Оптимизации FastCore.\nПредсимуляция 60 дней. Переведён на FHDNative v1.2.1+ (динамический резолвер 198/198 адресов через FHDCore.dll для любых сборок Rangers.exe). Включается отдельно от FHD_FastCore.",
-  "version": "869ad7364adf5cfa",
+  "description": "FHD FastCore Error\nver.0.3.1\nУскорение игры, перехват ошибок, защита сейвов и панель FAST в Настройках.\n------------------------------------  ENG  ----------------------------------------\nFHD FastCore Error\nver.0.3.1\nGame speedup, error interception, save recovery and FAST panel in Settings.",
+  "full_description": "Ускорение ядра игры (предсимуляция 60-300 дней, сектора, фракции, рейтинг, точные клики хода 1:1), перехват ошибок после отключения модов (заглушки иконок и портретов, 11 защит сейвов, окно предупреждения при критических модах), очистка остатков модов и встроенная модальная панель FAST в Настройках игры с живыми подсказками, фильтрами (Безопасно откл., Опасно откл., Перехваты) и просмотром лога сессии.\nТребования: FHDNative v1.2.1+ (динамический резолвер 198 из 198 адресов).\nУстановка: Mods\\FHD_MODS\\FHD_FastCore_Error\n------------------------------------  ENG  ----------------------------------------\nCore game optimizations (60-300 day galaxy warmup, fast sectors, factions, rating, 1:1 exact turn clicks), error interception after disabling mods (icon and portrait fallbacks, 11 save guards, critical-mod warning popup), instant mod-remnant cleanup and an in-game modal FAST panel in Game Settings with live tooltips, category filters (Safe Disabled, Risk Disabled, Intercepts) and session log viewer.\nRequirements: FHDNative v1.2.1+ (198 of 198 dynamic address resolver).\nInstallation: Mods\\FHD_MODS\\FHD_FastCore_Error",
+  "version": "b340c4cbd203835b",
   "depends": [],
   "conflicts": [
     "FHD_FastCore",
@@ -19,26 +19,138 @@
     "FHD_FastNewGame"
   ],
   "chunk_index_url": "https://huggingface.co/datasets/Artyudin/sr-mods-assets/resolve/main/asset_index.json",
-  "cosmetic": [],
-  "mtime": 1796338604,
+  "cosmetic": [
+    "FHD_MODS/FHD_FastCore_Error/CFG/CacheData.dat"
+  ],
+  "mtime": 1798397048,
   "files": {
     "code": {
-      "FHD_FastCore_Error_0.2.21(exe)_unpacked/Mods/FHD_MODS/FHD_FastCore_Error/ModuleInfo.txt": {
-        "sha256": "5347f5dbc6cd80d960b53f80936f17a5b66764c2ae732e4700e5c22b7e2a7c9d",
-        "size": 1259,
-        "mtime": 1796338604
+      "FHD_FastCore_Error_0.3.1(exe)_unpacked/Mods/FHD_MODS/FHD_FastCore_Error/ModuleInfo.txt": {
+        "sha256": "5c047df2718dd35cb7bd854c789d43cf6678834e498c083b43addc7ad7240df3",
+        "size": 2136,
+        "mtime": 1798397048
       },
-      "FHD_FastCore_Error_0.2.21(exe)_unpacked/Mods/FHD_MODS/FHD_FastCore_Error/Native/FHD_FastCore_Error.FHDPlugin.ini": {
-        "sha256": "c09386f3fbd04b36852552a309da0001fb9caf4f1b2b932743659eb9bb129792",
-        "size": 272,
-        "mtime": 1796334028
+      "FHD_FastCore_Error_0.3.1(exe)_unpacked/Mods/FHD_MODS/FHD_FastCore_Error/README_RU.txt": {
+        "sha256": "d6b43c6f72edb7bdd9b3d18c712f351b291915069f5d61443372b2701c6ebcdc",
+        "size": 1052,
+        "mtime": 1798397048
+      },
+      "FHD_FastCore_Error_0.3.1(exe)_unpacked/Mods/FHD_MODS/FHD_FastCore_Error/SHA256SUMS.txt": {
+        "sha256": "1a5f9b482f7148e7bafe4dc8f21e724563fd2e609f5fde0dd4403da3b477f3f8",
+        "size": 2090,
+        "mtime": 1798397048
+      },
+      "FHD_FastCore_Error_0.3.1(exe)_unpacked/Mods/FHD_MODS/FHD_FastCore_Error/CFG/CacheData.dat": {
+        "sha256": "9c1dc4c95312e5e72dfe2f8c49b22089aeb495ed04eee8e9a78ccf3c50d27534",
+        "size": 239,
+        "mtime": 1798325606
+      },
+      "FHD_FastCore_Error_0.3.1(exe)_unpacked/Mods/FHD_MODS/FHD_FastCore_Error/CFG/Main.dat": {
+        "sha256": "3ea54360ea2e19dac16c4244803d66e7c92484606f3af5080c824ebb546b51bf",
+        "size": 3142,
+        "mtime": 1798395934
+      },
+      "FHD_FastCore_Error_0.3.1(exe)_unpacked/Mods/FHD_MODS/FHD_FastCore_Error/CFG/Eng/Lang.dat": {
+        "sha256": "1ec56d7eacdbeb292e516c74ce77476f6a4d80141e22cbfe426d30a13e6cd110",
+        "size": 1867,
+        "mtime": 1798397048
+      },
+      "FHD_FastCore_Error_0.3.1(exe)_unpacked/Mods/FHD_MODS/FHD_FastCore_Error/CFG/Rus/Lang.dat": {
+        "sha256": "e38cefab956bfe76373325dcc2dbeb18e84938c19d47d7c953bab4fd3b3db36a",
+        "size": 2030,
+        "mtime": 1798397048
+      },
+      "FHD_FastCore_Error_0.3.1(exe)_unpacked/Mods/FHD_MODS/FHD_FastCore_Error/Native/FHD_FastCore_Error.FHDPlugin.ini": {
+        "sha256": "f3d5a13836ebe4ada638bb735b34d88bda5b5db7931fd61a03a67eb603b04b20",
+        "size": 292,
+        "mtime": 1798331736
       }
     },
     "assets": {
-      "FHD_FastCore_Error_0.2.21(exe)_unpacked/Mods/FHD_MODS/FHD_FastCore_Error/Native/FHD_FastCore_Error.FHDPlugin.dll": {
-        "sha256": "56156a905b00cbcde61f56a71ba3690e6169f0d0f5c9bd2234a0e3af88bc74e3",
-        "size": 90112,
-        "mtime": 1796338604
+      "FHD_FastCore_Error_0.3.1(exe)_unpacked/Mods/FHD_MODS/FHD_FastCore_Error/DATA/UI/2BtnA.gi": {
+        "sha256": "433bd572385803f39e1b877721c8fed8cb0c046dde739cdfe11a1f4f662831e7",
+        "size": 10572,
+        "mtime": 1798325606
+      },
+      "FHD_FastCore_Error_0.3.1(exe)_unpacked/Mods/FHD_MODS/FHD_FastCore_Error/DATA/UI/2BtnD.gi": {
+        "sha256": "4e7405dde4471602594598b223c1f7e07e8425019185a8f3a7ba91f88e0e4c0d",
+        "size": 10572,
+        "mtime": 1798325606
+      },
+      "FHD_FastCore_Error_0.3.1(exe)_unpacked/Mods/FHD_MODS/FHD_FastCore_Error/DATA/UI/2BtnN.gi": {
+        "sha256": "3714625549d9fd22271ad212adb8cb2dfce9fe9a817c6857256fb48459495ea5",
+        "size": 10572,
+        "mtime": 1798325606
+      },
+      "FHD_FastCore_Error_0.3.1(exe)_unpacked/Mods/FHD_MODS/FHD_FastCore_Error/DATA/UI/2FastBtnA.gi": {
+        "sha256": "19ef93e636ebc4eac3f54a54b571d4679a36ccc84466d9f8e117874bfe5757e0",
+        "size": 18644,
+        "mtime": 1798334096
+      },
+      "FHD_FastCore_Error_0.3.1(exe)_unpacked/Mods/FHD_MODS/FHD_FastCore_Error/DATA/UI/2FastBtnD.gi": {
+        "sha256": "f1061ec0c0ab3627d327c123bcf65bd2aaa57aa8c4e85abeb3fd4d0f7367ee47",
+        "size": 18644,
+        "mtime": 1798334096
+      },
+      "FHD_FastCore_Error_0.3.1(exe)_unpacked/Mods/FHD_MODS/FHD_FastCore_Error/DATA/UI/2FastBtnN.gi": {
+        "sha256": "02b4296adf930b65731395677cb3235e78ffb534db233cb7a8d37d3f9076bbb9",
+        "size": 18644,
+        "mtime": 1798334096
+      },
+      "FHD_FastCore_Error_0.3.1(exe)_unpacked/Mods/FHD_MODS/FHD_FastCore_Error/DATA/UI/2PanelBg.gi": {
+        "sha256": "ff4caf7c9c4b4e522ad924d2d619b8178716b3970cf797e7c11dc00c4fc128af",
+        "size": 876724,
+        "mtime": 1798391054
+      },
+      "FHD_FastCore_Error_0.3.1(exe)_unpacked/Mods/FHD_MODS/FHD_FastCore_Error/DATA/UI/2SmallA.gi": {
+        "sha256": "9468a625ae1ac922a4e4d5cac4df64bc24fe07266d36615a8aa72191cb50841c",
+        "size": 2620,
+        "mtime": 1798325606
+      },
+      "FHD_FastCore_Error_0.3.1(exe)_unpacked/Mods/FHD_MODS/FHD_FastCore_Error/DATA/UI/2SmallD.gi": {
+        "sha256": "1bf9b1e611db042e233d9dc256c276831250c9af66337c83b3989e7fc6f7c7f8",
+        "size": 2620,
+        "mtime": 1798325606
+      },
+      "FHD_FastCore_Error_0.3.1(exe)_unpacked/Mods/FHD_MODS/FHD_FastCore_Error/DATA/UI/2SmallN.gi": {
+        "sha256": "7e1c7d9e5321c7dca8c858906a127baca563180c212f12dbb92a11be80a3ad6c",
+        "size": 2620,
+        "mtime": 1798325606
+      },
+      "FHD_FastCore_Error_0.3.1(exe)_unpacked/Mods/FHD_MODS/FHD_FastCore_Error/DATA/UI/2TogOffA.gi": {
+        "sha256": "7e01a6f9fe8f1b09cac29bf40effdce93d31fcc3b0f2c184c35cb67f0b02b471",
+        "size": 22556,
+        "mtime": 1798391054
+      },
+      "FHD_FastCore_Error_0.3.1(exe)_unpacked/Mods/FHD_MODS/FHD_FastCore_Error/DATA/UI/2TogOffD.gi": {
+        "sha256": "818a3272f1ad9cec4b5121ef1901567b14a3ac533363ab35cbf1da74797dab48",
+        "size": 22556,
+        "mtime": 1798391054
+      },
+      "FHD_FastCore_Error_0.3.1(exe)_unpacked/Mods/FHD_MODS/FHD_FastCore_Error/DATA/UI/2TogOffN.gi": {
+        "sha256": "98eccca4fea93b307a20a5f9dd80ed735f1c63f85ef3190943b71c19e5bf12fe",
+        "size": 22556,
+        "mtime": 1798391054
+      },
+      "FHD_FastCore_Error_0.3.1(exe)_unpacked/Mods/FHD_MODS/FHD_FastCore_Error/DATA/UI/2TogOnA.gi": {
+        "sha256": "3658e05e13737fb99a4632d5a0fd6ca8c3b3e9b0bb5746fec910c485d7a0e68e",
+        "size": 22556,
+        "mtime": 1798391054
+      },
+      "FHD_FastCore_Error_0.3.1(exe)_unpacked/Mods/FHD_MODS/FHD_FastCore_Error/DATA/UI/2TogOnD.gi": {
+        "sha256": "3fbc75d439eac1d15eda978aa59d18918980ff56762755b5fc11fd125755733c",
+        "size": 22556,
+        "mtime": 1798391054
+      },
+      "FHD_FastCore_Error_0.3.1(exe)_unpacked/Mods/FHD_MODS/FHD_FastCore_Error/DATA/UI/2TogOnN.gi": {
+        "sha256": "48a3f14c69e36854b9d6302de7c7b02697a44336060f34af739d6e08a88d0ca6",
+        "size": 22556,
+        "mtime": 1798391054
+      },
+      "FHD_FastCore_Error_0.3.1(exe)_unpacked/Mods/FHD_MODS/FHD_FastCore_Error/Native/FHD_FastCore_Error.FHDPlugin.dll": {
+        "sha256": "c6c766ed52b68f781cf9f3e578e1839037b8c105ab8088db6c93a65b402c517a",
+        "size": 146939,
+        "mtime": 1798397048
       }
     }
   }
