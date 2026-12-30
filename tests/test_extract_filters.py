@@ -158,6 +158,25 @@ class FolderFilterAndFhdNativeRouteTests(unittest.TestCase):
             self.assertFalse(drop1.exists())
             self.assertFalse(drop2.exists())
 
+    def test_game_root_recognizes_app_prefix_case_insensitively(self):
+        for prefix in ('{app}', '{APP}', 'Pack_unpacked/{App}'):
+            with self.subTest(prefix=prefix):
+                self.assertTrue(aggregate._is_game_root_file(prefix + '/Rangers.exe'))
+                self.assertTrue(aggregate._is_game_root_file(prefix + r'\DATA\file.dat'))
+                self.assertFalse(aggregate._is_game_root_file(prefix + '/Mods/Foo/plugin.dll'))
+        self.assertFalse(aggregate._is_game_root_file('{userdocs}/Rangers.exe'))
+
+    def test_exclude_paths_strips_only_app_prefix_case_insensitively(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            drop = [root / '{APP}/SOURCE/build.py', root / 'Pack_unpacked/{App}/SOURCE/build.py']
+            keep = [root / '{APP}/DATA/file.dat', root / '{userdocs}/SOURCE/build.py']
+            for path in drop + keep:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.touch()
+            self.assertEqual(aggregate._remove_excluded_paths(root, ['SOURCE/*']), len(drop))
+            self.assertEqual({p for p in root.rglob('*') if p.is_file()}, set(keep))
+
     def test_fhdnative_files_route_to_game_root(self):
         for rel in (
             'version.dll',

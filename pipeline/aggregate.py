@@ -340,19 +340,13 @@ def download_gh_release(unit, no_download):
     overlay = unit.get('overlay')
     folder = overlay or unit.get('kind') == 'folder'
     if no_download:
-        if folder:
-            d = CACHE / f'{name}.folder'
-            if not d.exists():
-                raise FileNotFoundError(f'--no-download, нет cache/{name}.folder')
-            if overlay:
-                assets = _gh_cached_overlay(unit, d, log_missing_layers=True)
-                return d, _gh_overlay_digest(d, assets)
-            return d, dir_hash(d)
-        cached = [p for p in CACHE.glob(f'{name}.*')
-                  if p.suffix not in ('.part', '.folder')]
-        if not cached:
-            raise FileNotFoundError(f'--no-download, нет cache/{name}.*')
-        return cached[0], sha256_file(cached[0])
+        if not overlay:
+            return _from_cache(unit)
+        d = CACHE / f'{name}.folder'
+        if not d.is_dir():
+            raise FileNotFoundError(f'--no-download, нет cache/{name}.folder')
+        assets = _gh_cached_overlay(unit, d, log_missing_layers=True)
+        return d, _gh_overlay_digest(d, assets)
     assets = gh_release_assets(unit, log_missing_layers=True)
     masks = unit.get('assets') or ['*']
     if not assets:
@@ -366,8 +360,11 @@ def download_gh_release(unit, no_download):
         tmp = CACHE / f'{name}.part'
         tmp.unlink(missing_ok=True)
         print(f'    релиз: {a["name"]} ({human(a.get("size") or 0)})')
-        _gh_fetch_asset(a, tmp)
-        return _settle_download(name, tmp)
+        try:
+            _gh_fetch_asset(a, tmp)
+            return _settle_download(name, tmp)
+        finally:
+            tmp.unlink(missing_ok=True)
     out = CACHE / f'{name}.folder'
     out.mkdir(parents=True, exist_ok=True)
     want = {a['name'] for a in assets}
@@ -475,10 +472,11 @@ def _drive_file_meta(fid, rclone_exe, remote):
         return None
 
 
-def remote_signature(unit, rclone_exe, remote):
+def remote_signature(unit, rclone_exe, remote, folder_files=None):
     """Отпечаток источника GDrive БЕЗ скачивания — для skip-if-unchanged.
       * файл  -> sha256Checksum (Drive API);
       * папка -> sha256 от строк '<path>|<size>|<sha256>' всех файлов (rclone lsjson).
+    folder_files — если передан словарь, сохранить опись для проверки rclone copy.
     Возвращает строку или None (метаданные недоступны -> откат к download-then-compare).
     У юнита с прямой ссылкой (`url`) отпечатка нет: он маленький, его сравнивают по хэшу.
     Релиз GitHub (`github_release`) -> sha256 от '<имя>|<размер>|<digest>' файлов под маски."""
@@ -513,6 +511,8 @@ def remote_signature(unit, rclone_exe, remote):
                 continue
             hh = it.get('Hashes') or {}
             h = hh.get('sha256') or hh.get('md5') or ''
+            if folder_files is not None:
+                folder_files[it['Path']] = it.get('Size')
             parts.append(f"{it['Path']}|{it.get('Size')}|{h}")
         if not parts:
             return None
@@ -563,82 +563,95 @@ def _gdown_file(gid, out, timeout=DL_TIMEOUT):
     return res
 
 
-def _call_timeout(fn, timeout):
-    """Выполнить fn() с жёстким таймаутом (фоновый поток зависшей операции
-    отбрасывается — это backstop против бесконечного листинга gdown)."""
-    import concurrent.futures as cf
-    ex = cf.ThreadPoolExecutor(max_workers=1)
-    fut = ex.submit(fn)
+def _publish_staged(staged, root, paths):
+    """Replace completed outputs on one volume. Keep backups if rollback itself fails."""
+    previous = staged.with_name(staged.name + '.previous')
+    previous.mkdir()
+    moved = []
     try:
-        return fut.result(timeout=timeout)
-    finally:
-        ex.shutdown(wait=False)
+        for rel in paths:
+            target, backup = root / rel, previous / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            if target.exists():
+                backup.parent.mkdir(parents=True, exist_ok=True)
+                target.replace(backup)
+            moved.append(rel)
+            (staged / rel).replace(target)
+    except BaseException:
+        # Windows cannot replace a non-empty directory in one rename.
+        for rel in reversed(moved):
+            target, backup = root / rel, previous / rel
+            if target.exists():
+                target.replace(staged / rel)
+            if backup.exists():
+                backup.replace(target)
+        shutil.rmtree(previous)
+        raise
+    shutil.rmtree(previous)
 
 
-def download_rclone(unit, remote, no_download):
-    """Скачать 'расшаренный мне' юнит через rclone (OAuth). path = файл/каталог."""
+def _from_cache(unit):
     name = unit['name']
-    is_folder = unit.get('kind') == 'folder'
-    gid = gdrive_id(unit['gdrive'])
-    if not gid:
-        raise ValueError(f'не распознан id: {unit["gdrive"]}')
+    kind = unit.get('kind')
+    cached = _cached_archive(name, kind)
+    if cached is None:
+        suffix = 'folder' if kind == 'folder' else '*'
+        raise FileNotFoundError(f'--no-download, нет cache/{name}.{suffix}')
+    return cached, dir_hash(cached) if kind == 'folder' else sha256_file(cached)
 
-    if is_folder:
-        out = CACHE / f'{name}.folder'
-        if no_download:
-            if not out.exists():
-                raise FileNotFoundError(f'--no-download, нет cache/{name}.folder')
-            return out, dir_hash(out)
-        if out.exists():
-            shutil.rmtree(out)
-        out.mkdir(parents=True)
-        exe = _find_rclone()
-        if not exe:
-            raise RuntimeError('rclone не найден (winget install Rclone.Rclone)')
-        cmd = [exe, 'copy', f'{remote}:', str(out),
-               '--drive-root-folder-id', gid, '--ignore-errors']
-        cmd.extend(_rclone_folder_filters(unit.get('include'), unit.get('exclude')))
-        res = subprocess.run(cmd,
-                             capture_output=True, text=True, encoding='utf-8',
-                             errors='replace', timeout=RCLONE_TIMEOUT)
-        if not any(out.rglob('*')):
-            raise RuntimeError(f'rclone copy папки не удался: {(res.stderr or "")[:200]}')
-        return out, dir_hash(out)
 
-    # одиночный файл
-    cached = [p for p in CACHE.glob(f'{name}.*')
-              if p.suffix not in ('.part', '.folder')]
+def download_rclone(unit, remote, no_download, folder_files=None):
+    """Скачать 'расшаренный мне' юнит через rclone (OAuth). path = файл/каталог."""
     if no_download:
-        if not cached:
-            raise FileNotFoundError(f'--no-download, нет cache/{name}.*')
-        return cached[0], sha256_file(cached[0])
+        return _from_cache(unit)
+    name = unit['name']
+    gid = gdrive_id(unit.get('gdrive') or '')
+    if not gid:
+        raise ValueError(f'не распознан id GDrive для {name}')
     exe = _find_rclone()
     if not exe:
         raise RuntimeError('rclone не найден (winget install Rclone.Rclone)')
-    tmp = CACHE / f'{name}.rclone_tmp'
-    if tmp.exists():
-        shutil.rmtree(tmp)
-    tmp.mkdir(parents=True)
-    res = subprocess.run([exe, 'backend', 'copyid', f'{remote}:', gid, str(tmp)],
-                         capture_output=True, text=True, encoding='utf-8',
-                         errors='replace', timeout=RCLONE_TIMEOUT)
-    got = [p for p in tmp.iterdir() if p.is_file()]
-    if res.returncode != 0 or not got:
-        shutil.rmtree(tmp, ignore_errors=True)
-        raise RuntimeError(f'rclone copyid не удался: {(res.stderr or "")[:200]}')
-    src = got[0]
-    ext = _sniff_ext(src)
-    final = CACHE / f'{name}{ext}'
-    digest = sha256_file(src)
-    if final.exists():
-        final.unlink()
-    shutil.move(str(src), str(final))
-    shutil.rmtree(tmp, ignore_errors=True)
-    print(f'    rclone: {final.name} ({human(final.stat().st_size)})')
-    return final, digest
+    CACHE.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix='.rclone-', dir=CACHE) as tmp:
+        staged = Path(tmp)
+        if unit.get('kind') == 'folder':
+            folder = staged / f'{name}.folder'
+            folder.mkdir()
+            cmd = [exe, 'copy', f'{remote}:', str(folder), '--drive-root-folder-id', gid]
+            cmd.extend(_rclone_folder_filters(unit.get('include'), unit.get('exclude')))
+            res = subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8',
+                                 errors='replace', timeout=RCLONE_TIMEOUT)
+            if res.returncode != 0 or not any(p.is_file() for p in folder.rglob('*')):
+                raise RuntimeError(f'rclone copy папки не удался (код {res.returncode}): '
+                                   f'{(res.stderr or "")[:200]}')
+            if folder_files:
+                actual = {p.relative_to(folder).as_posix(): p.stat().st_size
+                          for p in folder.rglob('*') if p.is_file()}
+                missing = [rel for rel, size in folder_files.items()
+                           if rel not in actual or (size is not None and size >= 0
+                                                    and actual[rel] != size)]
+                if missing:
+                    raise RuntimeError(f'rclone copy: {len(missing)} файлов отсутствуют или '
+                                       f'другого размера: {", ".join(missing[:5])}')
+            digest = dir_hash(folder)
+            _publish_staged(staged, CACHE, [folder.name])
+            return CACHE / folder.name, digest
+
+        res = subprocess.run([exe, 'backend', 'copyid', f'{remote}:', gid, str(staged)],
+                             capture_output=True, text=True, encoding='utf-8',
+                             errors='replace', timeout=RCLONE_TIMEOUT)
+        got = [p for p in staged.iterdir() if p.is_file()]
+        if res.returncode != 0 or not got:
+            raise RuntimeError(f'rclone copyid не удался: {(res.stderr or "")[:200]}')
+        src = got[0]
+        final = CACHE / f'{name}{_sniff_ext(src)}'
+        digest = sha256_file(src)
+        src.replace(final)
+        print(f'    rclone: {final.name} ({human(final.stat().st_size)})')
+        return final, digest
 
 
-def download(unit, no_download, rclone_remote='gdrive'):
+def download(unit, no_download, rclone_remote='gdrive', folder_files=None):
     """Скачать юнит в cache/. Возвращает (path, digest). path = файл или каталог.
     Папки и 'shared'-юниты — через rclone (надёжно для сотен файлов и для приватных);
     одиночные публичные файлы — через gdown; прямая ссылка (`url`) — обычным HTTP;
@@ -649,79 +662,29 @@ def download(unit, no_download, rclone_remote='gdrive'):
         return download_gh_release(unit, no_download)
     if unit.get('overlay'):
         raise ValueError(f'{name}: overlay требует github_release')
-    if is_folder or unit.get('access') == 'shared':
-        return download_rclone(unit, rclone_remote, no_download)
-
-    if no_download:
-        if is_folder:
-            d = CACHE / f'{name}.folder'
-            if not d.exists():
-                raise FileNotFoundError(f'--no-download, нет cache/{name}.folder')
-            return d, dir_hash(d)
-        cached = [p for p in CACHE.glob(f'{name}.*')
-                  if p.suffix not in ('.part', '.folder')]
-        if not cached:
-            raise FileNotFoundError(f'--no-download, нет cache/{name}.*')
-        return cached[0], sha256_file(cached[0])
+    if no_download or not unit_source(unit):
+        return _from_cache(unit)
+    if unit.get('gdrive') and (is_folder or unit.get('access') == 'shared'):
+        return download_rclone(unit, rclone_remote, False, folder_files)
 
     CACHE.mkdir(parents=True, exist_ok=True)
-    if unit.get('url'):
-        tmp = CACHE / f'{name}.part'
-        if tmp.exists():
-            tmp.unlink()
-        download_url(unit['url'], tmp)
-        if tmp.stat().st_size == 0:
-            raise RuntimeError(f'по ссылке {name} пришёл пустой файл')
-        return _settle_download(name, tmp)
-
-    import gdown
-
-    if is_folder:
-        out = CACHE / f'{name}.folder'
-        out.mkdir(parents=True, exist_ok=True)
-        # Пофайлово: один приватный файл не должен ронять всю папку.
-        files = _call_timeout(
-            lambda: gdown.download_folder(url=unit['gdrive'], skip_download=True,
-                                          quiet=True, use_cookies=False,
-                                          remaining_ok=True),
-            LIST_TIMEOUT)
-        if not files:
-            raise RuntimeError(f'папка {name} пуста или недоступна')
-        got, skipped = 0, []
-        for f in files:
-            target = out / f.path
-            target.parent.mkdir(parents=True, exist_ok=True)
-            if target.exists() and target.stat().st_size > 0:
-                got += 1
-                continue                      # уже скачан (грубая идемпотентность)
-            try:
-                r = _gdown_file(f.id, target)         # subprocess + таймаут
-                if target.exists() and target.stat().st_size > 0:
-                    got += 1
-                else:
-                    skipped.append(f.path)
-            except Exception:
-                skipped.append(f.path)
-        if skipped:
-            print(f'    ПРОПУЩЕНО {len(skipped)} приватных/недоступных файлов:')
-            for s in skipped[:10]:
-                print(f'      - {s}')
-            save_json(out.parent / f'{name}.skipped.json', skipped)
-        if got == 0:
-            raise RuntimeError(f'из папки {name} не скачан ни один файл')
-        print(f'    папка: {got} файлов скачано/в кэше')
-        return out, dir_hash(out)
-
-    gid = gdrive_id(unit['gdrive'])
-    if not gid:
-        raise ValueError(f'не распознан file id: {unit["gdrive"]}')
     tmp = CACHE / f'{name}.part'
-    if tmp.exists():
-        tmp.unlink()
-    res = _gdown_file(gid, tmp)
-    if not tmp.exists() or tmp.stat().st_size == 0:
-        raise RuntimeError(f'gdown не скачал {name}: {(res.stderr or res.stdout or "")[:200]}')
-    return _settle_download(name, tmp)
+    tmp.unlink(missing_ok=True)
+    try:
+        if unit.get('url'):
+            download_url(unit['url'], tmp)
+            if tmp.stat().st_size == 0:
+                raise RuntimeError(f'по ссылке {name} пришёл пустой файл')
+        else:
+            gid = gdrive_id(unit['gdrive'])
+            if not gid:
+                raise ValueError(f'не распознан file id: {unit["gdrive"]}')
+            res = _gdown_file(gid, tmp)
+            if res.returncode != 0 or not tmp.is_file() or tmp.stat().st_size == 0:
+                raise RuntimeError(f'gdown не скачал {name}: {(res.stderr or res.stdout or "")[:200]}')
+        return _settle_download(name, tmp)
+    finally:
+        tmp.unlink(missing_ok=True)
 
 
 def _settle_download(name, tmp):
@@ -733,9 +696,7 @@ def _settle_download(name, tmp):
     if final.exists() and sha256_file(final) == digest:
         tmp.unlink()
         return final, digest
-    if final.exists():
-        final.unlink()
-    tmp.rename(final)
+    tmp.replace(final)
     print(f'    скачан: {final.name} ({human(final.stat().st_size)})')
     return final, digest
 
@@ -811,10 +772,10 @@ def _find_innounp():
     INNOUNP_DIR.mkdir(parents=True, exist_ok=True)
     zpath = INNOUNP_DIR / 'innounp.zip'
     try:
-        download_url(INNOUNP_URL, zpath, timeout=120)
-    except Exception as e:
-        raise RuntimeError(f'innounp {INNOUNP_VERSION} не скачался ({e}): {INNOUNP_URL}')
-    try:
+        try:
+            download_url(INNOUNP_URL, zpath, timeout=120)
+        except Exception as e:
+            raise RuntimeError(f'innounp {INNOUNP_VERSION} не скачался ({e}): {INNOUNP_URL}') from e
         got = sha256_file(zpath)
         if got != INNOUNP_ZIP_SHA256:
             raise RuntimeError(f'innounp {INNOUNP_VERSION}: sha256 архива {got}, '
@@ -822,7 +783,7 @@ def _find_innounp():
         with zipfile.ZipFile(zpath) as z:
             data = z.read('innounp.exe')
     finally:
-        zpath.unlink()
+        zpath.unlink(missing_ok=True)
     got = hashlib.sha256(data).hexdigest()
     if got != INNOUNP_EXE_SHA256:
         raise RuntimeError(f'innounp {INNOUNP_VERSION}: sha256 innounp.exe {got}, '
@@ -852,8 +813,8 @@ def _inno_exes(path):
             r = subprocess.run([iu, '-v', *INNOUNP_FLAGS, str(c)], capture_output=True,
                                text=True, encoding='utf-8', errors='replace',
                                timeout=LIST_TIMEOUT)
-        except Exception:
-            continue
+        except (OSError, subprocess.TimeoutExpired) as e:
+            raise RuntimeError(f'innounp -v {c.name}: {e}') from e
         out = r.stdout or ''
         # «=> Signature detected:» innounp пишет, только когда узнал загрузчик Inno, но
         # не версию его данных (innounp.dpr): так 2.67.9 видел Inno Setup 7. Распаковку
@@ -939,6 +900,8 @@ def extract(archive, dest, include=None, exclude=None):
         nested = [p for p in dest.rglob('*')
                   if p.is_file() and p.suffix.lower() in ARCHIVE_EXT]
         if not nested:
+            if round_i == 0 and include and Path(archive).is_dir():
+                raise RuntimeError(f'нет архивов под маски include={include}')
             break
         # include/exclude применяем только на ПЕРВОМ проходе — к архивам-братьям из самой
         # папки. Глубже (внутри выбранного архива) фильтр не трогаем, чтобы случайно
@@ -957,17 +920,18 @@ def extract(archive, dest, include=None, exclude=None):
                     continue
                 p.unlink(missing_ok=True)
             nested = keep
-            if not nested:
-                print(f'    [warn] include={include} exclude={exclude}: '
-                      f'ни один архив не подошёл')
+            if not nested and include:
+                raise RuntimeError(f'нет архивов под маски include={include}, exclude={exclude}')
         for arc in nested:
             sub = arc.parent / (arc.stem + '_unpacked')
             try:
                 _unpack_one(arc, sub)
-                arc.unlink()
             except Exception as e:
-                print(f'    [warn] вложенный архив не распакован: {arc.name} ({e})')
-                arc.unlink(missing_ok=True)
+                raise RuntimeError(f'вложенный архив не распакован: {arc.name} ({e})') from e
+            arc.unlink()
+    else:
+        if any(p.is_file() and p.suffix.lower() in ARCHIVE_EXT for p in dest.rglob('*')):
+            raise RuntimeError('слишком много уровней вложенных архивов')
     return dest
 
 
@@ -996,6 +960,16 @@ def _extract_unit(unit, archive, dest, include=None, exclude=None):
         assets = _gh_cached_overlay(unit, archive)
         return extract_overlay([archive / a['name'] for a in assets], dest, include, exclude)
     return extract(archive, dest, include, exclude)
+
+
+def _prepare_unit(cfg, unit, archive, dest):
+    """Use exactly the same files for the manifest and the subsequent asset upload."""
+    root = _extract_unit(unit, archive, dest, include=unit.get('include'),
+                         exclude=unit.get('exclude'))
+    _remove_excluded_mod_files(root, _excluded_mod_ids(cfg))
+    _remove_excluded_paths(root, unit.get('exclude_paths'))
+    _inject_notices(root)
+    return root
 
 
 def _safe_zip_target(dest, name):
@@ -1065,7 +1039,8 @@ def decompile(extracted, out_dir, run_py, check):
     for l in [l for l in (res.stdout or '').splitlines() if l.strip()][-2:]:
         print('      ' + l)
     if res.returncode != 0:
-        print('      [decompiler err]', (res.stderr or '').strip()[:200])
+        raise RuntimeError(f'декомпилятор завершился с кодом {res.returncode}: '
+                           f'{(res.stderr or "").strip()[:200]}')
     return len(list(out_dir.rglob('*.rson')))
 
 
@@ -1161,11 +1136,17 @@ def git_commit(changed):
         git('config', 'user.email', 'sr-mods-bot@localhost')
         git('config', 'user.name', 'SR Mods Aggregator')
         print('  git: задан локальный identity')
-    git('add', '-A')
-    if not git('status', '--porcelain').stdout.strip():
+    paths = [name for name in ('mods', 'state', 'descriptors') if (REPO / name).exists()]
+    if not paths:
+        return None
+    git('add', '-A', '--', *paths).check_returncode()
+    diff = git('diff', '--cached', '--quiet')
+    if diff.returncode == 0:
         print('  git: изменений нет')
         return None
-    msg = 'Обновление: ' + ', '.join(changed)
+    if diff.returncode != 1:
+        diff.check_returncode()
+    msg = 'Обновление: ' + ', '.join(changed) if changed else 'Обновление состояния каталога'
     res = git('commit', '-m', msg)
     if res.returncode != 0:
         print('  git: ошибка ->', (res.stderr or res.stdout).strip()[:200])
@@ -1211,9 +1192,9 @@ ASSET_INDEX = REPO / 'state' / 'asset_index.json'
 def _cached_archive(name, kind):
     if kind == 'folder':
         d = CACHE / f'{name}.folder'
-        return d if d.exists() else None
+        return d if d.is_dir() else None
     hits = [p for p in CACHE.glob(f'{name}.*')
-            if p.suffix not in ('.part', '.folder')]
+            if p.is_file() and p.suffix not in ('.part', '.folder')]
     return hits[0] if hits else None
 
 
@@ -1261,6 +1242,13 @@ def _hf_token(store_cfg=None):
     return t.replace('﻿', '').strip()
 
 
+def _work_dir(prefix):
+    """Isolate scratch files on the repository volume, under an ignored directory."""
+    root = REPO / '_extract'
+    root.mkdir(parents=True, exist_ok=True)
+    return tempfile.TemporaryDirectory(prefix=prefix + '-', dir=root)
+
+
 def _drop_cache(name):
     """Удалить скачанное из cache/ (для --lean)."""
     for p in CACHE.glob(f'{name}.*'):
@@ -1279,6 +1267,7 @@ def build_asset_track(cfg, units, do_upload, repo_slug, fetch=False, lean=False,
     залить в asset_store (hf|github) -> инкрементально обновить индекс -> удалить
     распаковку (и cache при --lean). Дедуп — по индексу (блоб грузится один раз;
     общий блоб «принадлежит» первому залившему юниту). Без --upload — только отчёт."""
+    from collections import defaultdict
     chunk_max = cfg.get('asset_policy', {}).get('chunk_max_mb', 512) * 1024 * 1024
     index = load_json(ASSET_INDEX, {'blobs': {}, 'chunks': {}})
     seen = set(index['blobs'])
@@ -1292,8 +1281,6 @@ def build_asset_track(cfg, units, do_upload, repo_slug, fetch=False, lean=False,
             print('  upload[hf]: нет hf_repo или HF_TOKEN — выход')
             return 0
 
-    ex_tmp = REPO / '_extract_assets'
-    DIST.mkdir(parents=True, exist_ok=True)
     total_new = total_bytes = 0
 
     for unit in units:
@@ -1339,103 +1326,96 @@ def build_asset_track(cfg, units, do_upload, repo_slug, fetch=False, lean=False,
             except Exception as e:
                 record_failure(name, 'ассеты: скачивание', e)
                 continue
+        stage = 'ассеты: распаковка'
         try:
-            ext = _extract_unit(unit, arc, ex_tmp)
-        except Exception as e:
-            record_failure(name, 'ассеты: распаковка', e)
-            if lean:
-                _drop_cache(name)
-            continue
+            with _work_dir('_extract_assets') as tmp:
+                ext = _prepare_unit(cfg, unit, arc, Path(tmp) / 'files')
+                stage = 'ассеты: сверка с описью'
+                base = stamp()
+                by_mod = defaultdict(list)
+                stale = []
+                for sh, (rel, _) in need.items():
+                    # Повторно скачанная раздача могла измениться после составления описи.
+                    path = ext / rel
+                    if not path.is_file() or sha256_file(path) != sh:
+                        stale.append(rel)
+                        continue
+                    by_mod[mod_key(rel)].append(sh)
+                if stale:
+                    record_failure(name, 'ассеты: раздача сменилась',
+                                   f'{len(stale)} файлов отсутствуют или не совпали с описью '
+                                   f'(нужен повторный прогон юнита): {", ".join(stale[:5])}')
+                stage = 'ассеты: упаковка'
+                uchunks = Path(tmp) / '_unit_chunks'
+                uchunks.mkdir()
+                pending = []                              # (chunk_name, [sha,...], group)
+                seq = 0
 
-        base = stamp()
-        from collections import defaultdict
-        by_mod = defaultdict(list)               # mod_key -> [sha,...]
-        stale = []
-        for sh, (rel, size) in need.items():
-            if (ext / rel).exists():
-                # Раздачу качаем заново (облако чистит cache): автор мог сменить файл после
-                # обработки юнита. Под sha из описи кладём только те же байты.
-                if sha256_file(ext / rel) != sh:
-                    stale.append(rel)
-                    continue
-                by_mod[mod_key(rel)].append(sh)
-        if stale:
-            record_failure(name, 'ассеты: раздача сменилась',
-                           f'{len(stale)} файлов не совпали с описью (пропущены, нужен '
-                           f'повторный прогон юнита): {", ".join(stale[:5])}')
-        uploaded = 0
-        uchunks = REPO / '_unit_chunks'
-        if uchunks.exists():
-            shutil.rmtree(uchunks)
-        uchunks.mkdir(parents=True)
-        pending = []                              # (chunk_name, [sha,...], group)
-        seq = 0
+                def build(grp, cur):                      # собрать чанк ЛОКАЛЬНО (без заливки)
+                    nonlocal seq
+                    if not cur:
+                        return
+                    san = _sanitize_group(grp)
+                    cn = f'assets-{san}-{base}-{seq:03d}.zip'
+                    seq += 1
+                    with _open_output_zip(uchunks / cn) as z:
+                        for sh in cur:
+                            z.write(ext / need[sh][0], sh)
+                    pending.append((cn, list(cur), grp))
 
-        def build(grp, cur):                      # собрать чанк ЛОКАЛЬНО (без заливки)
-            nonlocal seq
-            if not cur:
-                return
-            san = _sanitize_group(grp)
-            cn = f'assets-{san}-{base}-{seq:03d}.zip'
-            seq += 1
-            with _open_output_zip(uchunks / cn) as z:
-                for sh in cur:
-                    z.write(ext / need[sh][0], sh)
-            pending.append((cn, list(cur), grp))
-
-        try:
-            for grp in sorted(by_mod):           # чанки группируются ПО МОДУ
-                cur, cur_sz = [], 0
-                for sh in sorted(by_mod[grp]):
-                    size = need[sh][1]
-                    if size > chunk_max:         # «гигант» — отдельный чанк
-                        build(grp, [sh]); continue
-                    if cur_sz + size > chunk_max and cur:
-                        build(grp, cur); cur, cur_sz = [], 0
-                    cur.append(sh); cur_sz += size
-                build(grp, cur)
-            # Заливка ВСЕЙ папки чанков юнита ОДНИМ коммитом (мало коммитов —
-            # обходит rate-limit HF; subprocess+таймаут — не зависает; резюмируемо).
-            uploaded = 0
-            if pending:
-                if stype == 'hf':
-                    ok = _hf_put_folder(hf_repo, uchunks, hf_token)
-                    if not ok:
-                        record_failure(name, 'ассеты: заливка на HF',
-                                       'после ретраев — юнит переедет в следующий прогон')
+                for grp in sorted(by_mod):           # чанки группируются ПО МОДУ
+                    cur, cur_sz = [], 0
+                    for sh in sorted(by_mod[grp]):
+                        size = need[sh][1]
+                        if size > chunk_max:         # «гигант» — отдельный чанк
+                            build(grp, [sh]); continue
+                        if cur_sz + size > chunk_max and cur:
+                            build(grp, cur); cur, cur_sz = [], 0
+                        cur.append(sh); cur_sz += size
+                    build(grp, cur)
+                stage = f'ассеты: заливка на {stype}'
+                # Заливка ВСЕЙ папки чанков юнита ОДНИМ коммитом (мало коммитов —
+                # обходит rate-limit HF; subprocess+таймаут — не зависает; резюмируемо).
+                uploaded = 0
+                if pending:
+                    if stype == 'hf':
+                        ok = _hf_put_folder(hf_repo, uchunks, hf_token)
+                        if not ok:
+                            record_failure(name, 'ассеты: заливка на HF',
+                                           'после ретраев — юнит переедет в следующий прогон')
+                        else:
+                            for cn, shas, grp in pending:
+                                url = (f'https://huggingface.co/datasets/{hf_repo}/'
+                                       f'resolve/main/{cn}')
+                                index['chunks'][cn] = {'url': url, 'store': stype,
+                                                       'group': grp, 'blob_count': len(shas)}
+                                for sh in shas:
+                                    index['blobs'][sh] = {'chunk': cn, 'size': need[sh][1]}
+                                    seen.add(sh)
+                                uploaded += len(shas)
+                            save_json(ASSET_INDEX, index)
                     else:
                         for cn, shas, grp in pending:
-                            url = (f'https://huggingface.co/datasets/{hf_repo}/'
-                                   f'resolve/main/{cn}')
-                            index['chunks'][cn] = {'url': url, 'store': stype,
-                                                   'group': grp, 'blob_count': len(shas)}
+                            tag = f'assets-{name}-{base}'
+                            publish_release(repo_slug, tag, f'assets {name}', [uchunks / cn])
+                            url = (f'https://github.com/{repo_slug}/releases/'
+                                   f'download/{tag}/{cn}')
+                            index['chunks'][cn] = {'url': url, 'store': stype, 'group': grp,
+                                                   'blob_count': len(shas)}
                             for sh in shas:
                                 index['blobs'][sh] = {'chunk': cn, 'size': need[sh][1]}
                                 seen.add(sh)
                             uploaded += len(shas)
                         save_json(ASSET_INDEX, index)
-                else:
-                    for cn, shas, grp in pending:
-                        tag = f'assets-{name}-{base}'
-                        publish_release(repo_slug, tag, f'assets {name}', [uchunks / cn])
-                        url = (f'https://github.com/{repo_slug}/releases/'
-                               f'download/{tag}/{cn}')
-                        index['chunks'][cn] = {'url': url, 'store': stype, 'group': grp,
-                                               'blob_count': len(shas)}
-                        for sh in shas:
-                            index['blobs'][sh] = {'chunk': cn, 'size': need[sh][1]}
-                            seen.add(sh)
-                        uploaded += len(shas)
-                    save_json(ASSET_INDEX, index)
-            print(f'  {name}: залито {uploaded} блобов / {human(nbytes)} '
-                  f'({len(by_mod)} мод-групп, {len(pending)} чанков)')
-            total_new += uploaded; total_bytes += nbytes
+                sent_bytes = sum(size for sh, (_, size) in need.items() if sh in seen)
+                print(f'  {name}: залито {uploaded} блобов / {human(sent_bytes)} '
+                      f'({len(by_mod)} мод-групп, {len(pending)} чанков)')
+                total_new += uploaded
+                total_bytes += sent_bytes
         except Exception as e:
-            record_failure(name, 'ассеты: заливка на HF', e)
+            record_failure(name, stage, e)
         finally:
-            shutil.rmtree(ext, ignore_errors=True)
-            shutil.rmtree(uchunks, ignore_errors=True)
-            if lean:
+            if lean and unit_source(unit):
                 _drop_cache(name)
 
     print(f'Ассет-трек: новых блобов {total_new} / {human(total_bytes)}; '
@@ -1524,53 +1504,49 @@ def code_track(cfg):
         by_mod = defaultdict(list)
         for sh, rel in need.items():
             by_mod[mod_key(rel)].append(sh)
-        uchunks = REPO / '_code_chunks'
-        if uchunks.exists():
-            shutil.rmtree(uchunks)
-        uchunks.mkdir(parents=True)
-        DIST.mkdir(parents=True, exist_ok=True)
-        base = stamp()
-        usan = _sanitize_group(name)
-        pending = []
-        seq = 0
+        with _work_dir('_code_chunks') as tmp:
+            uchunks = Path(tmp)
+            base = stamp()
+            usan = _sanitize_group(name)
+            pending = []
+            seq = 0
 
-        def build(grp, cur):
-            nonlocal seq
-            if not cur:
-                return
-            cn = f'code-{usan}-{_sanitize_group(grp)}-{base}-{seq:03d}.zip'
-            seq += 1
-            with _open_output_zip(uchunks / cn) as z:
-                for sh in cur:
-                    z.write(code_dir / need[sh], sh)
-            pending.append((cn, list(cur), grp))
+            def build(grp, cur):
+                nonlocal seq
+                if not cur:
+                    return
+                cn = f'code-{usan}-{_sanitize_group(grp)}-{base}-{seq:03d}.zip'
+                seq += 1
+                with _open_output_zip(uchunks / cn) as z:
+                    for sh in cur:
+                        z.write(code_dir / need[sh], sh)
+                pending.append((cn, list(cur), grp))
 
-        for grp in sorted(by_mod):
-            cur, cur_sz = [], 0
-            for sh in sorted(by_mod[grp]):
-                sz = files[need[sh]]['size']
-                if sz > chunk_max:
-                    build(grp, [sh]); continue
-                if cur_sz + sz > chunk_max and cur:
-                    build(grp, cur); cur, cur_sz = [], 0
-                cur.append(sh); cur_sz += sz
-            build(grp, cur)
+            for grp in sorted(by_mod):
+                cur, cur_sz = [], 0
+                for sh in sorted(by_mod[grp]):
+                    sz = files[need[sh]]['size']
+                    if sz > chunk_max:
+                        build(grp, [sh]); continue
+                    if cur_sz + sz > chunk_max and cur:
+                        build(grp, cur); cur, cur_sz = [], 0
+                    cur.append(sh); cur_sz += sz
+                build(grp, cur)
 
-        if _hf_put_folder(repo_id, uchunks, token):
-            for cn, shas, grp in pending:
-                url = f'https://huggingface.co/datasets/{repo_id}/resolve/main/{cn}'
-                index['chunks'][cn] = {'url': url, 'store': 'hf', 'group': grp,
-                                       'kind': 'code', 'blob_count': len(shas)}
-                for sh in shas:
-                    index['blobs'][sh] = {'chunk': cn, 'size': files[need[sh]]['size']}
-                    seen.add(sh)
-            save_json(ASSET_INDEX, index)
-            total += sum(len(s) for _, s, _ in pending)
-            print(f'  {name}: код залит — {len(need)} блобов, {len(pending)} чанков '
-                  f'({len(by_mod)} мод-групп)')
-        else:
-            record_failure(name, 'код: заливка на HF', 'после ретраев')
-        shutil.rmtree(uchunks, ignore_errors=True)
+            if _hf_put_folder(repo_id, uchunks, token):
+                for cn, shas, grp in pending:
+                    url = f'https://huggingface.co/datasets/{repo_id}/resolve/main/{cn}'
+                    index['chunks'][cn] = {'url': url, 'store': 'hf', 'group': grp,
+                                           'kind': 'code', 'blob_count': len(shas)}
+                    for sh in shas:
+                        index['blobs'][sh] = {'chunk': cn, 'size': files[need[sh]]['size']}
+                        seen.add(sh)
+                save_json(ASSET_INDEX, index)
+                total += sum(len(s) for _, s, _ in pending)
+                print(f'  {name}: код залит — {len(need)} блобов, {len(pending)} чанков '
+                      f'({len(by_mod)} мод-групп)')
+            else:
+                record_failure(name, 'код: заливка на HF', 'после ретраев')
 
     print(f'Код-трек: новых код-блобов {total}; в индексе {len(index["blobs"])} блобов, '
           f'{len(index["chunks"])} чанков')
@@ -1633,49 +1609,46 @@ def fill_missing(cfg, dry=False):
     by_mod = defaultdict(list)
     for sh in need:
         by_mod[mod_key(need[sh][0])].append(sh)
-    uchunks = REPO / '_fill_chunks'
-    if uchunks.exists():
-        shutil.rmtree(uchunks)
-    uchunks.mkdir(parents=True)
-    base = stamp()
-    pending = []
-    seq = 0
+    with _work_dir('_fill_chunks') as tmp:
+        uchunks = Path(tmp)
+        base = stamp()
+        pending = []
+        seq = 0
 
-    def build(grp, cur):
-        nonlocal seq
-        if not cur:
-            return
-        cn = f'code-fill-{_sanitize_group(grp)}-{base}-{seq:03d}.zip'
-        seq += 1
-        with _open_output_zip(uchunks / cn) as z:
-            for sh in cur:
-                z.write(need[sh][1], sh)
-        pending.append((cn, list(cur), grp))
+        def build(grp, cur):
+            nonlocal seq
+            if not cur:
+                return
+            cn = f'code-fill-{_sanitize_group(grp)}-{base}-{seq:03d}.zip'
+            seq += 1
+            with _open_output_zip(uchunks / cn) as z:
+                for sh in cur:
+                    z.write(need[sh][1], sh)
+            pending.append((cn, list(cur), grp))
 
-    for grp in sorted(by_mod):
-        cur, cur_sz = [], 0
-        for sh in sorted(by_mod[grp]):
-            sz = need[sh][1].stat().st_size
-            if sz > chunk_max:
-                build(grp, [sh]); continue
-            if cur_sz + sz > chunk_max and cur:
-                build(grp, cur); cur, cur_sz = [], 0
-            cur.append(sh); cur_sz += sz
-        build(grp, cur)
+        for grp in sorted(by_mod):
+            cur, cur_sz = [], 0
+            for sh in sorted(by_mod[grp]):
+                sz = need[sh][1].stat().st_size
+                if sz > chunk_max:
+                    build(grp, [sh]); continue
+                if cur_sz + sz > chunk_max and cur:
+                    build(grp, cur); cur, cur_sz = [], 0
+                cur.append(sh); cur_sz += sz
+            build(grp, cur)
 
-    if _hf_put_folder(repo_id, uchunks, token):
-        for cn, shas, grp in pending:
-            url = f'https://huggingface.co/datasets/{repo_id}/resolve/main/{cn}'
-            index['chunks'][cn] = {'url': url, 'store': 'hf', 'group': grp,
-                                   'kind': 'code', 'blob_count': len(shas)}
-            for sh in shas:
-                index['blobs'][sh] = {'chunk': cn, 'size': need[sh][1].stat().st_size}
-        save_json(ASSET_INDEX, index)
-        print(f'  залито {len(need)} код-блобов в {len(pending)} чанках; '
-              f'в индексе теперь {len(index["blobs"])} блобов')
-    else:
-        record_failure('—', 'долив код-блобов на HF', 'после ретраев')
-    shutil.rmtree(uchunks, ignore_errors=True)
+        if _hf_put_folder(repo_id, uchunks, token):
+            for cn, shas, grp in pending:
+                url = f'https://huggingface.co/datasets/{repo_id}/resolve/main/{cn}'
+                index['chunks'][cn] = {'url': url, 'store': 'hf', 'group': grp,
+                                       'kind': 'code', 'blob_count': len(shas)}
+                for sh in shas:
+                    index['blobs'][sh] = {'chunk': cn, 'size': need[sh][1].stat().st_size}
+            save_json(ASSET_INDEX, index)
+            print(f'  залито {len(need)} код-блобов в {len(pending)} чанках; '
+                  f'в индексе теперь {len(index["blobs"])} блобов')
+        else:
+            record_failure('—', 'долив код-блобов на HF', 'после ретраев')
 
 
 # ---- Проверка содержимого: датники CFG, которые движок читает при старте ----
@@ -1772,7 +1745,7 @@ def _is_game_root_file(relpath):
         return False
     while parts and parts[0].lower().endswith('_unpacked'):
         parts = parts[1:]
-    if parts and parts[0] == '{app}':
+    if parts and parts[0].lower() == '{app}':
         parts = parts[1:]
     if not parts or any(p.lower() == 'mods' for p in parts):
         return False
@@ -1788,15 +1761,17 @@ def _is_game_root_file(relpath):
 def _after_mods(relpath):
     """Путь мода относительно Mods/ — или None, если файл не модовый (корень игры,
     мусор инсталлятора, Inno-плейсхолдер). Зеркалит install_route() лаунчера:
-    срезает обёртки '<X>_unpacked/'; пропускает .exe(не игры)/.iss; берёт всё после
-    последнего 'Mods'; срезает ведущий '{app}'; корневые папки/файлы игры и одиночные
-    верхнеуровневые файлы -> None; прочая папка -> это мод (путь как есть)."""
+    срезает обёртки '<X>_unpacked/' и '{app}', отклоняет прочие Inno-плейсхолдеры,
+    .exe (кроме игры) и .iss. Берёт всё после последнего 'Mods'. Корневые папки и
+    одиночные верхнеуровневые файлы -> None, прочая папка -> мод (путь как есть)."""
     parts = [p for p in relpath.replace('\\', '/').split('/') if p]
     if any(p.startswith('.') for p in parts):    # staging агрегатора (.temp/.tmp) — не мод
         return None
     while parts and parts[0].lower().endswith('_unpacked'):
         parts = parts[1:]
-    if not parts:
+    if parts and parts[0].lower() == '{app}':
+        parts = parts[1:]
+    if not parts or (parts[0].startswith('{') and parts[0].endswith('}')):
         return None
     base = parts[-1].lower()
     ext = os.path.splitext(base)[1]
@@ -1807,19 +1782,7 @@ def _after_mods(relpath):
         i = max(j for j, p in enumerate(low) if p == 'mods')
         rest = parts[i + 1:]
         return '/'.join(rest) if rest else None
-    if parts and parts[0] == '{app}':
-        parts = parts[1:]
-        low = [p.lower() for p in parts]
-        if not parts:
-            return None
-        if 'mods' in low:
-            i = max(j for j, p in enumerate(low) if p == 'mods')
-            rest = parts[i + 1:]
-            return '/'.join(rest) if rest else None
-    topl = parts[0].lower()
-    if topl.startswith('{') and topl.endswith('}'):
-        return None
-    if topl in _ROOT_DIRS:
+    if low[0] in _ROOT_DIRS:
         return None
     if len(parts) == 1:          # одиночный файл сверху — не мод (readme/корневой файл)
         return None
@@ -1867,7 +1830,7 @@ def _remove_excluded_paths(root, patterns):
         parts = [p for p in path.relative_to(root).as_posix().split('/') if p]
         while parts and parts[0].lower().endswith('_unpacked'):
             parts = parts[1:]
-        if parts and parts[0] == '{app}':
+        if parts and parts[0].lower() == '{app}':
             parts = parts[1:]
         rel = '/'.join(parts).lower()
         if any(fnmatch.fnmatch(rel, pat) for pat in pats):
@@ -2068,7 +2031,17 @@ def _mi_localized(mi, *keys):
     return ''
 
 
-def _fold_fix_overlays(cfg, variants):
+def _descriptor_code_files(unit_dir, staged):
+    """Use a rebuilt manifest during this generation, otherwise the published one."""
+    manifest = unit_dir / 'code.manifest.json'
+    if staged is not None:
+        candidate = staged / manifest.relative_to(REPO)
+        if candidate.is_file():
+            manifest = candidate
+    return load_json(manifest, {}).get('files', {})
+
+
+def _fold_fix_overlays(cfg, variants, staged=None):
     """Свернуть файлы фикс-юнитов (role=fixes) в дескрипторы РОДИТЕЛЬСКИХ модов.
 
     Причина: лаунчер ставит отдельный мод per-mod (install_set по default_source из
@@ -2082,6 +2055,7 @@ def _fold_fix_overlays(cfg, variants):
     родителя (fix_parent, по load_order — поздний перекрывает), а сам фикс-юнит
     перестаёт быть отдельным вариантом каталога. Моды, существующие ТОЛЬКО в фикс-юните
     (нет родительского варианта), остаются самостоятельными дескрипторами."""
+    output = staged if staged is not None else REPO
     units = cfg.get('units', [])
     camp_unit_of = {u['name']: f"{u['camp']}/{u['name']}" for u in units}
     # выключенный фикс (фиксы прошлой версии базы) не накладываем: его опись в mods/ осталась
@@ -2093,7 +2067,7 @@ def _fold_fix_overlays(cfg, variants):
 
     def _load(rel_path):
         if rel_path not in touched:
-            touched[rel_path] = load_json(REPO / rel_path, None)
+            touched[rel_path] = load_json(output / rel_path, None)
         return touched[rel_path]
 
     for fu in fix_units:
@@ -2102,7 +2076,7 @@ def _fold_fix_overlays(cfg, variants):
         if not pcamp_unit:
             continue
         fdir = MODS / fu['camp'] / fu['name']
-        fcm = load_json(fdir / 'code.manifest.json', {}).get('files', {})
+        fcm = _descriptor_code_files(fdir, staged)
         fam = load_json(fdir / 'assets.manifest.json', {})
         fam = fam.get('files', fam) if isinstance(fam, dict) else {}
 
@@ -2165,7 +2139,7 @@ def _fold_fix_overlays(cfg, variants):
         desc['mtime'] = max(_mts) if _mts else None
         desc['cosmetic'] = _cosmetic_installs(files)
         desc['overlaid_fixes'] = True
-        save_json(REPO / rel_path, desc)
+        save_json(output / rel_path, desc)
         for vs in variants.values():
             for v in vs:
                 if v['path'] == rel_path:
@@ -2183,7 +2157,7 @@ def _fold_fix_overlays(cfg, variants):
         keep = []
         for v in vs:
             if v['source'] in fix_sources:
-                fp = REPO / v['path']
+                fp = output / v['path']
                 if fp.exists():
                     fp.unlink()
                 pruned += 1
@@ -2202,15 +2176,21 @@ def build_descriptors(cfg):
     catalog.json группирует по логическому id со списком вариантов и дефолтным источником.
     Дескриптор самоописываем: id/source/version, мета из ModuleInfo, отфильтрованные
     code/assets манифесты, depends/conflicts, указатель на индекс чанков."""
+    with _work_dir('_descriptors') as tmp:
+        staged = Path(tmp)
+        _write_descriptors(cfg, staged)
+        manifests = [p.relative_to(staged) for p in staged.glob('mods/*/*/code.manifest.json')]
+        _publish_staged(staged, REPO, [*manifests, 'state/packs.json', 'descriptors'])
+
+
+def _write_descriptors(cfg, staged):
     from collections import defaultdict
     store_cfg = cfg.get('asset_store', {})
     repo_id = store_cfg.get('hf_repo', '')
     chunk_index_url = (f'https://huggingface.co/datasets/{repo_id}/resolve/main/asset_index.json'
                        if repo_id else 'state/asset_index.json')
-    out_root = REPO / 'descriptors'
-    if out_root.exists():
-        shutil.rmtree(out_root)
-    out_root.mkdir(parents=True)
+    out_root = staged / 'descriptors'
+    out_root.mkdir()
 
     variants = defaultdict(list)   # mod_id -> [variant catalog-entry]
     n_desc = 0
@@ -2233,7 +2213,8 @@ def build_descriptors(cfg):
         if code_dir.is_dir() and unit_dir.name not in manual_units:
             prev_cm = load_json(unit_dir / 'code.manifest.json', {}).get('files', {})
             code_man = _build_code_manifest(code_dir, prev_cm)
-            save_json(unit_dir / 'code.manifest.json', {'files': code_man})
+            save_json(staged / unit_dir.relative_to(REPO) / 'code.manifest.json',
+                      {'files': code_man})
         else:
             code_man = load_json(unit_dir / 'code.manifest.json', {}).get('files', {})
         am = load_json(unit_dir / 'assets.manifest.json', {})
@@ -2319,7 +2300,7 @@ def build_descriptors(cfg):
                 'files': files,
             }
             rel_path = f'descriptors/{camp_unit}/{root}.json'
-            out_f = REPO / rel_path
+            out_f = staged / rel_path
             out_f.parent.mkdir(parents=True, exist_ok=True)
             save_json(out_f, desc)
             variants[root].append({
@@ -2337,7 +2318,7 @@ def build_descriptors(cfg):
 
     # свернуть фикс-оверлеи в родительские дескрипторы (см. _fold_fix_overlays):
     # per-mod установка получит base+fix, фикс-юниты уйдут из вариантов каталога
-    _fold_fix_overlays(cfg, variants)
+    _fold_fix_overlays(cfg, variants, staged)
 
     # каталог: группировка по id; дефолт = вариант из самого «специализированного» юнита
     # (меньше всего модов в юните), tie-break — больше файлов. Юнит может отказаться от
@@ -2398,6 +2379,10 @@ def build_descriptors(cfg):
     result = {'schema': 'srmod-catalog/2'}
     if cfg.get('author_packs'):
         result['author_packs'] = cfg['author_packs']
+    for entry in catalog.values():
+        for variant in entry['variants']:
+            if not (staged / variant['path']).is_file():
+                raise RuntimeError(f"не создан дескриптор {variant['path']}")
     save_json(out_root / 'catalog.json', {**result, 'mods': catalog})
 
     # packs.json: тир каждого юнита для проверки совместимости в лаунчере (Фаза 2).
@@ -2410,7 +2395,7 @@ def build_descriptors(cfg):
             continue
         name, camp = u['name'], u['camp']
         unit_dir = MODS / camp / name
-        cm = load_json(unit_dir / 'code.manifest.json', {}).get('files', {})
+        cm = _descriptor_code_files(unit_dir, staged)
         am = load_json(unit_dir / 'assets.manifest.json', {})
         am = am.get('files', am) if isinstance(am, dict) else {}
         contains_exe = any(k.lower().endswith('rangers.exe') for k in {**cm, **am})
@@ -2444,7 +2429,7 @@ def build_descriptors(cfg):
             packs[f'{camp}/{name}']['addon'] = True
             packs[f'{camp}/{name}']['touches_game_root'] = any(
                 _is_game_root_file(k) for k in {**cm, **am})
-    save_json(REPO / 'state' / 'packs.json', {'schema': 'srmod-packs/1', 'packs': packs})
+    save_json(staged / 'state' / 'packs.json', {'schema': 'srmod-packs/1', 'packs': packs})
     n_base = sum(1 for p in packs.values() if p['tier'] == 'base')
     n_fix = sum(1 for p in packs.values() if p['tier'] == 'fix')
     print(f'  packs.json: {len(packs)} юнитов (base {n_base}, fix {n_fix})')
@@ -2464,8 +2449,8 @@ def regroup_assets(cfg):
     """Перегруппировать уже залитые на HF ассеты ПО МОДАМ (без GDrive).
     Скачивает блобы из текущих HF-чанков -> локальный store -> переупаковывает
     по mod_key (mod-unique -> 'Категория/Имя', cross-mod -> 'shared', вне Mods -> '_base')
-    -> заливает новые чанки -> удаляет старые с HF. Индекс перезаписывается."""
-    from collections import defaultdict
+    -> заливает новые чанки -> заменяет локальный индекс. Старые ссылки нужны,
+    пока новые индексы не опубликованы и не проверены и в Git, и на HF."""
     index = load_json(ASSET_INDEX, {'blobs': {}, 'chunks': {}})
     store_cfg = cfg.get('asset_store', {})
     if store_cfg.get('type') != 'hf':
@@ -2476,8 +2461,14 @@ def regroup_assets(cfg):
         print('regroup: нет hf_repo/HF_TOKEN'); return
     os.environ['HF_HUB_DISABLE_XET'] = '1'
     chunk_max = cfg.get('asset_policy', {}).get('chunk_max_mb', 512) * 1024 * 1024
-    from huggingface_hub import HfApi
-    api = HfApi(token=token)
+    if not index['blobs']:
+        raise RuntimeError('regroup: исходный индекс пуст')
+    with _work_dir('_regroup') as tmp:
+        _regroup_chunks(index, repo_id, token, chunk_max, Path(tmp))
+
+
+def _regroup_chunks(index, repo_id, token, chunk_max, work):
+    from collections import defaultdict
 
     # 1. sha -> множество mod_key (по всем манифестам)
     sha_keys = defaultdict(set)
@@ -2492,26 +2483,34 @@ def regroup_assets(cfg):
         return next(iter(nb)) if len(nb) == 1 else 'shared'
 
     # 2. материализуем все блобы из текущих HF-чанков
-    store = REPO / '_regroup_store'
-    if store.exists():
-        shutil.rmtree(store)
-    store.mkdir(parents=True)
+    store = work / '_regroup_store'
+    store.mkdir()
     old_chunks = list(index['chunks'].items())
-    tmpz = REPO / '_regroup_tmp.zip'
+    failed_chunks = []
+    tmpz = work / '_regroup_tmp.zip'
     print(f'Скачиваю {len(old_chunks)} старых чанков с HF -> store ...')
     for ci, (cname, cmeta) in enumerate(old_chunks, 1):
-        url = cmeta.get('url')
-        if not url:
-            continue
         try:
+            url = cmeta.get('url')
+            if not url:
+                raise ValueError('нет URL')
             download_url(url, tmpz)
             with zipfile.ZipFile(tmpz) as z:
-                for sh in z.namelist():
+                for info in z.infolist():
+                    sh = info.filename
+                    if sh not in index['blobs'] or not re.fullmatch(r'[0-9a-f]{64}', sh):
+                        raise ValueError(f'неожиданное имя блоба: {sh!r}')
                     tgt = store / sh
                     if not tgt.exists():
-                        with z.open(sh) as s, open(tgt, 'wb') as o:
-                            shutil.copyfileobj(s, o)
+                        digest = hashlib.sha256()
+                        with z.open(info) as src, tgt.open('wb') as dst:
+                            for block in iter(lambda: src.read(1024 * 1024), b''):
+                                digest.update(block)
+                                dst.write(block)
+                        if digest.hexdigest() != sh:
+                            raise ValueError(f'неверная сумма блоба {sh}')
         except Exception as e:
+            failed_chunks.append(cname)
             print(f'  [warn] чанк {cname}: {e}')
         finally:
             tmpz.unlink(missing_ok=True)
@@ -2519,6 +2518,10 @@ def regroup_assets(cfg):
             print(f'  ...{ci}/{len(old_chunks)} чанков')
     have = [p.name for p in store.iterdir() if p.is_file()]
     print(f'материализовано блобов: {len(have)}')
+    missing = index['blobs'].keys() - set(have)
+    if failed_chunks or missing:
+        raise RuntimeError(f'regroup: сбои чанков: {len(failed_chunks)}, '
+                           f'недостающих блобов: {len(missing)}. Индекс сохранён без изменений.')
 
     # 3. группируем по модам, СОБИРАЕМ все чанки локально (без заливки)
     groups = defaultdict(list)
@@ -2527,10 +2530,8 @@ def regroup_assets(cfg):
     print(f'групп: {len(groups)} (примеры: {sorted(groups)[:5]})')
     new_index = {'blobs': {}, 'chunks': {}}
     base = stamp()
-    out = REPO / '_regroup_out'
-    if out.exists():
-        shutil.rmtree(out)
-    out.mkdir(parents=True)
+    out = work / '_regroup_out'
+    out.mkdir()
     counter = {'seq': 0}
 
     def build_chunk(grp, shas):
@@ -2557,34 +2558,19 @@ def regroup_assets(cfg):
             cur.append(sh); cur_sz += sz
         if cur:
             build_chunk(grp, cur)
+    if new_index['blobs'].keys() != index['blobs'].keys():
+        raise RuntimeError('regroup: набор блобов изменился при упаковке')
+    if new_index['chunks'].keys() & index['chunks'].keys():
+        raise RuntimeError('regroup: имя нового чанка уже занято')
     nchunks = len(new_index['chunks'])
     print(f'собрано {nchunks} чанков локально, заливаю одним upload_folder ...')
 
-    # 4. батч-заливка всех чанков ОДНОЙ операцией (не коммит-на-чанк)
-    api.upload_folder(folder_path=str(out), repo_id=repo_id, repo_type='dataset',
-                      commit_message=f'regroup по модам: {nchunks} чанков, {len(groups)} групп')
-    save_json(ASSET_INDEX, new_index)
-
-    # ПРЕДОХРАНИТЕЛЬ: не удаляем старое, если новых блобов подозрительно мало
-    if len(new_index['blobs']) < len(index['blobs']) * 0.9:
-        print(f'SAFETY: новых блобов {len(new_index["blobs"])} << старых {len(index["blobs"])}'
-              f' — НЕ удаляю старые чанки и НЕ перезаписываю индекс. Разберись вручную.')
-        shutil.rmtree(store, ignore_errors=True)
-        shutil.rmtree(out, ignore_errors=True)
-        return
-
-    # 5. удалить старые чанки с HF (имена новые -> старые не пересекаются)
-    print('удаляю старые чанки с HF ...')
-    new_names = set(new_index['chunks'])
-    for cname, _ in old_chunks:
-        if cname in new_names:
-            continue
-        try:
-            api.delete_file(path_in_repo=cname, repo_id=repo_id, repo_type='dataset')
-        except Exception as e:
-            print(f'  del {cname}: {e}')
-    shutil.rmtree(store, ignore_errors=True)
-    shutil.rmtree(out, ignore_errors=True)
+    # Старые чанки остаются рабочими и при сбое публикации любого из двух индексов.
+    candidate = work / 'asset_index.json'
+    save_json(candidate, new_index)
+    if not _hf_put_folder(repo_id, out, token):
+        raise RuntimeError('regroup: новые чанки не загружены, индекс не изменён')
+    candidate.replace(ASSET_INDEX)
     print(f'REGROUP готово: блобов {len(new_index["blobs"])}, '
           f'чанков {nchunks}, групп {len(groups)}')
 
@@ -2690,6 +2676,15 @@ def publish_release(repo_slug, tag, notes_text, assets):
 # Главный цикл
 # ---------------------------------------------------------------------------
 
+def _save_cloud_state(name, data):
+    """Keep the last meaningful change in Git. Timestamps alone are not changes."""
+    path = REPO / 'state' / name
+    previous = load_json(path, {})
+    previous.pop('checked_at', None)
+    if previous != data:
+        save_json(path, dict(data, checked_at=now_iso()))
+
+
 def main():
     ap = argparse.ArgumentParser(description='Пайплайн агрегации модов SR HD',
                                  formatter_class=argparse.RawDescriptionHelpFormatter,
@@ -2716,7 +2711,7 @@ def main():
                     help='с --assets: докачивать юнит, если его нет в cache/')
     ap.add_argument('--regroup', action='store_true',
                     help='перегруппировать уже залитые на HF ассеты ПО МОДАМ '
-                         '(скачать с HF -> переупаковать -> залить -> удалить старые)')
+                         '(скачать с HF -> переупаковать -> залить -> заменить локальный индекс)')
     ap.add_argument('--code-track', action='store_true',
                     help='нарезать КОД по модам (из mods/<юнит>/code/) и залить на HF '
                          '+ code.manifest.json (без GDrive)')
@@ -2743,6 +2738,10 @@ def main():
         print(f'ERROR: конфиг не найден: {a.config}', file=sys.stderr)
         sys.exit(1)
 
+    if a.only and not any(u['name'] == a.only for u in cfg['units']):
+        if a.cloud:
+            record_failure(a.only, '--only', 'неизвестный юнит')
+        ap.error(f'неизвестный юнит --only: {a.only}')
     prune_excluded_mods(cfg)
 
     # Автономные подкоманды (НЕ требуют декомпилятора/GDrive/юнитов) — диспатчим первыми,
@@ -2877,7 +2876,8 @@ def main():
 
         # Предзагрузочная проверка: спрашиваем у GDrive контрольную сумму/отпечаток
         # БЕЗ скачивания. Если совпал с локом — не качаем вообще.
-        sig = None if no_download else remote_signature(unit, rclone_exe, remote)
+        folder_files = {}
+        sig = None if no_download else remote_signature(unit, rclone_exe, remote, folder_files)
 
         # Облако: тяжёлые manual-юниты НЕ обрабатываем — только детектим изменение
         # (lock не трогаем, останется pending до локального прогона).
@@ -2915,7 +2915,7 @@ def main():
                 continue
 
         try:
-            archive, digest = download(unit, no_download, remote)
+            archive, digest = download(unit, no_download, remote, folder_files)
         except Exception as e:
             record_failure(name, 'скачивание', e)
             failed_units.add(name)
@@ -2925,18 +2925,17 @@ def main():
         # по хэшу уже скачанного файла.
         if not a.force and sig is None and prev.get('sha256') == digest and not a.check:
             print('  без изменений — пропуск')
+            if a.lean and not no_download:
+                _drop_cache(name)
             continue
 
         # Изоляция: сбой/таймаут на одном юните не должен ронять весь прогон.
         try:
-            extracted = _extract_unit(unit, archive, EXTRACT / name, unit.get('include'),
-                                      unit.get('exclude'))
-            _remove_excluded_mod_files(extracted, _excluded_mod_ids(cfg))
-            _remove_excluded_paths(extracted, unit.get('exclude_paths'))
-            _inject_notices(extracted)
+            extracted = _prepare_unit(cfg, unit, archive, EXTRACT / name)
             # По живой распаковке: здесь все файлы, и крупные, что уйдут только на HF.
-            findings = check_content(extracted, datfile) if datfile else []
-            print_findings(name, findings)
+            findings = check_content(extracted, datfile) if datfile is not None else None
+            if findings is not None:
+                print_findings(name, findings)
 
             rson_tmp = RSON_TMP / name
             decompile(extracted, rson_tmp, run_py, a.check)
@@ -2975,7 +2974,8 @@ def main():
                           'code_files': cn, 'asset_files': an, 'updated_at': now_iso()}
             save_json(LOCK, lock)            # инкрементально — crash-safe прогресс
             changed_by_camp.setdefault(camp, []).append(name)
-            content_results[name] = {'sha256': digest, 'findings': findings}
+            if findings is not None:
+                content_results[name] = {'sha256': digest, 'findings': findings}
             print(f'  код: {cn} файлов / {human(cb)} (+{n_rson} .rson)  |  '
                   f'ассеты: {an} / {human(ab)} (в манифесте)')
         except Exception as e:
@@ -2984,16 +2984,8 @@ def main():
         finally:
             shutil.rmtree(EXTRACT / name, ignore_errors=True)
             shutil.rmtree(RSON_TMP / name, ignore_errors=True)
-            if a.lean:                       # освободить диск: убрать скачанное
-                if isinstance(archive, Path) and archive.is_dir():
-                    shutil.rmtree(archive, ignore_errors=True)
-                elif isinstance(archive, Path) and archive.exists():
-                    archive.unlink()
-                for p in CACHE.glob(f'{name}.*'):
-                    if p.is_dir():
-                        shutil.rmtree(p, ignore_errors=True)
-                    else:
-                        p.unlink()
+            if a.lean and not oneoff:
+                _drop_cache(name)
 
     save_json(LOCK, lock)
     if content_results:
@@ -3004,14 +2996,15 @@ def main():
     # у обработанных; сбои юнитов — в state/failures.log).
     if a.cloud:
         changed_names = [n for names in changed_by_camp.values() for n in names]
-        save_json(REPO / 'state' / 'manual_pending.json',
-                  {'pending': manual_pending, 'checked_at': now_iso()})
-        save_json(REPO / 'state' / 'cloud_summary.json',
-                  {'changed': changed_names,
+        _save_cloud_state('manual_pending.json', {'pending': manual_pending})
+        summary = {'changed': changed_names,
                    'manual': [m['name'] for m in manual_pending],
                    'content': {n: r['findings'] for n, r in content_results.items()
-                               if r['findings']},
-                   'checked_at': now_iso()})
+                               if r['findings']}}
+        _save_cloud_state('cloud_summary.json', summary)
+        # Notifications must survive a rebase and must never read a previous run.
+        if os.environ.get('SR_CLOUD_SUMMARY'):
+            save_json(os.environ['SR_CLOUD_SUMMARY'], dict(summary, checked_at=now_iso()))
         if manual_pending:
             names = ', '.join(m['name'] for m in manual_pending)
             print(f'\n[MANUAL-PENDING] требуют локального прогона: {names}')

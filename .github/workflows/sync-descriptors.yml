@@ -9,6 +9,7 @@ on:
   push:
     branches: [master]
     paths:
+      - 'mods.config.json'
       - 'mods/**/code.manifest.json'
       - 'mods/**/assets.manifest.json'
       - 'state/asset_index.json'
@@ -41,6 +42,8 @@ jobs:
         run: git config --global core.longpaths true
 
       - uses: actions/checkout@v4
+        with:
+          ref: master
 
       - uses: actions/setup-python@v5
         with:
@@ -66,10 +69,13 @@ jobs:
         run: |
           git config user.name  "sr-mods-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add descriptors state/asset_index.json
+          git add -- descriptors state/asset_index.json state/packs.json mods
+          if [ -f state/lock.json ]; then
+            git add -- state/lock.json
+          fi
           if git diff --cached --quiet; then
             echo "Дескрипторы не изменились."
           else
             git commit -m "auto: пересборка дескрипторов (sync-descriptors)"
-            git push
+            bash pipeline/push_master.sh
           fi

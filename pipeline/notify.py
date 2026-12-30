@@ -11,7 +11,7 @@
 Env: TG_BOT_TOKEN, TG_CHAT_ID, NOTIFY_TEST; дополнительно TG_EXTRA_CHAT_IDS (через
 запятую) и TG_EXTRA_BOT_TOKEN (по умолчанию TG_BOT_TOKEN). Для summary ещё JOB_STATUS (job.status) и
 STEP_OUTCOMES («id=outcome;…» шагов с continue-on-error — их провал иначе не виден).
-Источники: state/cloud_summary.json, state/failures.log.
+Источники: SR_CLOUD_SUMMARY (локально state/cloud_summary.json), state/failures.log.
 Код выхода 0 — отправлено/нечего слать; 1 — ошибка доставки."""
 import os, json, sys, urllib.request, urllib.parse, urllib.error
 
@@ -120,7 +120,8 @@ def main():
         return 0
 
     try:
-        with open('state/cloud_summary.json', encoding='utf-8') as fh:
+        path = os.environ.get('SR_CLOUD_SUMMARY') or 'state/cloud_summary.json'
+        with open(path, encoding='utf-8') as fh:
             s = json.load(fh)
     except Exception:
         s = {'changed': [], 'manual': []}

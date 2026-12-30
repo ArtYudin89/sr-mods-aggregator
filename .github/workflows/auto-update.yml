@@ -54,6 +54,8 @@ jobs:
       # Юниты github_release читают API релизов; без токена 60 запросов в час на адрес,
       # а адрес раннера общий. aggregate.py шлёт его только на api.github.com.
       GH_API_TOKEN: ${{ github.token }}
+      # Отдельный файл каждой попытки вне checkout, в том числе при раннем сбое.
+      SR_CLOUD_SUMMARY: ${{ github.workspace }}/cloud-summary-${{ github.run_id }}-${{ github.run_attempt }}.json
     steps:
       - name: Enable git long paths (Windows)
         shell: pwsh
@@ -108,13 +110,14 @@ jobs:
       - name: Detect & decompile changed units
         working-directory: sr-mods-aggregator
         shell: bash
+        env:
+          ONLY: ${{ github.event.inputs.only }}
+          FORCE: ${{ github.event.inputs.force }}
         run: |
-          ONLY='${{ github.event.inputs.only }}'
-          FORCE='${{ github.event.inputs.force }}'
-          ARGS="--commit --lean --cloud"
-          [ -n "$ONLY" ] && ARGS="$ARGS --only $ONLY"
-          [ "$FORCE" = "true" ] && ARGS="$ARGS --force"
-          python pipeline/aggregate.py $ARGS
+          ARGS=(--commit --lean --cloud)
+          if [[ -n "$ONLY" ]]; then ARGS+=("--only=$ONLY"); fi
+          if [[ "$FORCE" == "true" ]]; then ARGS+=(--force); fi
+          python pipeline/aggregate.py "${ARGS[@]}"
 
       # 2) Закрепить доказательство СРАЗУ (push коммитов детекции), даже если ниже упадёт.
       #    Не прошёл после повторов — шаг падает (pipeline/push_master.sh).
@@ -143,14 +146,14 @@ jobs:
         continue-on-error: true
         working-directory: sr-mods-aggregator
         env:
+          ONLY: ${{ github.event.inputs.only }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           HF_HUB_DISABLE_XET: '1'
         shell: bash
         run: |
-          ONLY='${{ github.event.inputs.only }}'
-          ARGS="--assets --fetch --lean"
-          [ -n "$ONLY" ] && ARGS="$ARGS --only $ONLY"
-          python pipeline/aggregate.py $ARGS
+          ARGS=(--assets --fetch --lean)
+          if [[ -n "$ONLY" ]]; then ARGS+=("--only=$ONLY"); fi
+          python pipeline/aggregate.py "${ARGS[@]}"
 
       # 4) Код изменённых юнитов на HF.
       - name: Code to HF
@@ -181,13 +184,13 @@ jobs:
           python pipeline/aggregate.py --fill-missing
           python pipeline/aggregate.py --publish-index
 
-      # 6) Финальный коммит/пуш всего (дескрипторы, индекс, lock) — всегда.
+      # 6) Публикуем только готовые результаты после успешной сборки каталога.
       - name: Commit & push all
-        if: ${{ always() }}
+        if: ${{ success() && steps.descriptors.outcome == 'success' }}
         working-directory: sr-mods-aggregator
         shell: bash
         run: |
-          git add -A
+          git add -A -- descriptors mods state
           if git diff --cached --quiet; then
             echo "Изменений для коммита нет."
           else
