@@ -136,11 +136,6 @@ jobs:
       - name: Push detected changes
         env:
           PUSH_TOKEN: ${{ secrets.REPO_PAT }}
-          GIT_CONFIG_COUNT: '2'
-          GIT_CONFIG_KEY_0: credential.helper
-          GIT_CONFIG_VALUE_0: ''
-          GIT_CONFIG_KEY_1: credential.https://github.com.helper
-          GIT_CONFIG_VALUE_1: '!f() { if test "$1" = get; then printf "%s\n" "username=x-access-token" "password=$PUSH_TOKEN"; fi; }; f'
         working-directory: sr-mods-aggregator
         shell: bash
         run: bash pipeline/push_master.sh
@@ -209,11 +204,6 @@ jobs:
       - name: Commit & push all
         env:
           PUSH_TOKEN: ${{ secrets.REPO_PAT }}
-          GIT_CONFIG_COUNT: '2'
-          GIT_CONFIG_KEY_0: credential.helper
-          GIT_CONFIG_VALUE_0: ''
-          GIT_CONFIG_KEY_1: credential.https://github.com.helper
-          GIT_CONFIG_VALUE_1: '!f() { if test "$1" = get; then printf "%s\n" "username=x-access-token" "password=$PUSH_TOKEN"; fi; }; f'
         if: ${{ success() && steps.descriptors.outcome == 'success' }}
         working-directory: sr-mods-aggregator
         shell: bash
