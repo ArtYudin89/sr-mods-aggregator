@@ -69,7 +69,7 @@ class TemporaryRepo(unittest.TestCase):
     def cli(self, *args):
         A.save_json(A.CONFIG, self.cfg)
         with mock.patch.object(sys, 'argv', ['aggregate.py', *args]):
-            A.main()
+            return A.main()
 
     def check_clean(self):
         for root in (A.EXTRACT, A.RSON_TMP):
@@ -80,6 +80,82 @@ class TemporaryRepo(unittest.TestCase):
 
     def failures(self):
         return notify.read_failures(A.FAILURES)
+
+
+class NightlyFailures(TemporaryRepo):
+    def test_failed_detection_reaches_summary_and_exit_code(self):
+        self.unit.update(gdrive='remote')
+        with mock.patch.object(A, 'remote_signature', return_value='new'), \
+                mock.patch.object(A, 'download', side_effect=RuntimeError('offline')):
+            self.assertEqual(self.cli('--only', 'sample', '--cloud'), 1)
+        summary = A.load_json(self.root / 'state/cloud_summary.json', {})
+        self.assertEqual(summary['failed_units'], ['sample'])
+        self.assertIn('sample', notify.summary_text(summary, [], [], 'success'))
+        self.assertIn('offline', notify.summary_text(summary, self.failures(), [], 'failure'))
+
+    def test_converter_does_not_inherit_publication_environment(self):
+        put(self.folder / 'sample.scr')
+        self.run_external.side_effect = None
+        self.run_external.return_value = subprocess.CompletedProcess([], 0, stdout='', stderr='')
+        with mock.patch.dict(os.environ, GH_API_TOKEN='test', PUSH_TOKEN='test', RCLONE_CONFIG='test'):
+            A.decompile(self.folder, self.root / 'out', 'run.py', False)
+        env = self.run_external.call_args.kwargs['env']
+        for name in ('GH_API_TOKEN', 'HF_TOKEN', 'RCLONE_CONFIG', 'PUSH_TOKEN'):
+            self.assertNotIn(name, env)
+
+    def test_missing_publication_settings(self):
+        for command in ('--publish-index', '--assets', '--code-track', '--fill-missing'):
+            with self.subTest(command=command), mock.patch.object(A, '_hf_token', return_value=''):
+                self.assertEqual(self.cli(command), 1)
+                self.assertIn('HF_TOKEN', self.failures()[-1]['error'])
+        self.cfg['asset_store'].pop('hf_repo')
+        self.assertEqual(self.cli('--publish-index'), 1)
+
+    def test_failed_unit_does_not_prevent_next_unit_from_reaching_catalog_inputs(self):
+        self.cfg['units'].insert(0, dict(self.unit, name='broken', gdrive='remote'))
+        self.unit.update(gdrive='remote')
+        put(self.folder / 'Mods/A/ModuleInfo.txt', b'Name=A')
+        with mock.patch.object(A, 'gh_release_unclaimed', return_value=({}, {})), \
+                mock.patch.object(A, 'remote_signature', return_value='new'), \
+                mock.patch.object(A, 'download', side_effect=[RuntimeError('offline'), (self.folder, 'sha')]), \
+                mock.patch.object(A, 'decompile', side_effect=lambda src, dest, *_: dest.mkdir(parents=True)):
+            self.assertEqual(self.cli('--cloud'), 1)
+        summary = A.load_json(self.root / 'state/cloud_summary.json', {})
+        self.assertEqual(summary['failed_units'], ['broken'])
+        self.assertIn('sample', summary['changed'])
+        self.assertTrue((self.unit_dir / 'code.manifest.json').is_file())
+
+    def test_fill_ignores_disabled_and_archived_units(self):
+        self.unit['enabled'] = False
+        for folder in (self.unit_dir, self.unit_dir.parent / 'archived'):
+            for kind in ('assets', 'code'):
+                A.save_json(folder / (kind + '.manifest.json'),
+                            {'files': {'gone.dat': {'sha256': 'unknown'}}})
+        self.assertEqual(self.cli('--fill-missing'), 0)
+        self.upload.assert_not_called()
+        self.unit['enabled'] = True
+        self.assertEqual(self.cli('--fill-missing'), 1)
+        self.assertEqual({f['name'] for f in self.failures()}, {'sample'})
+
+    def test_blobs_missing_and_dry_run(self):
+        for kind in ('assets', 'code'):
+            A.save_json(self.unit_dir / (kind + '.manifest.json'),
+                        {'files': {'missing.dat': {'size': 1, 'sha256': 'unknown'}}})
+        self.assertEqual(self.cli('--fill-missing'), 1)
+        self.assertEqual({f['stage'] for f in self.failures()}, {'код', 'ассеты'})
+        self.assertEqual(self.cli('--fill-missing', '--no-upload'), 0)
+        self.assertEqual(self.cli('--assets', '--fetch'), 1)
+
+    def test_asset_manifest_missing_for_published_unit(self):
+        put(self.unit_dir / 'meta.json')
+        self.assertEqual(self.cli('--assets', '--fetch'), 1)
+        self.assertIn('assets.manifest.json', self.failures()[0]['error'])
+
+    def test_telegram_without_recipient_cannot_claim_success(self):
+        with mock.patch.dict(os.environ, TG_CHAT_ID='', JOB_STATUS='failure'), \
+                mock.patch.object(sys, 'argv', ['notify.py', 'summary']):
+            self.assertEqual(notify.main(), 1)
+            self.send.assert_not_called()
 
 
 class Downloads(TemporaryRepo):

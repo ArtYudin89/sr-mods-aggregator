@@ -110,8 +110,13 @@ def save_json(path, data):
     Path(path).write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding='utf-8')
 
 
+_failure_count = 0
+
+
 def record_failure(name, stage, err):
     """Напечатать «FAIL» юнита (как раньше) и дописать его в state/failures.log."""
+    global _failure_count
+    _failure_count += 1
     print(f'  {name}: FAIL {stage}: {err}')
     FAILURES.parent.mkdir(parents=True, exist_ok=True)
     with open(FAILURES, 'a', encoding='utf-8') as f:
@@ -1034,8 +1039,11 @@ def decompile(extracted, out_dir, run_py, check):
     if check:
         cmd.append('--check')
     print(f'    декомпиляция {len(scr)} .scr ...')
+    # The converter runs locally on the unpacked files and needs no API credentials.
+    env = {k: v for k, v in os.environ.items()
+           if k.upper() not in {'GH_API_TOKEN', 'HF_TOKEN', 'RCLONE_CONFIG', 'PUSH_TOKEN'}}
     res = subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8',
-                         errors='replace')
+                         errors='replace', env=env)
     for l in [l for l in (res.stdout or '').splitlines() if l.strip()][-2:]:
         print('      ' + l)
     if res.returncode != 0:
@@ -1149,7 +1157,7 @@ def git_commit(changed):
     msg = 'Обновление: ' + ', '.join(changed) if changed else 'Обновление состояния каталога'
     res = git('commit', '-m', msg)
     if res.returncode != 0:
-        print('  git: ошибка ->', (res.stderr or res.stdout).strip()[:200])
+        record_failure('—', 'git commit', f'код выхода {res.returncode}')
         return None
     rev = git('rev-parse', '--short', 'HEAD').stdout.strip()
     print(f'  git: коммит {rev} — {msg}')
@@ -1278,7 +1286,7 @@ def build_asset_track(cfg, units, do_upload, repo_slug, fetch=False, lean=False,
         hf_repo = store_cfg.get('hf_repo')
         hf_token = _hf_token(store_cfg)
         if not hf_repo or not hf_token:
-            print('  upload[hf]: нет hf_repo или HF_TOKEN — выход')
+            record_failure('—', 'ассеты на HF', 'нет hf_repo/HF_TOKEN')
             return 0
 
     total_new = total_bytes = 0
@@ -1287,6 +1295,8 @@ def build_asset_track(cfg, units, do_upload, repo_slug, fetch=False, lean=False,
         name, camp = unit['name'], unit['camp']
         man_path = MODS / camp / name / 'assets.manifest.json'
         if not man_path.exists():
+            if do_upload and man_path.parent.is_dir():
+                record_failure(name, 'ассеты', 'нет assets.manifest.json у опубликованного юнита')
             continue
         files = load_json(man_path, {}).get('files', {})
         need = {}                       # sha256 -> (relpath, size), первая встреча
@@ -1308,11 +1318,11 @@ def build_asset_track(cfg, units, do_upload, repo_slug, fetch=False, lean=False,
         arc = _cached_archive(name, 'folder' if unit.get('overlay') else unit.get('kind'))
         if not arc:
             if not unit_source(unit):
-                print(f'  {name}: разовая выкладка — архива нет в cache/, скачать его '
-                      f'неоткуда — пропуск')
+                record_failure(name, 'ассеты', f'разовая выкладка без архива: '
+                               f'не хватает {len(need)} блобов, нужен локальный прогон')
                 continue
             if not fetch:
-                print(f'  {name}: нет в cache/ (нужен --fetch) — пропуск')
+                record_failure(name, 'ассеты', f'не хватает {len(need)} блобов, нужен --fetch')
                 continue
             if unit.get('manual') and os.environ.get('GITHUB_ACTIONS') == 'true':
                 # тяжёлый юнит (база Redux, 7+ ГиБ) диск раннера не вмещает — его ассеты
@@ -1462,11 +1472,13 @@ def code_track(cfg):
     seen = set(index['blobs'])
     store_cfg = cfg.get('asset_store', {})
     if store_cfg.get('type') != 'hf':
-        print('code-track: только asset_store type=hf'); return
+        record_failure('—', 'code-track', 'требуется asset_store type=hf')
+        return
     repo_id = store_cfg.get('hf_repo')
     token = _hf_token(store_cfg)
     if not repo_id or not token:
-        print('code-track: нет hf_repo/HF_TOKEN'); return
+        record_failure('—', 'code-track', 'нет hf_repo/HF_TOKEN')
+        return
     os.environ['HF_HUB_DISABLE_XET'] = '1'
     chunk_max = cfg.get('asset_policy', {}).get('chunk_max_mb', 512) * 1024 * 1024
     manual_units = {u['name'] for u in cfg.get('units', []) if u.get('manual')}
@@ -1566,18 +1578,23 @@ def fill_missing(cfg, dry=False):
     seen = set(index['blobs'])
     store_cfg = cfg.get('asset_store', {})
     if store_cfg.get('type') != 'hf':
-        print('fill-missing: только asset_store type=hf'); return
+        record_failure('—', 'fill-missing', 'требуется asset_store type=hf')
+        return
     repo_id = store_cfg.get('hf_repo')
     token = _hf_token(store_cfg)
     if not (dry or (repo_id and token)):
-        print('fill-missing: нет hf_repo/HF_TOKEN'); return
+        record_failure('—', 'fill-missing', 'нет hf_repo/HF_TOKEN')
+        return
     os.environ['HF_HUB_DISABLE_XET'] = '1'
     chunk_max = cfg.get('asset_policy', {}).get('chunk_max_mb', 512) * 1024 * 1024
 
     need = {}                       # sha -> (relpath, abspath) — код к доливу из git
     asset_units, stale_units = set(), set()
     asset_gap = stale = 0
-    for unit_dir in sorted(MODS.glob('*/*')):
+    for unit in cfg['units']:
+        if not unit.get('enabled', True):
+            continue
+        unit_dir = MODS / unit['camp'] / unit['name']
         cm = load_json(unit_dir / 'code.manifest.json', {}).get('files', {})
         am = load_json(unit_dir / 'assets.manifest.json', {}).get('files', {})
         code_dir = unit_dir / 'code'
@@ -1595,6 +1612,11 @@ def fill_missing(cfg, dry=False):
                 asset_gap += 1; asset_units.add(unit_dir.name)
     print(f'fill-missing: код к доливу из git {len(need)}; устаревших код-записей '
           f'{stale} ({len(stale_units)} юн.); ассет-дыр {asset_gap} ({len(asset_units)} юн.)')
+    if not dry:
+        for unit in sorted(asset_units):
+            record_failure(unit, 'ассеты', 'в индексе не хватает блобов, нужен --assets --fetch')
+        for unit in sorted(stale_units):
+            record_failure(unit, 'код', 'файлы не совпадают с описью, нужен --code-track')
     if asset_units:
         print('  ассеты долить ре-фетчем (--assets --fetch --only <юнит>): '
               + ', '.join(sorted(asset_units)))
@@ -1670,10 +1692,108 @@ def dat_reader(run_py):
     return datfile
 
 
-def check_content(root, datfile):
+def _package_findings(path, rel, packages, complete):
+    """Compare game-relative package names with the launcher's installation paths."""
+    from srblockpar import api
+    try:
+        tree = api.read_text(path)
+    except Exception as exc:
+        yield {'file': rel, 'rule': 'install-unreadable', 'message': str(exc)}
+        return
+    installed = _after_mods(rel)
+    if not installed or '/' not in installed:
+        return
+    folder = 'Mods/' + installed.rsplit('/', 1)[0] + '/'
+    for key, value in tree.walk():
+        if not (key.startswith('Packages.') and key.split('(')[0].count('.') == 1
+                and isinstance(value, str) and value.strip()):
+            continue
+        wanted = posixpath.normpath(value.strip().replace('\\', '/'))
+        low = wanted.lower()
+        if not low.startswith('mods/') or low in packages:
+            continue
+        # A dependency may supply an external package. Report mismatched locations
+        # only for this mod's own files (including a changed category).
+        local = [p for p in packages.values() if p.lower().startswith(folder.lower())
+                 and posixpath.basename(p).lower() == posixpath.basename(low)]
+        if local:
+            message = f'игра ищет {wanted}, пакет устанавливается в {", ".join(sorted(local))}'
+        elif complete and low.startswith(folder.lower()):
+            message = f'пакета {wanted} нет в раздаче'
+        else:
+            continue
+        yield {'file': rel, 'rule': 'missing-package', 'message': message}
+
+
+def _script_key(value):
+    return re.sub(r'[\\/]', '.', value)
+
+
+# Script.* names from vanilla CFG/CacheData.dat. CI has the converter but no game.
+_GAME_SCRIPT_KEYS = {'Script.' + name for name in (
+    'MS_Begin', 'MS_Blazer', 'MS_Keller', 'MS_PB', 'MS_SB1', 'MS_SB2', 'MS_Terron',
+    'PC_destroyer', 'PC_fem_rangers', 'PC_final', 'test',
+    *(f'PC_part{i}' for i in range(8)), *(f'PC_pla{i:02}' for i in range(1, 22)))}
+
+
+def _cache_keys(path, datfile):
+    try:
+        from srblockpar import api
+        doc = api.read_dat(path)
+        if doc.container.kind == datfile.KIND_DATA:
+            return {_script_key(k) for k, v in doc.tree.walk() if isinstance(v, str)}
+    except Exception:
+        # The owning unit reports unreadable files. Never trust their keys here.
+        pass
+    return set()
+
+
+class _ContentSources:
+    """Cache external keys per run, excluding the previous copy of the unit under test."""
+    def __init__(self, units, datfile, game_cache):
+        self.units = [u for u in units if u.get('enabled', True)]
+        self.datfile = datfile
+        self.game = _cache_keys(game_cache, datfile) if game_cache.is_file() else set()
+        self.keys = {}
+
+    def check(self, unit, root, **options):
+        parent = unit.get('fix_parent') or FIX_PARENT.get(unit['name'])
+        known = self.game.copy()
+        for other in self.units:
+            name = other['name']
+            if name == unit['name']:
+                continue
+            # A downstream fix may repair a broken template in its parent.
+            # Check the unpatched distribution independently of such overlays.
+            if name != parent and (other.get('role') == 'fixes' or other.get('fix_parent')
+                                   or name in FIX_PARENT):
+                continue
+            if name != parent and other['camp'] not in (unit['camp'], 'shared'):
+                continue
+            folder = MODS / other['camp'] / name
+            if name not in self.keys:
+                keys = set()
+                for path in (folder / 'code').rglob('*.[dD][aA][tT]'):
+                    if path.name.lower() == 'cachedata.dat' and path.parent.name.lower() == 'cfg':
+                        keys.update(_cache_keys(path, self.datfile))
+                self.keys[name] = keys
+            known.update(self.keys[name])
+            if name == parent:
+                code = folder / 'code'
+                options['parent_packages'] = [
+                    rel for rel in load_json(folder / 'assets.manifest.json', {}).get('files', {})
+                    if rel.lower().endswith('.pkg')]
+                options['parent_packages'].extend(p.relative_to(code).as_posix()
+                                                  for p in code.rglob('*.[pP][kK][gG]') if p.is_file())
+        if known:
+            options['known_keys'] = known
+        return check_content(root, self.datfile, **options)
+
+
+def check_content(root, datfile, asset_paths=(), *, known_keys=(), parent_packages=()):
     """Находки по файлам юнита в root: [{'file', 'rule', 'message'}].
 
-    Смотрим только то, что движок читает при старте: Main.dat и CacheData.dat прямо в
+    Сверяем пакеты INSTALL.TXT и ключи шаблонов в Main.dat и CacheData.dat прямо в
     папке CFG (GR_Main.LoadDatConfigAndModOverrides: `Mods\\<мод>\\CFG\\…`; CFG\\Rus\\ и
     прочие подпапки он не грузит). Оба файла он открывает LoadFromEncryptedDatFile: не
     сошлась сумма после расшифровки — дерево остаётся пустым («… is empty!» в журнале).
@@ -1684,14 +1804,33 @@ def check_content(root, datfile):
     * dat-unreadable — файл не датник игры вовсе (напр. дерево без шифра и рамки)."""
     found = []
     root = Path(root)
+    packages, installs, templates, keys = {}, [], [], set()
+    keys.update(_GAME_SCRIPT_KEYS)
+    keys.update(known_keys)
+
+    def package(rel):
+        target = _after_mods(rel)
+        if target:
+            packages['mods/' + target.lower()] = 'Mods/' + target
+
+    for rel in parent_packages:
+        package(rel)
+    for rel in asset_paths or ():
+        if rel.lower().endswith('.pkg'):
+            package(rel)
     for p in sorted(root.rglob('*')):
         low = p.name.lower()
+        if low.endswith('.pkg') and p.is_file():
+            package(p.relative_to(root).as_posix())
+        if low in ('install.txt', 'install_russian.txt') and p.is_file():
+            installs.append(p)
         if (low not in ('cachedata.dat', 'main.dat') or p.parent.name.lower() != 'cfg'
                 or not p.is_file()):
             continue
         rel = p.relative_to(root).as_posix()
         try:
-            kind = datfile.unpack(p.read_bytes()).kind
+            doc = datfile.unpack(p.read_bytes())
+            kind = doc.kind
         except Exception as e:  # чужой файл может быть любым
             found.append({'file': rel, 'rule': 'dat-unreadable',
                           'message': f'не датник игры ({e}): движок сочтёт его пустым'})
@@ -1700,6 +1839,30 @@ def check_content(root, datfile):
             found.append({'file': rel, 'rule': 'cache-wrong-kind',
                           'message': 'упакован ключом Main.dat, а не CacheData: движок считает '
                                      'его пустым, ключи мода пропадут, новая игра не построится'})
+            continue
+        try:
+            from srblockpar import api
+            tree = api.blockpar.read_tree(doc.payload, api.FLAVORS[kind])
+        except Exception as exc:
+            found.append({'file': rel, 'rule': 'dat-unreadable',
+                          'message': f'не удалось прочитать дерево датника ({exc})'})
+            continue
+        for key, value in tree.walk():
+            if not isinstance(value, str):
+                continue
+            if low == 'cachedata.dat':
+                keys.add(_script_key(key))
+            elif key.startswith('Data.Script.'):
+                fields = value.split(',')
+                templates.append((rel, key[len('Data.Script.'):], fields[1] if len(fields) > 1 else ''))
+    for path in installs:
+        found.extend(_package_findings(path, path.relative_to(root).as_posix(), packages,
+                                      asset_paths is not None))
+    for rel, name, key in templates:
+        if not key or _script_key(key) not in keys:
+            found.append({'file': rel, 'rule': 'missing-key',
+                          'message': f'шаблон {name} (Data.Script): ключ «{key}» отсутствует '
+                                     'в CacheData.dat игры и доступных модов сборки'})
     return found
 
 
@@ -2658,8 +2821,7 @@ def _hf_upload(repo_id, paths, token, public):
 def publish_release(repo_slug, tag, notes_text, assets):
     gh = _find_gh()
     if not gh:
-        print('  release: gh CLI не найден — пропуск')
-        return
+        raise RuntimeError('release: gh CLI не найден')
     notes = REPO / 'state' / 'last_changelog.md'
     notes.write_text(notes_text, encoding='utf-8')
     cmd = [gh, 'release', 'create', tag, '-R', repo_slug, '-t', tag, '-F', str(notes)]
@@ -2669,7 +2831,7 @@ def publish_release(repo_slug, tag, notes_text, assets):
     if res.returncode == 0:
         print(f'  release: опубликован {tag}')
     else:
-        print('  release: ошибка ->', (res.stderr or res.stdout).strip()[:300])
+        raise RuntimeError(f'release {tag}: gh завершился с кодом {res.returncode}')
 
 
 # ---------------------------------------------------------------------------
@@ -2686,6 +2848,13 @@ def _save_cloud_state(name, data):
 
 
 def main():
+    # The log spans multiple CLI steps. Only failures in this invocation set its exit code.
+    before = _failure_count
+    failed = _run()
+    return int(bool(failed) or _failure_count != before)
+
+
+def _run():
     ap = argparse.ArgumentParser(description='Пайплайн агрегации модов SR HD',
                                  formatter_class=argparse.RawDescriptionHelpFormatter,
                                  epilog=__doc__)
@@ -2771,7 +2940,8 @@ def main():
         repo_id = store_cfg.get('hf_repo')
         token = _hf_token(store_cfg)
         if not repo_id or not token:
-            print('publish-index: нет hf_repo/HF_TOKEN'); return
+            record_failure('—', 'publish-index', 'нет hf_repo/HF_TOKEN')
+            return
         ok = _hf_put(repo_id, str(ASSET_INDEX), token)
         print(f'asset_index.json -> HF ({repo_id}): {"OK" if ok else "FAIL"}')
         if not ok:
@@ -2802,6 +2972,8 @@ def main():
         return
 
     datfile = dat_reader(run_py)
+    sources = _ContentSources(cfg['units'], datfile,
+                              run_py.parent / 'Space Rangers HD A War Apart/CFG/CacheData.dat')
 
     if a.check_content:
         if datfile is None:
@@ -2812,7 +2984,8 @@ def main():
             code_dir = MODS / unit['camp'] / unit['name'] / 'code'
             if not code_dir.is_dir():
                 continue
-            findings = check_content(code_dir, datfile)
+            assets = load_json(code_dir.parent / 'assets.manifest.json', {}).get('files')
+            findings = sources.check(unit, code_dir, asset_paths=assets)
             print_findings(unit['name'], findings)
             results[unit['name']] = {'sha256': lock.get(unit['name'], {}).get('sha256'),
                                      'findings': findings}
@@ -2855,6 +3028,8 @@ def main():
         for key, err in rel_errors.items():
             record_failure(key, 'релиз GitHub', f'сверка с юнитами не выполнена: {err}')
 
+    if datfile is None and a.cloud:
+        record_failure('—', 'проверка содержимого', 'не удалось загрузить srblockpar')
     manual_pending = []
     content_results = {}
     failed_units = set()
@@ -2882,7 +3057,10 @@ def main():
         # Облако: тяжёлые manual-юниты НЕ обрабатываем — только детектим изменение
         # (lock не трогаем, останется pending до локального прогона).
         if a.cloud and unit.get('manual'):
-            if a.force or (sig and prev.get('remote_sig') != sig):
+            if not sig and not a.force and not no_download:
+                record_failure(name, 'проверка базы', 'не удалось получить отпечаток раздачи')
+                failed_units.add(name)
+            elif a.force or (sig and prev.get('remote_sig') != sig):
                 manual_pending.append({'name': name, 'camp': camp,
                                        'display_name': unit.get('display_name', name)})
                 print(f'  [MANUAL-CHANGED] {name}: изменился на GDrive — нужен локальный прогон')
@@ -2933,7 +3111,7 @@ def main():
         try:
             extracted = _prepare_unit(cfg, unit, archive, EXTRACT / name)
             # По живой распаковке: здесь все файлы, и крупные, что уйдут только на HF.
-            findings = check_content(extracted, datfile) if datfile is not None else None
+            findings = sources.check(unit, extracted) if datfile is not None else None
             if findings is not None:
                 print_findings(name, findings)
 
@@ -2956,6 +3134,7 @@ def main():
             prev_cm = load_json(unit_dir / 'code.manifest.json', {}).get('files', {})
             save_json(unit_dir / 'code.manifest.json',
                       {'files': _build_code_manifest(unit_dir / 'code', prev_cm)})
+            sources.keys.pop(name, None)  # later fixes must see the newly published parent
             save_json(unit_dir / 'meta.json', {
                 'name': name, 'camp': camp, 'role': unit.get('role'),
                 'display_name': unit.get('display_name', name),
@@ -2997,7 +3176,7 @@ def main():
     if a.cloud:
         changed_names = [n for names in changed_by_camp.values() for n in names]
         _save_cloud_state('manual_pending.json', {'pending': manual_pending})
-        summary = {'changed': changed_names,
+        summary = {'changed': changed_names, 'failed_units': sorted(failed_units),
                    'manual': [m['name'] for m in manual_pending],
                    'content': {n: r['findings'] for n, r in content_results.items()
                                if r['findings']}}
@@ -3014,13 +3193,15 @@ def main():
     for camp, names in changed_by_camp.items():
         print(f'   {camp}: {", ".join(names)}')
 
+    if failed_units:
+        print(f'Ошибок по юнитам: {len(failed_units)} — {", ".join(sorted(failed_units))}')
     if a.commit or a.release:
         all_changed = [n for names in changed_by_camp.values() for n in names]
         git_commit(all_changed)
     if a.release:
         repo_slug = cfg.get('github', {}).get('repo', '')
         if not repo_slug:
-            print('  release: не задан github.repo — пропуск')
+            record_failure('—', 'release', 'не задан github.repo')
         elif not changed_by_camp:
             print('  release: нечего публиковать')
         else:
@@ -3030,7 +3211,8 @@ def main():
                 notes = f'# Код-трек {camp} {now_iso()}\n\n' + \
                         '\n'.join(f'- {n}' for n in names)
                 publish_release(repo_slug, tag, notes, [bundle])
+    return bool(failed_units)
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())

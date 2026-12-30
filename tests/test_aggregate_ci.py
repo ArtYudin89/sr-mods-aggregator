@@ -111,6 +111,55 @@ python() { printf '%s\n' "$@" > arguments; }
                             expected.append('--force')
                     self.assertEqual(args, expected)
 
+    def test_checkout_and_push_credentials(self):
+        sync = self.workflow('sync-descriptors')['jobs']['sync']
+        self.assertNotIn('GH_API_TOKEN', self.auto['env'])
+        checkouts = []
+        for step in self.auto['steps'] + sync['steps']:
+            if step.get('uses', '').startswith('actions/checkout@'):
+                checkouts.append(step['with'])
+                self.assertEqual(step['with']['persist-credentials'], 'false')
+                self.assertNotIn('token', step['with'])
+            env = step.get('env', {})
+            push = 'bash pipeline/push_master.sh' in step.get('run', '')
+            self.assertEqual(push, 'PUSH_TOKEN' in env)
+            if push:
+                self.assertIn('credential.https://github.com.helper', env.values())
+                self.assertIn('$PUSH_TOKEN', env['GIT_CONFIG_VALUE_1'])
+            else:
+                self.assertNotIn('REPO_PAT', str(step))
+        self.assertEqual(len(checkouts), 3)
+        converter, = [c for c in checkouts if c.get('repository') == 'ArtYudin89/rson-decompiler']
+        self.assertEqual(converter['ref'], '228a2d33743bfb18464f48b1c6fdd6b1d61855c4')
+
+    def test_detect_failure_does_not_skip_publication_but_fails_summary(self):
+        detect = self.steps['Detect & decompile changed units']
+        self.assertEqual(detect['id'], 'detect')
+        self.assertEqual(detect['continue-on-error'], 'true')
+        for name in ('Push detected changes', 'Assets to HF', 'Code to HF', 'Descriptors + index'):
+            self.assertNotIn('if', self.steps[name])
+        self.assertNotIn('detect', self.steps['Commit & push all']['if'])
+        summary = self.steps['Notify auto-update result (Telegram)']
+        result = self.run_step(summary['run'], STEP_OUTCOMES='detect=failure;descriptors=success')
+        self.assertEqual(result.returncode, 1)
+        self.assertIn('summary', (self.root / 'arguments').read_text())
+
+    def test_failures_reach_summary_and_fail_job(self):
+        setup = self.steps['Setup rclone + config']['run']
+        self.assertIn('$attempt -le 3', setup)
+        self.assertIn('& $rc version', setup)
+        self.assertIn('if ($LASTEXITCODE -ne 0)', setup)
+        self.assertIn('Get-Command rclone.exe -ErrorAction Stop', setup)
+        self.assertNotIn('exit 0', setup)
+        summary = self.steps['Notify auto-update result (Telegram)']
+        self.assertIn('always()', summary['if'])
+        for name in ('detect', 'rclone', 'manual', 'assets', 'code', 'descriptors'):
+            self.assertIn(f'steps.{name}.outcome', summary['env']['STEP_OUTCOMES'])
+        for outcome, status in (('assets=failure;code=success', 1), ('code=success', 0)):
+            result = self.run_step(summary['run'], STEP_OUTCOMES=outcome)
+            self.assertEqual(status, result.returncode)
+            self.assertIn('summary', (self.root / 'arguments').read_text())
+
     def test_summary_is_scoped_to_run_and_attempt(self):
         path = self.auto['env']['SR_CLOUD_SUMMARY']
         for field in ('github.workspace', 'github.run_id', 'github.run_attempt'):

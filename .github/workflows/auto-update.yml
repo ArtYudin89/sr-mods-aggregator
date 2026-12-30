@@ -14,8 +14,7 @@ name: auto-update
 #     идут через rclone (нужен RCLONE_CONF секрет с OAuth refresh-token).
 #
 # СЕКРЕТЫ (Settings -> Secrets and variables -> Actions):
-#   REPO_PAT    — Personal Access Token (scope: repo) для checkout приватного декомпилятора
-#                 и push. Если оба репозитория и push под одним аккаунтом — один PAT.
+#   REPO_PAT    — только для push агрегатора. Публичный конвертер закреплён по SHA.
 #   HF_TOKEN    — write-токен Hugging Face (заливка ассетов/кода/индекса).
 #   RCLONE_CONF — содержимое rclone.conf с remote 'gdrive' (для access:shared юнитов).
 
@@ -39,7 +38,7 @@ on:
         default: 'false'
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: auto-update
@@ -51,9 +50,6 @@ jobs:
     timeout-minutes: 350
     env:
       RCLONE_CONFIG: ${{ github.workspace }}\rclone.conf   # rclone берёт конфиг отсюда
-      # Юниты github_release читают API релизов; без токена 60 запросов в час на адрес,
-      # а адрес раннера общий. aggregate.py шлёт его только на api.github.com.
-      GH_API_TOKEN: ${{ github.token }}
       # Отдельный файл каждой попытки вне checkout, в том числе при раннем сбое.
       SR_CLOUD_SUMMARY: ${{ github.workspace }}/cloud-summary-${{ github.run_id }}-${{ github.run_attempt }}.json
     steps:
@@ -69,14 +65,15 @@ jobs:
         with:
           path: sr-mods-aggregator
           ref: master
-          token: ${{ secrets.REPO_PAT }}
+          persist-credentials: false
 
       - name: Checkout decompiler (sibling ../rson_decompiler)
         uses: actions/checkout@v4
         with:
           repository: ArtYudin89/rson-decompiler
+          ref: 228a2d33743bfb18464f48b1c6fdd6b1d61855c4
           path: rson_decompiler
-          token: ${{ secrets.REPO_PAT }}
+          persist-credentials: false
 
       - uses: actions/setup-python@v5
         with:
@@ -86,17 +83,28 @@ jobs:
         run: pip install gdown requests huggingface_hub
 
       - name: Setup rclone + config
+        id: rclone
         shell: pwsh
         env:
           RCLONE_CONF: ${{ secrets.RCLONE_CONF }}
         run: |
-          choco install rclone -y --no-progress
-          if (-not $env:RCLONE_CONF) { Write-Host 'RCLONE_CONF секрет не задан — access:shared юниты будут пропущены'; exit 0 }
-          $conf = $env:RCLONE_CONF
-          if ($conf.Length -gt 0 -and [int][char]$conf[0] -eq 0xFEFF) { $conf = $conf.Substring(1) }
-          [IO.File]::WriteAllText("$env:GITHUB_WORKSPACE\rclone.conf", $conf, (New-Object System.Text.UTF8Encoding($false)))
-          $rc = "C:\ProgramData\chocolatey\bin\rclone.exe"
-          if (Test-Path $rc) { & $rc --config "$env:GITHUB_WORKSPACE\rclone.conf" listremotes } else { Write-Host 'rclone shim ещё не в PATH — следующий шаг найдёт через which' }
+          $ErrorActionPreference = 'Stop'
+          if (-not (Get-Command rclone.exe -ErrorAction SilentlyContinue)) {
+            for ($attempt = 1; $attempt -le 3; $attempt++) {
+              choco install rclone -y --no-progress
+              if ($LASTEXITCODE -eq 0) { break }
+              if ($attempt -lt 3) { Start-Sleep -Seconds (10 * $attempt) }
+            }
+            if ($LASTEXITCODE -ne 0) { throw "choco install rclone failed ($LASTEXITCODE)" }
+          }
+          $rc = (Get-Command rclone.exe -ErrorAction Stop).Source
+          & $rc version
+          if ($LASTEXITCODE -ne 0) { throw 'rclone version failed' }
+          $conf = ([string]$env:RCLONE_CONF).TrimStart([char]0xFEFF)
+          if ([string]::IsNullOrWhiteSpace($conf)) { throw 'RCLONE_CONF is required' }
+          [IO.File]::WriteAllText($env:RCLONE_CONFIG, $conf, [Text.UTF8Encoding]::new($false))
+          $remotes = & $rc --config $env:RCLONE_CONFIG listremotes
+          if ($LASTEXITCODE -ne 0 -or $remotes -notcontains 'gdrive:') { throw 'rclone: gdrive is unavailable' }
 
       - name: Git identity
         working-directory: sr-mods-aggregator
@@ -108,9 +116,13 @@ jobs:
       # 1) ДЕТЕКЦИЯ + декомпиляция изменённых юнитов (это и есть проверка автообновления:
       #    skip-if-unchanged по remote_sig из GDrive; --commit коммитит изменения).
       - name: Detect & decompile changed units
+        id: detect
+        # Publish successful units first. The final summary fails on detect.outcome.
+        continue-on-error: true
         working-directory: sr-mods-aggregator
         shell: bash
         env:
+          GH_API_TOKEN: ${{ github.token }}
           ONLY: ${{ github.event.inputs.only }}
           FORCE: ${{ github.event.inputs.force }}
         run: |
@@ -122,12 +134,20 @@ jobs:
       # 2) Закрепить доказательство СРАЗУ (push коммитов детекции), даже если ниже упадёт.
       #    Не прошёл после повторов — шаг падает (pipeline/push_master.sh).
       - name: Push detected changes
+        env:
+          PUSH_TOKEN: ${{ secrets.REPO_PAT }}
+          GIT_CONFIG_COUNT: '2'
+          GIT_CONFIG_KEY_0: credential.helper
+          GIT_CONFIG_VALUE_0: ''
+          GIT_CONFIG_KEY_1: credential.https://github.com.helper
+          GIT_CONFIG_VALUE_1: '!f() { if test "$1" = get; then printf "%s\n" "username=x-access-token" "password=$PUSH_TOKEN"; fi; }; f'
         working-directory: sr-mods-aggregator
         shell: bash
         run: bash pipeline/push_master.sh
 
       # 2b) Уведомить в Telegram, если тяжёлый manual-юнит (redux_base) изменился на GDrive.
       - name: Notify heavy unit changed (Telegram)
+        id: manual
         if: ${{ always() }}
         continue-on-error: true
         working-directory: sr-mods-aggregator
@@ -146,6 +166,7 @@ jobs:
         continue-on-error: true
         working-directory: sr-mods-aggregator
         env:
+          GH_API_TOKEN: ${{ github.token }}
           ONLY: ${{ github.event.inputs.only }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           HF_HUB_DISABLE_XET: '1'
@@ -180,12 +201,19 @@ jobs:
           # инвариант: каждый sha манифеста должен быть на HF. --descriptors
           # самовосстанавливает code.manifest из git, поэтому ПОСЛЕ него доливаем
           # недостающие код-блобы (иначе манифест уходит вперёд HF). Ассет-дыры
-          # шаг лишь сообщит — они закрываются ре-фетчем (--assets --fetch).
+          # останавливают публикацию индекса до повторной загрузки (--assets --fetch).
           python pipeline/aggregate.py --fill-missing
           python pipeline/aggregate.py --publish-index
 
       # 6) Публикуем только готовые результаты после успешной сборки каталога.
       - name: Commit & push all
+        env:
+          PUSH_TOKEN: ${{ secrets.REPO_PAT }}
+          GIT_CONFIG_COUNT: '2'
+          GIT_CONFIG_KEY_0: credential.helper
+          GIT_CONFIG_VALUE_0: ''
+          GIT_CONFIG_KEY_1: credential.https://github.com.helper
+          GIT_CONFIG_VALUE_1: '!f() { if test "$1" = get; then printf "%s\n" "username=x-access-token" "password=$PUSH_TOKEN"; fi; }; f'
         if: ${{ success() && steps.descriptors.outcome == 'success' }}
         working-directory: sr-mods-aggregator
         shell: bash
@@ -212,5 +240,7 @@ jobs:
           TG_EXTRA_CHAT_IDS: ${{ secrets.TG_EXTRA_CHAT_IDS }}
           NOTIFY_TEST: ${{ github.event.inputs.notify_test }}
           JOB_STATUS: ${{ job.status }}
-          STEP_OUTCOMES: "assets=${{ steps.assets.outcome }};code=${{ steps.code.outcome }};descriptors=${{ steps.descriptors.outcome }}"
-        run: python pipeline/notify.py summary
+          STEP_OUTCOMES: "rclone=${{ steps.rclone.outcome }};detect=${{ steps.detect.outcome }};manual=${{ steps.manual.outcome }};assets=${{ steps.assets.outcome }};code=${{ steps.code.outcome }};descriptors=${{ steps.descriptors.outcome }}"
+        run: |
+          python pipeline/notify.py summary
+          if [[ ";$STEP_OUTCOMES;" == *"=failure;"* ]]; then exit 1; fi

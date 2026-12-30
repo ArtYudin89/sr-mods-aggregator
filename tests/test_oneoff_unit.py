@@ -65,6 +65,7 @@ class OneoffAssetTrackTests(unittest.TestCase):
         cfg = {'asset_store': {'type': 'hf', 'hf_repo': 'x/y'}}
         out = io.StringIO()
         with patch.object(aggregate, 'MODS', mods), patch.object(aggregate, 'CACHE', cache), \
+                patch.object(aggregate, 'FAILURES', root / 'failures.log'), \
                 patch.object(aggregate, 'ASSET_INDEX', index), \
                 patch.object(aggregate, 'DIST', root / 'dist'), \
                 patch.object(aggregate, 'REPO', root), \

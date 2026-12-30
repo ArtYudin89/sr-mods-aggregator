@@ -16,7 +16,8 @@ STEP_OUTCOMES («id=outcome;…» шагов с continue-on-error — их пр�
 import os, json, sys, urllib.request, urllib.parse, urllib.error
 
 TG_LIMIT = 4000          # у Telegram предел 4096 символов на сообщение
-STEP_NAMES = {'assets': 'ассеты на HF', 'code': 'код на HF', 'descriptors': 'дескрипторы и индекс'}
+STEP_NAMES = {'rclone': 'установка rclone', 'detect': 'проверка юнитов',
+              'manual': 'уведомление о базе', 'assets': 'ассеты на HF', 'code': 'код на HF', 'descriptors': 'дескрипторы и индекс'}
 
 
 def read_failures(path):
@@ -49,10 +50,14 @@ def failed_steps(outcomes):
     return names
 
 
-def summary_text(summary, failures, steps, job_status):
+def summary_text(summary, failures, steps, job_status, *, truncate=True):
     """Текст итога прогона или None, если сообщать нечего."""
     changed = summary.get('changed', [])
     content = summary.get('content', {})
+    known = {f.get('name') for f in failures}
+    failures = list(failures) + [
+        {'name': name, 'stage': 'обработка', 'error': 'см. журнал GitHub Actions'}
+        for name in summary.get('failed_units', []) if name not in known]
     job_failed = job_status not in ('', None, 'success')
     if not (changed or failures or steps or content or job_failed):
         return None
@@ -73,11 +78,25 @@ def summary_text(summary, failures, steps, job_status):
                  for unit, found in content.items() for f in found]
         parts.append('Проверка содержимого (файлы авторов, мы их не правим):\n' + '\n'.join(lines))
     if changed and (bad or content):
-        parts.append(f'Обновлено паков: {len(changed)} — ' + ', '.join(changed))
+        label = 'Обработано паков' if bad else 'Обновлено паков'
+        parts.append(f'{label}: {len(changed)} — ' + ', '.join(changed))
     elif changed:
         parts.append(', '.join(changed) + '\n\nИсходники и ассеты на HF обновлены автоматически.')
     text = '\n\n'.join(parts)
-    return text if len(text) <= TG_LIMIT else text[:TG_LIMIT - 1] + '…'
+    return text if not truncate or len(text) <= TG_LIMIT else text[:TG_LIMIT - 1] + '…'
+
+
+def send_report(token, chat, text):
+    # Keep whole lines when possible. A long error list must not hide content findings.
+    first_error = None
+    while text:
+        end = len(text)
+        if end > TG_LIMIT:
+            end = text.rfind('\n', 0, TG_LIMIT) + 1 or TG_LIMIT
+        error = send_message(token, chat, text[:end])
+        first_error = first_error or error
+        text = text[end:]
+    return first_error
 
 
 def send_message(token, chat, message):
@@ -115,16 +134,18 @@ def main():
     tok = os.environ.get('TG_BOT_TOKEN', '').strip()
     chat = os.environ.get('TG_CHAT_ID', '').strip()
     test = os.environ.get('NOTIFY_TEST') == 'true'
-    if not tok or not chat:
-        print('TG_BOT_TOKEN/TG_CHAT_ID не заданы — уведомление пропущено')
-        return 0
-
+    summary_error = None
     try:
         path = os.environ.get('SR_CLOUD_SUMMARY') or 'state/cloud_summary.json'
         with open(path, encoding='utf-8') as fh:
             s = json.load(fh)
-    except Exception:
+            if not isinstance(s, dict):
+                raise ValueError('invalid summary')
+    except (OSError, ValueError) as exc:
         s = {'changed': [], 'manual': []}
+        if os.environ.get('SR_CLOUD_SUMMARY') and not test:
+            summary_error = {'name': '—', 'stage': 'сводка прогона',
+                             'error': f'нет данных текущего запуска ({type(exc).__name__})'}
 
     if kind == 'manual':
         units = ['redux_base_installer'] if test else s.get('manual', [])
@@ -136,16 +157,21 @@ def main():
                + '\n\nЗапусти update_base.bat в репозитории и дождись завершения.')
     else:  # summary
         if test:
-            s = {'changed': ['redux_fixes', 'universe_fixes_130325']}
-        msg = summary_text(s, [] if test else read_failures('state/failures.log'),
-                           failed_steps(os.environ.get('STEP_OUTCOMES')),
-                           os.environ.get('JOB_STATUS', ''))
+            s = {**s, 'changed': ['redux_fixes', 'universe_fixes_130325']}
+        failures = read_failures('state/failures.log')
+        if summary_error:
+            failures.append(summary_error)
+        msg = summary_text(s, failures, failed_steps(os.environ.get('STEP_OUTCOMES')),
+                           os.environ.get('JOB_STATUS', ''), truncate=False)
         if not msg:
             print('Изменений и ошибок нет — итог не шлём.')
             return 0
         units = s.get('changed', [])
 
-    primary_error = send_message(tok, chat, msg)
+    if not tok or not chat:
+        print('TG_BOT_TOKEN/TG_CHAT_ID не заданы — уведомление не доставлено')
+        return 1
+    primary_error = send_report(tok, chat, msg)
     if primary_error:
         print(f'Telegram НЕ доставлено [{kind}]: {primary_error}')
     else:
@@ -155,7 +181,7 @@ def main():
     extra_ids = os.environ.get('TG_EXTRA_CHAT_IDS', '').split(',')
     extra_chats = dict.fromkeys(value.strip() for value in extra_ids)
     for number, extra_chat in enumerate(filter(None, extra_chats), 1):
-        error = send_message(extra_token, extra_chat, msg)
+        error = send_report(extra_token, extra_chat, msg)
         if error:
             print(f'Telegram НЕ доставлено [{kind}, дополнительный получатель {number}]: {error}')
 
