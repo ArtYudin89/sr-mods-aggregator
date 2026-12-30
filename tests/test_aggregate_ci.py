@@ -130,7 +130,7 @@ python() { printf '%s\n' "$@" > arguments; }
         push_sh = (ROOT / 'pipeline' / 'push_master.sh').read_text(encoding='utf-8')
         self.assertIn('http.https://github.com/.extraheader', push_sh)
         self.assertIn('AUTHORIZATION: basic', push_sh)
-        self.assertIn('credential.helper', push_sh)
+        self.assertIn('GIT_TERMINAL_PROMPT=0', push_sh)
         self.assertEqual(len(checkouts), 3)
         converter, = [c for c in checkouts if c.get('repository') == 'ArtYudin89/rson-decompiler']
         self.assertEqual(converter['ref'], '228a2d33743bfb18464f48b1c6fdd6b1d61855c4')

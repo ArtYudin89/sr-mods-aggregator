@@ -4,14 +4,13 @@
 # раньше цикл в workflow всегда кончался успехом, и прогон «success» молча терял свои
 # коммиты (SR-67, 26.10.2026: CONFLICT в state/lock.json — прогон зелёный).
 set -u
+export GIT_TERMINAL_PROMPT=0
 if [[ -n "${PUSH_TOKEN:-}" ]]; then
   _token=$(printf '%s' "$PUSH_TOKEN" | tr -d '\r\n')
   _auth=$(printf 'x-access-token:%s' "$_token" | base64 | tr -d '\r\n')
-  export GIT_CONFIG_COUNT=2
-  export GIT_CONFIG_KEY_0=credential.helper
-  export GIT_CONFIG_VALUE_0=
-  export GIT_CONFIG_KEY_1=http.https://github.com/.extraheader
-  export GIT_CONFIG_VALUE_1="AUTHORIZATION: basic $_auth"
+  export GIT_CONFIG_COUNT=1
+  export GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
+  export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $_auth"
   unset _token _auth
 fi
 for i in 1 2 3; do
