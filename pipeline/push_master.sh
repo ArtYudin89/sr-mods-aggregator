@@ -6,12 +6,10 @@
 set -u
 export GIT_TERMINAL_PROMPT=0
 if [[ -n "${PUSH_TOKEN:-}" ]]; then
-  _token=$(printf '%s' "$PUSH_TOKEN" | tr -d '\r\n')
-  _auth=$(printf 'x-access-token:%s' "$_token" | base64 | tr -d '\r\n')
-  export GIT_CONFIG_COUNT=1
-  export GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
-  export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $_auth"
-  unset _token _auth
+  _auth=$(python -c "import base64, os; t=os.environ['PUSH_TOKEN'].lstrip('\ufeff').strip(); print(base64.b64encode(('x-access-token:'+t).encode('utf-8')).decode('ascii'))")
+  trap 'git config --local --unset-all http.https://github.com/.extraheader 2>/dev/null || true' EXIT
+  git config --local http.https://github.com/.extraheader "AUTHORIZATION: basic $_auth"
+  unset _auth
 fi
 for i in 1 2 3; do
   git push origin HEAD:master && exit 0
