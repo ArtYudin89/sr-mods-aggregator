@@ -47,7 +47,7 @@ cache/ dist/ _extract/ _rson_tmp/ _*chunks/   рабочие каталоги (�
 - `state/asset_index.json` — единая карта: `blobs[sha] = {chunk, size}`;
   `chunks[имя] = {url, store:"hf", kind:"asset"|"code", group:<mod_key>, blob_count}`.
 - Заливка папки чанков юнита — **одним коммитом** через `_hf_put_folder` (subprocess + таймаут
-  420с + ретраи; резюмируемо). Обязательно `HF_HUB_DISABLE_XET=1` (Xet-бэкенд из РФ = 403).
+  420с + повторы при сбоях; с продолжением после обрыва). Обязательно `HF_HUB_DISABLE_XET=1` (Xet-бэкенд из РФ = 403).
 - Токен HF — только через env `HF_TOKEN` (в git/конфиг не пишется).
 
 Лаунчер собирает мод/пак так: по `code.manifest`+`assets.manifest` берёт нужные sha, по
@@ -60,7 +60,7 @@ cache/ dist/ _extract/ _rson_tmp/ _*chunks/   рабочие каталоги (�
   `chunk_index_url`) и `catalog.json` (группировка по логическому id с вариантами из разных
   паков). Заодно пишет `state/packs.json` — тир каждого юнита: **base** (пак с `Rangers.exe`),
   **fix** (+`fix_parent`), **mod**, **assets**; `update_required` для base/fix.
-- Лаунчер по этим данным резолвит набор (зависимости), показывает конфликты и проверяет
+- Лаунчер по этим данным разбирает зависимости набора, показывает конфликты и проверяет
   совместимость (одна база, фиксы к родителю, сейвы при смене базы).
 
 ## Автообновление в облаке (без ПК)
@@ -69,7 +69,7 @@ GitHub Actions (`.github/workflows/`, подробно — `docs/CI_AUTOUPDATE.m
 
 - **`sync-descriptors`** — при пуше манифестов/индекса пересобирает дескрипторы + публикует
   индекс на HF.
-- **`auto-update`** — ежедневный (cron 03:00 UTC) инкрементальный прогон: детектит изменения
+- **`auto-update`** — ежедневный (cron 03:00 UTC) инкрементальный прогон: находит изменения
   на GDrive по `remote_sig`, качает/декомпилирует только изменённые, заливает на HF,
   пересобирает дескрипторы, пушит. Шлёт **Telegram-итог**: обновлённые паки, юниты и шаги со
   сбоем, находки проверки содержимого. Не прошёл push в master — прогон красный.
@@ -78,7 +78,7 @@ GitHub Actions (`.github/workflows/`, подробно — `docs/CI_AUTOUPDATE.m
   ключом Main.dat) и `dat-unreadable` (не датник игры); движок такие файлы считает пустыми.
   Уже разложенные юниты — `python pipeline/aggregate.py --check-content [--only <юнит>]`.
 - **Тяжёлые юниты** (`manual:true`, напр. `redux_base` ~12 ГБ — не влезает в раннер): облако их
-  не качает, только детектит и шлёт **Telegram-уведомление**; обновляешь локально через
+  не качает, только проверяет изменения и шлёт **Telegram-уведомление**; обновляешь локально через
   **`update_base.bat`**.
 
 Секреты (Settings → Secrets → Actions): `REPO_PAT`, `HF_TOKEN`, `RCLONE_CONF`,
@@ -113,7 +113,7 @@ GitHub Actions (`.github/workflows/`, подробно — `docs/CI_AUTOUPDATE.m
       "assets_exclude": ["*Fixes*"],   // опц.: эти файлы релиза НЕ брать (сильнее assets)
       "kind": "file",                  // file | folder
       "enabled": true,
-      "manual": true,                  // опц.: тяжёлый — в облаке только детект+уведомление
+      "manual": true,                  // опц.: тяжёлый — в облаке только проверка изменений и уведомление
       "fix_parent": "...",             // опц. (для fixes): родительский пак
       "include": ["*For_Redux*"],      // опц. (kind=folder): брать ТОЛЬКО эти архивы
       "exclude": ["ZelDomiksOld*"],    // опц. (kind=folder): эти архивы НЕ брать
@@ -209,7 +209,7 @@ Universe приехал бы UtilityFunctionsPack из Redux поверх сво
 python pipeline/aggregate.py --commit          # прогон по включённым юнитам + git commit
 python pipeline/aggregate.py --only drkles_mod # один юнит (даже если enabled:false)
 python pipeline/aggregate.py --camp redux      # только лагерь
-python pipeline/aggregate.py --cloud --commit  # облачный режим (manual-юниты — только детект)
+python pipeline/aggregate.py --cloud --commit  # облачный режим (manual-юниты — только проверка изменений)
 python pipeline/aggregate.py --no-download     # из cache/ (без скачивания)
 python pipeline/aggregate.py --force           # игнорировать lock
 
@@ -247,7 +247,7 @@ python pipeline/probe_access.py                # карта доступност
 Код пайплайна — **GNU GPL v3 или новее**, полный текст в [LICENSE](LICENSE).
 Copyright (C) 2026 ArtYudin89.
 
-Лицензия покрывает **только мой код**: `pipeline/`, `tools/` (кроме вендоренных
+Лицензия покрывает **только мой код**: `pipeline/`, `tools/` (кроме скопированных
 сторонних утилит), скрипты сборки и формат дескрипторов. Она **не покрывает**:
 
 - **сами моды** в `mods/` и ассеты на Hugging Face — они принадлежат своим авторам и
