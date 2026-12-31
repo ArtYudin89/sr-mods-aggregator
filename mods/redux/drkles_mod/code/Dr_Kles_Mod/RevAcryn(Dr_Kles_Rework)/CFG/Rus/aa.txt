@@ -1,0 +1,87 @@
+00=[t_OnItemEquip,t_OnItemDeEquip,t_OnPlayerChangeHull,t_OnStep|0]
+01=dword HullPlayer = CapitalShipStats(Player());
+01=if(ScriptItemActionType(t_OnPlayerChangeHull) && ItemIsInUse(CurItem(), Player())) ItemIsInUse(CurItem(), Player(),0);
+01=if(ScriptItemActionType(t_OnStep))
+01 ^{
+    01=dword item = CurItem();
+    02=if(!item) exit;
+    03=if(ItemIsBroken(item)) exit;
+    04=if(!ItemIsInUse(item)) exit;
+    05=dword ship = ScriptItemActShip();
+    06=if(!ship) exit;
+    07=HullPlayer = CapitalShipStats(ship);
+    08=if(HullPlayer == 1)
+    09 ^{
+        01=HullExtraSettings(ship, 0, min(HullExtraSettings(ship, 0, -1) - 10, HullExtraSettings(ship, 1, -1)));
+        02=exit;
+    }
+    10=if(ObjectType(ship) != 4)
+    11 ^{
+        01=for(int i = ShipCntWeapon(ship); i >= 1; i = i - 1)
+        02 ^{
+            01=WeaponTarget(ShipWeapon(ship, i), 0);
+        }
+    }
+}
+02=else if(ScriptItemActionType(t_OnItemEquip) && HullPlayer != 1)
+02 ^{
+    01=item = CurItem();
+    02=dword star = ShipStar(Player());
+    03=int check = 0;
+    04=if(~FindItemInShip(Player(), item))
+    04 ^{
+        01=check = 1;
+    }
+    05=if(!check)
+    05 ^{
+        01=for(i = StarRuins(star) - 1; i >= 0; i = i - 1)
+        01 ^{
+            01=ship = StarRuins(star, i);
+            02=if(~FindItemInShip(ship, item))
+            02 ^{
+                01=check = 2;
+                02=break;
+            }
+        }
+    }
+    06=if(!check)
+    06 ^{
+        01=for(i = StarShips(star) - 1; i >= 0; i = i - 1)
+        01 ^{
+            01=ship = StarShips(star, i);
+            02=if(~FindItemInShip(ship, item))
+            02 ^{
+                01=check = 3;
+                02=break;
+            }
+        }
+    }
+    07=if(check != 2)
+    07 ^{
+        01=if(EqModule(item))
+        01 ^{
+            01=int mod = EqModule(item);
+            02=EqModule(item, -1);
+            03=str name = Name(item);
+            04=EqModule(item, mod);
+        }
+        02=else name = Name(item);
+        03=EqSpecial(item, FindBonusByNameInCfg('RevAcryn_AssemblyDroidNerfed'));
+        04=SetName(item, name);
+    }
+}
+03=else
+03 ^{
+    01=item = CurItem();
+    02=if(EqModule(item))
+    02 ^{
+        01=mod = EqModule(item);
+        02=EqModule(item, -1);
+        03=name = Name(item);
+        04=EqModule(item, mod);
+    }
+    03=else name = Name(item);
+    04=SetName(item, name);
+    05=EqSpecial(item, FindBonusByNameInCfg('RevAcryn_AssemblyDroidNormal'));
+    06=if(HullPlayer==1 && ItemIsInUse(item, Player())) EqSpecial(item, FindBonusByNameInCfg('RevAcryn_AssemblyDroidStarDestroyer'));
+}
