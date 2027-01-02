@@ -1,9 +1,9 @@
-FHD_FastCore_Error v0.4.0 (FHDNative Dynamic)
+FHD_FastCore_Error v0.4.1 (FHDNative Dynamic)
 =============================================
 Мод для Space Rangers HD: A War Apart (v2.1.2500).
 Требования: установленный FHDNative v1.2.1+ (рекомендуется v1.6.3).
 
-Основные возможности v0.4.0:
+Основные возможности v0.4.1:
 - Ускорение игры (FHDNative Dynamic):
   * TurnWindowFix — убирает «Не отвечает» / побеление окна Windows при
     быстрой перемотке дней и тяжёлых ходах (50 мс цикл ожидания +
